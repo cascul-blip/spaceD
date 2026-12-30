@@ -1,4 +1,19 @@
 # HAR-01 · Hotaru v2
+
+## Phase 2 · Editable blockout
+
+[Download the Blender source](../../../art_source/hotaru-v2.blend) · [Compare the mesh outline with the paintings](blockout-fit.pdf)
+
+![Hotaru blockout with arms extended](blockout-overview.png)
+
+[Port](blockout-port.png) · [Overhead](blockout-plan.png) · [Bow](blockout-bow.png) · [Stern](blockout-stern.png) · [Aft quarter](blockout-drives.png)
+
+The Blender 4.3.2 file is the working master for v2. Edit the objects in their assembly collections. The v1 generator, animation and Godot exports remain separate. Colors distinguish parts at this stage. The grille, deck equipment, claws and hose paths are fixed placeholders. Working joints, detailed armor, markings and finished materials come later.
+
+The closed claws and extended arms give a length of 64.99 m after bevels, a beam of 28.36 m and a height of 22 m including the mast. The sill is 0.70 m above the shoulder crest. Both shoulder shells end at station 40.8. The arm axes are 8.6 m off center, following the painted plan. These dimensions supersede the preliminary sheet estimates below.
+
+The teal contours in the comparison PDF come from the evaluated meshes. The clearest remaining differences are the squared tool tips, narrower aft cargo corners and simplified equipment above the holds. To inspect the fit in Blender, select **Port** or **Plan** under **07 Review cameras and lighting** and press **Ctrl + Numpad 0** with the pointer over the viewport. Set the output to 1774 × 887 for these two cameras. Enable viewport overlays to see the packed artwork. Adjust its opacity in Camera Data → Background Images. Return to **Overview** at 1600 × 1080 for the three-quarter view.
+
 **Phase 1 · Reference study A** · [Six-sheet PDF](Hotaru-v2.pdf) · [Transparent views for Blender](Hotaru-v2-views.zip) · [Original concept](../../art/hotaru.png) · [Animated v1](../hotaru/README.md)
 
 The [original painting](../../art/hotaru.png) governs the character of the ship. Use sheets 01–03 for proposed proportions and sheets 04–06 for armor layering, materials and machinery. These are hand-drafted projections for modeling. They share stations but fine details are schematic. The raised cabin, angular claw tips and front grille motion carry over from v1.
