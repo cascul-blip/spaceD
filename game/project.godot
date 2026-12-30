@@ -1,7 +1,7 @@
 config_version=5
 
 [application]
-config/name="Amagi | Tsubame inspection"
+config/name="Amagi | Fleet inspection"
 run/main_scene="res://inspect.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 

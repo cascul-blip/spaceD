@@ -12,7 +12,7 @@ The main guns sit 1.82 m apart in two recessed channels flanking the nose. The [
 
 For Blender alone, download the linked blend file and open it in Blender 4.3 or newer. The texture is packed. Use Material Preview for the stripes and stars. The model has separate editable parts. Save manual edits under another filename before running the generator.
 
-For the Godot viewer, download and extract the repository ZIP or clone it. Import [game/project.godot](../../../game/project.godot) into Godot 4 and press F5. The studio scene starts rotating. Drag to orbit, scroll to zoom, press Space to toggle rotation and R to reset the framing. Keys 1–4 select the four exported detail levels for comparison.
+For the Godot viewer, download and extract the repository ZIP or clone it. Import [game/project.godot](../../../game/project.godot) into Godot 4 and press F5, then T to select Tsubame. Drag to orbit, scroll to zoom, press Space to toggle rotation and R to reset the framing. Keys 1–4 select the four exported detail levels for comparison.
 
 | View | View |
 |---|---|

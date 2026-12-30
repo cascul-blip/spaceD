@@ -5,7 +5,8 @@ import bpy
 from mathutils import Vector
 
 root = Path(__file__).resolve().parents[2]
-out = root / "docs/models/tsubame"
+hotaru = "Hotaru" in bpy.context.scene.objects
+out = root / "docs/models" / ("hotaru" if hotaru else "tsubame")
 out.mkdir(parents=True, exist_ok=True)
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
@@ -53,9 +54,9 @@ for pos, power, size, color in [
 ]:
     bpy.ops.object.light_add(type="AREA")
     light = bpy.context.object
-    aim(light, pos)
-    light.data.energy = power
-    light.data.size = size
+    aim(light, Vector(pos) * (3 if hotaru else 1))
+    light.data.energy = power * (9 if hotaru else 1)
+    light.data.size = size * (3 if hotaru else 1)
     light.data.color = color
 bpy.ops.object.camera_add()
 cam = scene.camera = bpy.context.object
@@ -71,7 +72,26 @@ def render(name, pos, scale, w, h):
     bpy.ops.render.render(write_still=True)
 
 
-if "spin" in sys.argv:
+if hotaru:
+    if "spin" in sys.argv:
+        scene.cycles.samples = 4
+        for i in range(128):
+            scene.frame_set(i+1)
+            a = radians(-62 + i * 360 / 128)
+            render(f"frames/{i:03}", (-120 * sin(a), 120 * cos(a), 57), 83, 720, 720)
+    else:
+        scene.cycles.samples = 18
+        if "test" in sys.argv:
+            scene.cycles.samples = 3
+            scene.render.resolution_percentage = 50
+            out = Path("/tmp")
+        scene.frame_set(52)
+        render("perspective", (-78, 109, 57), 81, 1500, 1000)
+        render("top", (0, 0, 105), 79, 1200, 1200)
+        render("side", (-110, 0, 0), 79, 1440, 650)
+        scene.frame_set(111)
+        render("unload", (-85, -105, 85), 76, 1400, 980)
+elif "spin" in sys.argv:
     scene.cycles.samples = 5
     for i in range(96):
         a = radians(52 + i * 360 / 96)

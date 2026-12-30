@@ -6,9 +6,18 @@ const MODELS = [
     preload("res://assets/tsubame/fighter_2.glb"),
     preload("res://assets/tsubame/fighter_3.glb")
 ]
+const HARVESTERS = [
+    preload("res://assets/hotaru/harvester_0.glb"),
+    preload("res://assets/hotaru/harvester_1.glb"),
+    preload("res://assets/hotaru/harvester_2.glb"),
+    preload("res://assets/hotaru/harvester_3.glb")
+]
+var hotaru := true
+var player: AnimationPlayer
+var paused := false
 var camera := Camera3D.new()
 var caption := Label.new()
-var fighter: Node3D
+var ship: Node3D
 var yaw := -0.86
 var pitch := 0.56
 var spin := true
@@ -23,7 +32,7 @@ func _ready() -> void:
     env.ambient_light_energy = 0.48
     camera.environment = env
     camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-    camera.size = 19
+    camera.size = 57 if hotaru else 19
     add_child(camera)
     add_sun(Vector3(-48, -40, 0), Color("fff3dd"), 1.45)
     add_sun(Vector3(-20, 145, 0), Color("91cfff"), 1.1)
@@ -35,7 +44,7 @@ func _ready() -> void:
     add_child(controls)
     controls.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
     controls.position = Vector2(32, 750)
-    controls.text = "DRAG  Orbit     /     WHEEL  Zoom     /     SPACE  Spin     /     1 – 4  Detail     /     R  Reset"
+    controls.text = "H  Hotaru     T  Tsubame     /     Drag  Orbit     Wheel  Zoom     /     Space  Spin     A  Animation     1–4  Detail     R  Reset"
     controls.modulate = Color("96cddd")
     show_model(0)
     if "--verify" in OS.get_cmdline_user_args():
@@ -51,17 +60,26 @@ func add_sun(angles: Vector3, color: Color, power: float) -> void:
 
 
 func show_model(level: int) -> void:
-    if fighter:
-        fighter.free()
-    fighter = MODELS[level].instantiate()
-    add_child(fighter)
-    caption.text = "FTR-01    /    TSUBAME      •      LOD %d" % level
+    var time := player.current_animation_position if is_instance_valid(player) else 0.0
+    if ship:
+        ship.free()
+    ship = (HARVESTERS if hotaru else MODELS)[level].instantiate()
+    add_child(ship)
+    var title := "HAR-01    /    HOTARU" if hotaru else "FTR-01    /    TSUBAME"
+    caption.text = title + "      •      LOD %d" % level
+    if hotaru:
+        player = ship.find_child("AnimationPlayer") as AnimationPlayer
+        var clip := player.get_animation_list()[0]
+        player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+        player.play(clip)
+        player.seek(time, true)
+        player.speed_scale = 0.0 if paused else 1.0
 
 
 func _process(delta: float) -> void:
     if spin:
         yaw += delta * 0.32
-    camera.position = Vector3(sin(yaw)*cos(pitch), sin(pitch), -cos(yaw)*cos(pitch)) * 40
+    camera.position = Vector3(sin(yaw)*cos(pitch), sin(pitch), -cos(yaw)*cos(pitch)) * 105
     camera.look_at(Vector3.ZERO)
 
 
@@ -74,25 +92,35 @@ func _unhandled_input(event: InputEvent) -> void:
         if event.button_index == MOUSE_BUTTON_WHEEL_UP:
             camera.size = maxf(3, camera.size / 1.1)
         if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-            camera.size = minf(60, camera.size * 1.1)
+            camera.size = minf(120, camera.size * 1.1)
     if event is InputEventKey and event.pressed and not event.echo:
         match event.keycode:
             KEY_SPACE:
                 spin = not spin
             KEY_1, KEY_2, KEY_3, KEY_4:
                 show_model(event.keycode - KEY_1)
-            KEY_R:
+            KEY_A:
+                if hotaru:
+                    paused = not paused
+                    player.speed_scale = 0.0 if paused else 1.0
+            KEY_H, KEY_T, KEY_R:
+                if event.keycode != KEY_R:
+                    hotaru = event.keycode == KEY_H
+                paused = false
+                if is_instance_valid(player):
+                    player.seek(0, true)
                 yaw = -0.86
                 pitch = 0.56
-                camera.size = 19
+                camera.size = 57 if hotaru else 19
                 show_model(0)
 
 
 func verify_models() -> void:
+    hotaru = false
     var previous := 6001
     for level in MODELS.size():
         show_model(level)
-        var body := fighter.find_child("Tsubame") as MeshInstance3D
+        var body := ship.find_child("Tsubame") as MeshInstance3D
         if not body:
             get_tree().quit(1)
             return
@@ -113,8 +141,48 @@ func verify_models() -> void:
         previous = count
         for prefix in ["Engine", "Gun", "Missile"]:
             for side in ["Port", "Starboard"]:
-                if not fighter.find_child(prefix + "_" + side):
+                if not ship.find_child(prefix + "_" + side):
                     get_tree().quit(1)
                     return
     print("Verified four models and all attachment points")
+    hotaru = true
+    if not verify_harvesters():
+        push_error("Hotaru animation or detail check failed")
+        get_tree().quit(1)
+        return
+    print("Verified four Hotaru models, moving joints and cutter timing")
     get_tree().quit()
+
+
+func verify_harvesters() -> bool:
+    var previous := 11000
+    for level in HARVESTERS.size():
+        show_model(level)
+        var count := 0
+        for mesh in ship.find_children("*", "MeshInstance3D"):
+            count += mesh.mesh.get_faces().size() / 3
+        print("Hotaru LOD ", level, " triangles ", count)
+        if count <= 0 or count >= previous or absf(player.current_animation_length - 8.0) > 0.01:
+            return false
+        previous = count
+        for side in ["Port", "Starboard"]:
+            var wrist := ship.find_child("Wrist_" + side) as Node3D
+            var cutter := ship.find_child("Cutter_" + side) as Node3D
+            var hatch := ship.find_child("Hatch_" + side) as Node3D
+            if not wrist or not cutter or not hatch or not ship.find_child("Engine_" + side):
+                return false
+            player.seek(0, true)
+            var start := wrist.global_position
+            var closed := hatch.quaternion
+            player.seek(2.5, true)
+            if (cutter.scale.x > 0.9) != (side == "Port"):
+                return false
+            player.seek(3.2, true)
+            if wrist.global_position.distance_to(start) < 6 or cutter.scale.x < 0.9:
+                return false
+            player.seek(6.9, true)
+            if hatch.quaternion.angle_to(closed) < 1 or cutter.scale.x > 0.01:
+                return false
+            if wrist.global_position.distance_to(start) > 0.1:
+                return false
+    return true
