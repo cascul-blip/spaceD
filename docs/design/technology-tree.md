@@ -32,6 +32,10 @@ All names, gates, costs and milestone placements below are for discussion. Each 
 - Capital shields cover battlecruisers, carriers and battleships. After Cruiser shields, add Destroyer shields (900 RP), Frigate shields (900 RP) and Corvette and support shields (900 RP) in order during Vanguard. Require all three for Miniaturization, which covers fighters and bombers. Scout shields (900 RP) follows Miniaturization.
 - Keep the spinal prototype and AMATERASU hidden until their story reveals. Show conventional hulls as locked. Reveal the final projects early enough to use them.
 
+## Late-game mothership micro-jump
+
+Research unlocks tactical jumps for the mothership late in the campaign. The unlock leaves mission-ending jumps available from Act 1. Proposed placement is the Ascendant propulsion branch. Its RP cost is open and excluded from the baseline below.
+
 ## Five-level fleet upgrades
 
 The table above preserves the original cost baseline. Its partial statistical tracks, including Armor I–IV and Thrusters I–II, need repricing over five levels. Each general statistic has a single fleet-wide track. Hull unlocks and physical conversions remain separate.

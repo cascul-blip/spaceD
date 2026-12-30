@@ -48,21 +48,28 @@ Use cinematic naval motion. Strike craft bank, make attack runs, break off, evad
 
 ## Hyperspace travel
 
-**Strategic departure.** Every mission ends with a coordinated long-range jump. The mothership carries all ships of cruiser size and below. These ships lack their own drives and must dock with the mothership before departure. Being nearby or docked aboard a carrier is insufficient. Ships larger than cruisers have independent drives and jump in formation with the fleet. Ships left behind are permanently lost.
+**Jump alignment.** Every ship using its own drive must point its bow toward its destination in three dimensions and hold that heading through jump initiation. This applies to tactical and long-range jumps. Docked passengers travel with their host. An observer can infer the bearing from a ship’s turn, but facing alone gives away neither the distance nor the exact arrival point.
+
+A retreating battleship may have to expose its weak stern while it aligns. A ship diving toward a lower destination may expose its dorsal armor. Use normal turn rates and [directional armor](combat.md) throughout the maneuver. Enemy commanders must follow the same rules. Players can watch for a turn and move escorts to screen a vulnerable face or concentrate fire on an enemy preparing to leave.
+
+**Strategic departure.** Every mission ends with a coordinated long-range jump. Ships left behind are permanently lost. Proximity alone is insufficient for ships without drives.
 
 | Vessel | Long-range travel | Free mothership repairs |
 |---|---|---|
-| Below cruiser size | Dock with mothership | Yes |
+| Scouts, fighters and bombers, including heavy variants | Dock with the mothership or a jumping carrier | Yes |
+| Other vessels below cruiser size | Dock with mothership | Yes |
 | Cruiser, including heavy and guided missile cruisers | Dock with mothership | No |
 | Above cruiser size, including battlecruisers | Own drive | No |
 
-Classify unusual support hulls, carriers and captured ships by equivalent size. Record the assigned class on each ship definition so players can plan recovery.
+Classify unusual support hulls, carriers and captured ships by equivalent size. Record the assigned class on each ship definition so players can plan recovery. A carrier with its own drive takes its docked strike craft through both long-range and tactical jumps. If a carrier cannot depart, its embarked squadrons are also at risk. Give the player time to transfer them when possible.
 
-**Tactical micro-jumps.** Large drive-equipped ships can reposition within a battlefield. Each micro-jump consumes a resource and starts a cooldown. The resource, price, range and cooldown duration remain open. Gas from the existing stockpile is a candidate. Test whether the mothership itself should participate and how to prevent tactical jumps from bypassing required story crossings.
+**Tactical micro-jumps.** Large drive-equipped ships can reposition within a battlefield. The mothership gains this ability through late-game research. Its strategic jump capability is available from the first escape. Each micro-jump consumes a resource and starts a cooldown. The resource, price, range and cooldown duration remain open. Gas from the existing stockpile is a candidate.
 
 ### Proposed departure controls
 
-A fleet recall routes small hulls to the mothership, transfers carrier-based craft and readies independent drives. Show remaining docking time by group, disabled drives and a named list of ships at risk. Require confirmation before abandoning any vessel. Keep transit capacity separate from repair throughput so a full 500-ship roster can embark given enough time. External transit clamps could accommodate cruisers.
+Preview the turn and time to alignment before committing. A visible drive flare during charge helps both sides distinguish jump preparation from ordinary maneuvering. Show the destination marker only to the issuing player.
+
+A fleet recall routes strike craft to available carriers or the mothership, sends other dependent hulls to the mothership and aligns independent drives. Show remaining docking time by group, disabled drives and a named list of ships at risk, including passengers aboard stranded carriers. Require confirmation before abandoning any vessel. Keep transit capacity separate from repair throughput so a full 500-ship roster can embark given enough time. External transit clamps could accommodate cruisers.
 
 In the [Act 1 finale](act-1.md), the storm opens in normal space. A ship can be close enough to cross safely and still need to dock for the subsequent jump.
 

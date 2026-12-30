@@ -12,16 +12,18 @@ A mission moves from briefing and arrival through exploration, development and o
 
 ## Four-act exodus
 
-The Sarvan Empire enslaved the player’s people and put them to work building its infrastructure. While mining, they rediscover the derelict mothership that once carried their ancestors into Sarvan territory. The builders restore it in secret and flee toward a world foretold by their priests. Multiple factions enter the story over the journey.
+Every faction in the campaign is human. Famine drove the player’s ancestors to seek refuge in Sarvan territory. Another empire took their original homeworld. Under Sarvan rule, the migrants and their descendants spent thousands of years enslaved as the empire’s construction workforce.
+
+The priests preserve the history of the migration, interpret the prophecy and advise the commander throughout the journey. The mothership has no intelligence of its own. The crew must interpret its surviving records and restore its systems. While mining, they rediscover the derelict mothership that once carried their ancestors into Sarvan territory. The builders restore it in secret and flee toward a world foretold by their priests. Multiple factions enter the story over the journey.
 
 | Act | Campaign objective |
 |---|---|
 | [1 · Rebuild and escape](act-1.md) | Rebuild under Sarvan pursuit. A deadly nebula storm parts for the mothership and nearby ships, then closes on the pursuing armada and destroys it. |
-| 2 · The crossing | Travel toward the promised world, free of Sarvan pursuit. Attempt diplomacy with other empires and species. If talks fail, choose war or avoidance where possible. Branching paths are under consideration. |
+| 2 · The crossing | Travel toward the promised world, free of Sarvan pursuit. Attempt diplomacy with other human civilizations. If talks fail, choose war or avoidance where possible. Branching paths are under consideration. |
 | 3 · The homeworld | Conquer the promised world. |
 | 4 · The surrounding territory | Take control of the territory around the homeworld. |
 
-The wording of the prophecy and the identity of later factions remain open. Act boundaries need not coincide with mothership transformations.
+Whether the promised world is the lost homeworld remains open, as do the wording of the prophecy and the identities of later factions. Act boundaries need not coincide with mothership transformations.
 
 ## Persistent state
 

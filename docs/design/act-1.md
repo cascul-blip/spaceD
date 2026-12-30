@@ -4,7 +4,7 @@
 
 ## Agreed direction
 
-The player’s people once migrated into Sarvan territory aboard a great mothership. The Sarvan Empire enslaved them and made them its construction workforce. During mining operations they uncover the very ship that carried them there. They use their skills to bring it barely back to life before the Sarvan notice their absence. They flee with two harvesters and a handful of other vessels. Their priests have prophesied a world where their people will make a home.
+Fleeing famine, the player’s ancestors migrated into Sarvan territory aboard a great mothership. For thousands of years the Sarvan Empire held their people in slavery and forced them to build its infrastructure. During mining operations they uncover the very ship that carried them there. They use their skills to bring it barely back to life before the Sarvan notice their absence. They flee with two harvesters and a handful of other vessels. Their priests have prophesied a world where their people will make a home.
 
 The fugitives rebuild while fighting only the outer patrols of an overwhelmingly superior army. In the finale the Sarvan box them in against a deadly nebula storm. As the mothership approaches, the storm miraculously parts for it and any ships close enough to it. The pursuing fleet follows into the opening. The storm closes on the Sarvan and destroys the entire pursuing force. The survivors begin Act 2 free of pursuit.
 
@@ -52,11 +52,11 @@ When a scout loses contact, its formation searches the last known position. Disp
 
 ### 1. The Buried Ship
 
-Two harvesters cut into a mineral seam. One cutter exposes a row of fasteners, evenly spaced for hundreds of meters. As the camera pulls back, the miners recognize a hull. Inside, a migration register bears their own family names.
+Two harvesters cut into a mineral seam. One cutter exposes a row of fasteners, evenly spaced for hundreds of meters. As the camera pulls back, the miners recognize a hull. Inside, a priest recognizes the opening lines of a prayer inscribed beside a sealed door. The miners have heard those lines at every departure for the pits. The inscription continues with a verse their families have lost. It names the ship. An engineer finds that same name stamped into the keel plates.
 
 Use the harvesters to clear the buried launch doors and bring the power system online. The builders can restore propulsion, one bay and the jump drive before the next Sarvan shift check. Leave the remaining damage for the campaign. Give the player a few workboats or escorts and the two harvesters. The first flight order takes the mothership out of the mine.
 
-Teach recall by docking the two harvesters the player has just flown. Show the approaching inspection patrol and give enough time to recover everyone. The first fleet jump carries the escapees out of the mining district. At the close, a priest names the promised world.
+Teach recall by docking the two harvesters the player has just flown. Have the player align the bow with the departure marker while the harvesters return. The miners know which side of the ship still has intact armor, so the approach of the inspection patrol gives that turn a cost. Show the approaching inspection patrol and give enough time to recover everyone. The first fleet jump carries the escapees out of the mining district. At the close, a priest names the promised world.
 
 ### 2. Two Wells
 
