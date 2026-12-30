@@ -4,14 +4,15 @@ In this single-player 3D space RTS, you command the Hoshi no Tami fleet as it es
 
 ![Amagi leaving the mining asteroid](docs/art/amagi-first-launch.png)
 
-## Game design document v0.13
+## Game design document v0.14
 
-**Current focus — [ship concepts](docs/design/ship-art.md) and [Act 1](docs/design/act-1.md).** Recover the ancestral mothership, escape the Sarvan Empire and cross the storm. See [fleet travel](docs/design/fleet.md#hyperspace-travel) for the rules governing departure. The [proposed technology tree](docs/design/technology-tree.md) still needs cost and pacing tests.
+**Current focus — [fleet gallery](docs/design/fleet-gallery.md) and [Act 1](docs/design/act-1.md).** Recover the ancestral mothership, escape the Sarvan Empire and cross the storm. See [fleet travel](docs/design/fleet.md#hyperspace-travel) for the rules governing departure. The [proposed technology tree](docs/design/technology-tree.md) still needs cost and pacing tests.
 
 | Chapter | Contents |
 |---|---|
 | [Campaign and presentation](docs/design/campaign.md) | Mission flow, persistence, difficulty, art direction and scale |
 | [Act 1](docs/design/act-1.md) | First enemy, visual direction, pursuit and escape missions |
+| [Fleet gallery](docs/design/fleet-gallery.md) | Four stages of Amagi, fleet recognition plates and Sarvan designs |
 | [Ship concept art](docs/design/ship-art.md) | Amagi’s first launch, Hotaru harvester and Tsubame fighter |
 | [Fleet command](docs/design/fleet.md) | Camera, controls, movement, veterancy and ship roster |
 | [Mothership and economy](docs/design/industry.md) | Harvesting, modules, construction, docking, repairs, salvage and capture |
@@ -36,5 +37,6 @@ This is a design archive. No game build exists yet. Each chapter distinguishes a
 - **v0.11** set the title, the Hoshi no Tami identity, the 600,000-person manifest, two branches of leadership and an established player character.
 - **v0.12** named Yakusoku, established succession by royal designation, confirmed a male protagonist and placed the evacuation after months of secret restoration. The campaign may span years to decades.
 - **v0.13** introduced the first three ship concepts and confirmed Kaito Shimizu, the restored monarchy, the asteroid colony and a 20-year campaign framework.
+- **v0.14** added 14 concept illustrations covering the rest of the player roster and 15 proposed Sarvan designs.
 
 Later decisions take precedence. Keep new answers alongside the relevant rules and update the resume point when the discussion moves on.
