@@ -199,7 +199,8 @@ func verify_harvesters() -> bool:
 func verify_cycle() -> bool:
     var gate := ship.find_child("Ore_grille") as Node3D
     var ore := ship.find_child("Ore_00") as Node3D
-    if not gate or not ore:
+    var door := ship.find_child("Ore_grille_mesh") as MeshInstance3D
+    if not gate or not ore or not door:
         return false
     player.seek(0.0, true)
     var closed := gate.to_global(Vector3.DOWN * 5.5)
@@ -208,6 +209,16 @@ func verify_cycle() -> bool:
     if travel.y < 4.9 or travel.z < 5.4 or ore.scale.x < 0.9:
         return false
     for side in ["Port", "Starboard"]:
+        var harness := ship.find_child("Harness_" + side + "_mesh") as MeshInstance3D
+        if not harness:
+            return false
+        for frame in range(193):
+            player.seek(frame / 24.0, true)
+            var hoses := harness.global_transform * harness.get_aabb()
+            var intake := door.global_transform * door.get_aabb()
+            if hoses.end.x >= intake.position.x and hoses.position.x <= intake.end.x:
+                push_error("%s hoses enter intake at frame %d" % [side, frame + 1])
+                return false
         var wrist := ship.find_child("Wrist_" + side) as Node3D
         var beam := ship.find_child("Cutter_" + side) as Node3D
         var hook := ship.find_child("Upper_" + side) as Node3D

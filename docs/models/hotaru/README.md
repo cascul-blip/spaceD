@@ -30,7 +30,7 @@ Both shoulders now have separate armor plates over a structural spar, a recessed
 
 Edit the assembly collections directly in Blender 4.3.2. Select the **Shoulder** camera for the close-up at 1600 × 980. The mechanism is rigged. Final surface detailing and materials remain pending.
 
-The preview exports contain 39,284, 14,548, 5,660 and 2,306 triangles. The three reduced meshes are automatic previews. Check silhouettes at play distance before using them in a fleet. Run these commands from the repository root after saving edits. The exporter batches parts by moving pivot in a separate Blender process.
+The preview exports contain 39,284, 14,550, 5,660 and 2,306 triangles. The three reduced meshes are automatic previews. Check silhouettes at play distance before using them in a fleet. Run these commands from the repository root after saving edits. The exporter batches parts by moving pivot in a separate Blender process.
 
 ```sh
 blender -b art_source/hotaru.blend --python-exit-code 1 -P art_source/scripts/check_harvest.py

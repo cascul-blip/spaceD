@@ -44,11 +44,28 @@ for frame in range(scene.frame_start, scene.frame_end + 1):
     scene.frame_set(frame)
     gate = surface(parts["Ore_grille"].children)
     clear(gate, fixed, "grille and hull")
+    # Curved hoses and their moving collars are excluded from the fixed hull.
+    # Check the full width of the door even when it has swung overhead.
+    half_width = max(
+        abs((obj.matrix_world @ Vector(corner)).x)
+        for obj in parts["Ore_grille"].children
+        for corner in obj.bound_box
+    )
+    deps = bpy.context.evaluated_depsgraph_get()
     tools = []
     for side in ("Port", "Starboard"):
 
         def pivot(prefix):
             return parts[f"{prefix}_{side}"]
+
+        sign = -1 if side == "Port" else 1
+        for obj in pivot("Harness").children:
+            evaluated = obj.evaluated_get(deps)
+            if any(
+                sign * (evaluated.matrix_world @ Vector(corner)).x <= half_width
+                for corner in evaluated.bound_box
+            ):
+                raise ValueError(f"Frame {frame}: {obj.name} enters the intake lane")
 
         hook = surface(pivot("Upper").children)
         tooth = surface(pivot("Lower").children)
