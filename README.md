@@ -6,7 +6,7 @@ In this single-player 3D space RTS, you command the Hoshi no Tami fleet as it es
 
 ## Fleet models
 
-[Hotaru harvester](docs/models/hotaru/README.md) · [Tsubame fighter](docs/models/tsubame/README.md)
+[Hotaru v1 · animated harvester](docs/models/hotaru/README.md) · [Hotaru v2 · engineering references](docs/models/hotaru-v2/README.md) · [Tsubame fighter](docs/models/tsubame/README.md)
 
 Import [game/project.godot](game/project.godot) in Godot 4 and press F5. The viewer opens on Hotaru. Press A to pause the mining cycle, T for Tsubame or H for Hotaru.
 

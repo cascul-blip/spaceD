@@ -1,4 +1,6 @@
-# HAR-01 · Hotaru
+# HAR-01 · Hotaru v1
+
+This is the preserved mechanical prototype. See [Hotaru v2](../hotaru-v2/README.md) for the separate visual design study.
 
 [Concept sheet](../../art/hotaru.png) · [Eight-second video](turntable.mp4) · [Editable Blender model](../../../art_source/hotaru.blend) · [Animated GLB](../../../game/assets/hotaru/harvester_0.glb)
 
