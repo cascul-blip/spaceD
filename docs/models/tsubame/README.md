@@ -6,7 +6,7 @@
 
 ## Silhouette revision
 
-The main guns sit 1.82 m apart in two recessed channels flanking the nose. The [top view](top.png) shows the swept wingtips reaching just behind the nozzles. In the [rear view](rear.png), each tail curves around the outer side of its drive. The guards taper into twin blades that extend 8 m beyond the engines.
+The main guns sit 1.82 m apart in two recessed channels flanking the nose. The [top view](top.png) shows the swept wingtips reaching just behind the nozzles. In the [rear view](rear.png), each tail curves around the outer side of its drive. The twin blades extend 8 m beyond the engines. Their inner edges run parallel, 5.04 m apart, while each outer edge tapers to a point on the inner edge.
 
 ## Inspect the model
 
@@ -25,9 +25,9 @@ The fighter measures 22 m long, 14 m across and 3.53 m high. Its nose points alo
 
 | Viewer key | GLB | Triangles |
 |---|---|---:|
-| 1 | fighter_0 | 5,804 |
+| 1 | fighter_0 | 5,752 |
 | 2 | fighter_1 | 2,000 |
-| 3 | fighter_2 | 500 |
+| 3 | fighter_2 | 498 |
 | 4 | fighter_3 | 98 |
 
 This is an inspection prototype. The viewer switches levels manually. The lowest detail hulls use mesh reduction and are intended for distant views. Check transitions at tactical camera distances before setting thresholds. The amber canopy is opaque. The armor uses planar UVs, so side markings share the top projection. The ventral fins and bay housings interpret parts hidden in the reference. Flight simulation, weapon behavior and trails are still pending.

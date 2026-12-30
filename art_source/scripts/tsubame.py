@@ -65,14 +65,22 @@ def mesh(name, verts, faces, mat):
     return obj
 
 
-def loft(name, rings, mat):
+def loft(name, rings, mat, tip=None):
     n = len(rings[0])
     last = n * (len(rings) - 1)
-    faces = [tuple(range(n)), tuple(range(last, last + n))]
+    verts = sum(rings, [])
+    faces = [tuple(range(n))]
+    if tip is None:
+        faces.append(tuple(range(last, last + n)))
+    else:
+        apex = len(verts)
+        verts.append(tip)
+        for i in range(n):
+            faces.append((last + i, last + (i + 1) % n, apex))
     for i in range(last):
         j = i + 1 if (i + 1) % n else i + 1 - n
         faces.append((i, j, j + n, i + n))
-    return mesh(name, sum(rings, []), faces, mat)
+    return mesh(name, verts, faces, mat)
 
 
 def shell(name, mat, stations, side=1):
@@ -262,6 +270,8 @@ for s, tag in [(-1, "Port"), (1, "Starboard")]:
     )
     # A hollow arc wraps each drive. Narrow the arc aft of the nozzle
     # and lift its centerline to carry the same skin into the tail blade.
+    blade_x = 2.52
+    tip = (s * blade_x, -16, 0.52)
     rings = []
     for y, z, inner, outer, degrees in [
         (-1.6, -0.14, 1.17, 1.7, 54),
@@ -269,21 +279,30 @@ for s, tag in [(-1, "Port"), (1, "Starboard")]:
         (-5.2, -0.14, 1.18, 2.09, 66),
         (-6.3, -0.14, 1.13, 2.03, 51),
         (-7.6, 0, 1.28, 1.98, 23),
-        (-10, 0.19, 1.58, 2.17, 11),
-        (-13, 0.34, 2.03, 2.41, 5),
-        (-16, 0.52, 2.72, 2.78, 0.8),
+        (-10, 0.19, 1.12, 1.66, 14),
+        (-13, 0.34, 1.08, 1.36, 7),
     ]:
         angles = [degrees * pi / 180 * (i / 3 - 1) for i in range(7)]
-        rings.append([
-            (s * (1.46 + r * cos(a)), y, z + (inner + (r - inner) * 0.46) * sin(a))
-            for r, arc in [(outer, angles), (inner, reversed(angles))]
-            for a in arc
-        ])
-    tail = loft(tag + " Swallowtail", rings, armor)
+        ring = []
+        for r, arc in [(outer, angles), (inner, reversed(angles))]:
+            for a in arc:
+                x = 1.46 + r * cos(a)
+                if y <= -6.3:
+                    # Keep the inside rail parallel to the keel in plan view.
+                    # Only the outside edge moves inward, 10 cm per station metre.
+                    low = inner * cos(angles[0])
+                    fraction = (r * cos(a) - low) / (outer - low)
+                    x = blade_x + fraction * (y - tip[1]) * 0.1
+                height = z + (inner + (r - inner) * 0.46) * sin(a)
+                ring.append((s * x, y, height))
+        rings.append(ring)
+    tail = loft(tag + " Swallowtail", rings, armor, tip)
     tail.data.materials.append(navy)
     # The inner surface of the drive guard is lined in indigo.
+    first_strip = 1 + len(rings[0])  # root cap and tip triangles
     for face in tail.data.polygons:
-        if 2 <= face.index < 2 + 5 * 14 and 7 <= (face.index - 2) % 14 < 13:
+        strip, edge = divmod(face.index - first_strip, len(rings[0]))
+        if 0 <= strip < 5 and 7 <= edge < 13:
             face.material_index = 1
     panel(
         "Ventral fin",
@@ -291,7 +310,7 @@ for s, tag in [(-1, "Port"), (1, "Starboard")]:
         [
             (-2.6, 2.65, 3, -0.38, 0.18),
             (-4.8, 2.89, 3.44, -0.73, 0.31),
-            (-7.1, 3.32, 3.43, -1.64, 0.07),
+            (-7.1, 3.25, 3.36, -1.64, 0.07),
         ],
     )
     panel(
