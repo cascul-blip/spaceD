@@ -81,7 +81,7 @@ def solid(mat, pos, verts, faces, bevel, name):
             bm,
             geom=list(bm.edges),
             offset=bevel,
-            segments=3 if bevel >= 0.2 else 2,
+            segments=1 if bevel >= 0.2 or name in ("Hook", "Mandible") else 2,
             clamp_overlap=True,
         )
     bm.to_mesh(data)
@@ -96,6 +96,20 @@ def solid(mat, pos, verts, faces, bevel, name):
 
 def box(mat, x, y, z, w, d, h, b=0, name="Panel"):
     a, c = w / 2, d / 2
+    # Clip the corners of small service plates, lamps and grille inserts too.
+    if not b:
+        cut = min(a, c) * 0.32
+        profile = [
+            (-a + cut, -c),
+            (a - cut, -c),
+            (a, -c + cut),
+            (a, c - cut),
+            (a - cut, c),
+            (-a + cut, c),
+            (-a, c - cut),
+            (-a, -c + cut),
+        ]
+        return prism(mat, (x, y, z), 2, h, profile, 0, name)
     return prism(mat, (x, y, z), 2, h, [(-a, -c), (a, -c), (a, c), (-a, c)], b, name)
 
 
@@ -173,15 +187,69 @@ def hose(x, y0, y1, z, arch, radius):
         pin(sand, x, y, z + 0.18, radius * 1.72, 0.08, 2)
 
 
+# Longitudinal sections share the shoulder's high ridge and tucked belly.
+# Each station is (Y, half-width, half-height, Z). The end rings contract
+# to form sloped transitions instead of terminating in a square flange.
+def casing(mat, x, stations, name):
+    outline = [
+        (-0.56, 1),
+        (0.56, 1),
+        (1, 0.22),
+        (0.92, -0.34),
+        (0.53, -0.94),
+        (0, -1),
+        (-0.53, -0.94),
+        (-0.92, -0.34),
+        (-1, 0.22),
+    ]
+    return loft(
+        mat,
+        [[(x + u * w, y, z + v * h) for u, v in outline] for y, w, h, z in stations],
+        name,
+    )
+
+
 hull = link = joint("Hotaru", (0, 0, 0))
-box(navy, 0, -11, -0.7, 24, 23, 9, 1.5, "Keel")
-for i in range(5):
-    box(steel, 0, -13 - i * 1.52, 4, 11, 0.78, 0.63, 0.16)
-box(steel, 0, -10, -4.65, 19, 28, 2.5, 0.7)
-box(navy, 0, -22, 0, 17, 8, 8, 1)
-box(ivory, 0, -21, 3.3, 14, 7, 3, 0.65)
-for i in range(-3, 4):
-    box(rubber, i * 1.45, -21, 4.8, 1, 4, 0.16)
+casing(
+    navy,
+    0,
+    [
+        (0.5, 10.8, 4, -0.65),
+        (-4, 12, 4.65, -0.65),
+        (-16, 10.5, 4.5, -0.8),
+        (-23, 7.4, 3.92, -0.83),
+        (-27, 4.2, 2.6, -0.75),
+    ],
+    "Keel",
+)
+casing(
+    steel,
+    0,
+    [(4, 7, 1, -4.64), (-9, 10, 1.35, -4.52), (-23, 5, 1.14, -4.18)],
+    "Ventral spine",
+)
+casing(
+    ivory,
+    0,
+    [
+        (-15, 6.8, 1.2, 2.95),
+        (-19, 7.42, 2.35, 3.26),
+        (-23.2, 6.24, 1.9, 3),
+        (-26.45, 3.94, 1.3, 1),
+    ],
+    "Dorsal wedge",
+)
+for j in range(6):
+    y = -16.2 - j * 0.95
+    z = 4.54 + 0.35 * j if j < 3 else 5.57 - 0.19 * (j - 3)
+    for side in (-1, 1):
+        box(steel, side * 2.1, y, z, 4.24, 0.6, 0.46, 0.11).rotation_euler.z = (
+            side * 0.2
+        )
+casing(rubber, 0, [(-26, 4.9, 2.97, -0.86), (-27.45, 3.84, 2.29, -0.8)], "Reactor vent")
+for i in range(-2, 3):
+    pin(steel, i * 1.19, -27.56, -0.82, 0.56, 0.43, 1, 6)
+    pin(rubber, i * 1.19, -27.8, -0.82, 0.41, 0.1, 1, 6)
 
 # A real recess behind the front grille leaves the entire swept volume clear.
 box(rubber, 0, 0.8, 0, 16, 0.6, 10)
@@ -217,7 +285,27 @@ for f, angle in [(1, 0), (32, 0), (53, 85), (75, 85), (94, 0), (129, 0)]:
     gate.keyframe_insert(data_path="rotation_euler", frame=f)
 link = hull
 
-cab_layer(steel, "Bridge mount", [(3.4, 3.7, -0.8, -11, 2), (6.28, 4.8, 1.7, -10.7, 3)])
+# Measure from the high point of the main shoulder to the underside of the sill.
+crest_height = 7.29
+sill_height = crest_height + 0.7
+cab_layer(
+    steel,
+    "Bridge mount",
+    [
+        (3.4, 3.7, -0.8, -11, 2),
+        (6.4, 4.63, 1.72, -10.65, 3),
+        (sill_height, 3.72, 0.96, -10, 2.5),
+    ],
+)
+cab_layer(
+    navy,
+    "Isolation collar",
+    [
+        (sill_height - 0.38, 4.13, 1.47, -10.3, 2.8),
+        (sill_height + 0.12, 4.34, 1.63, -10.65, 3),
+    ],
+)
+link = joint("Cabin", (0, 0, sill_height - 5.83), hull)
 cab_layer(
     ivory,
     "Bridge sill",
@@ -284,6 +372,7 @@ box(navy, -7.25, 0.68, 8.47, 0.14, 0.23, 3.9, 0.04).rotation_euler.x = 0.784
 for x, h in [(-9, 3.3), (-8, 2), (-7.5, 2.5)]:
     pin(steel, x, -8, 10.75 + h / 2, 0.085, h, 2)
 pin(lamp, -9, -8, 14.05, 0.14, 0.32, 2)
+link = hull
 box(steel, 3.6, -6, 4.3, 5, 8, 2, 0.4)
 for i in range(6):
     box(navy, 3.6, -8.7 + i, 5.3, 4, 0.65, 0.36)
@@ -344,7 +433,7 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
         (-8.12, 0.19),
         (-6.91, 4.01),
         (-3.43, 6.98),
-        (3.47, 7.29),
+        (3.47, crest_height),
         (7.81, 6.11),
         (13.86, 1.84),
         (13.23, -1.36),
@@ -432,7 +521,7 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
             (-8.12, 0.19),
             (-6.91, 4.01),
             (-3.43, 6.98),
-            (3.47, 7.29),
+            (3.47, crest_height),
             (7.81, 6.11),
             (9.27, 5.08),
             (9.27, 1.2),
@@ -521,51 +610,196 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
             "Fleet star",
         )
     x = s * 10.6
-    # Aft equipment pallets, hand rails and twin rectangular ion drives.
-    box(navy, x, -14, 0, 8.6, 16, 9, 0.85)
+    # A tapered service trunk ties the cargo shells to the twin drives.
+    casing(
+        navy,
+        x,
+        [
+            (-5, 4.2, 4.52, 0.18),
+            (-10, 5.25, 5, 0),
+            (-18, 4.58, 4.46, 0),
+            (-22, 3.96, 3.92, 0),
+            (-27, 3.35, 3.24, 0),
+        ],
+        "Service trunk",
+    )
     for j in range(3):
-        y = -9.25 - 4.9 * j
-        prism(
+        y = -9.45 - j * 4.53
+        w = 5.72 - j * 0.38
+        h = 5.52 - j * 0.35
+        casing(
             ivory,
-            (x, y, 0),
-            1,
-            4.74,
+            x,
             [
-                (-4.72, -2.6),
-                (-3.26, -4.3),
-                (3.26, -4.3),
-                (4.72, -2.6),
-                (4.72, 1.93),
-                (3.09, 3.61),
-                (-3.09, 3.61),
-                (-4.72, 1.93),
+                (y + 2.14, w - 0.5, h - 0.52, 0),
+                (y + 1.14, w, h, 0.12),
+                (y - 1.4, w - 0.18, h - 0.13, 0.02),
+                (y - 2.14, w - 0.69, h - 0.54, -0.1),
             ],
-            0.21,
-            "Cargo pallet",
+            "Cargo shell",
         )
-        box(steel, x, y, 4.4, 6.3, 4.4, 2.16, 0.38)
-        box(navy, x, y, 5.46, 4.78, 3.2, 0.46, 0.15)
-        box(navy, s * 15.34, y, 0, 0.15, 2.25, 1.62)
-        box(lamp, s * 15.45, y, 0.15, 0.13, 0.88, 0.23)
-        box(steel, x, y, -4.6, 7, 3.75, 1.3, 0.19)
-    for y in (-7, -11.75, -16.65, -21):
-        pin(yellow, s * 14, y, 4.69, 0.095, 2.6, 2, 6)
-    pin(yellow, s * 14, -14, 6, 0.11, 14, 1, 8)
-    for k in range(4):
-        box(steel, x, -25.9 + k * 0.84, 4.74, 3.65, 0.44, 0.23)
-    pin(steel, x, -7.6, 6, 0.49, 0.72, 2)
-    pin(lamp, x, -7.6, 6.55, 0.37, 0.56, 2)
-    for y in (-9.25, -14.15, -19.05):
-        box(steel, s * 15.35, y, -2.22, 0.12, 3.5, 0.48)
+        casing(
+            steel,
+            x,
+            [
+                (y - 2.12, w - 0.65, h - 0.56, -0.1),
+                (y - 2.48, w - 0.61, h - 0.52, -0.1),
+            ],
+            "Pallet lock",
+        )
+        # Sloping skids and recessed marker lights below each ridge.
+        cheek(
+            navy,
+            10.6 + w - 0.52,
+            10.6 + w - 0.13,
+            [(y + 1.36, 0.55), (y + 0.78, -0.76), (y - 1.2, -1.36), (y - 0.89, 0.49)],
+            0.08,
+            "Skid",
+        )
+        cheek(
+            lamp,
+            10.6 + w - 0.15,
+            10.6 + w - 0.05,
+            [(y + 0.59, 0.11), (y + 0.4, -0.21), (y - 0.62, -0.42), (y - 0.5, -0.12)],
+            0.02,
+            "Cargo light",
+        )
+        prism(
+            steel,
+            (x, y, h - 0.1),
+            2,
+            0.52,
+            [
+                (-2.33, 0.47),
+                (-1.66, 1.25),
+                (1.66, 1.25),
+                (2.33, 0.47),
+                (2, -1.02),
+                (0, -1.52),
+                (-2, -1.02),
+            ],
+            0.08,
+            "Cargo access",
+        )
+        for k in (-1, 0, 1):
+            box(
+                navy, x, y + k * 0.51, h + 0.18, 2.58, 0.26, 0.14, 0.046
+            ).rotation_euler.z = (s * 0.12)
         for k in (-1, 1):
-            box(sand, s * 15.35, y + k * 1.65, 0.45, 0.13, 0.21, 2.64)
-    box(navy, x, -26, 0, 8.3, 11.4, 8.5, 1)
-    box(ivory, x, -25, 0.48, 8.85, 5.9, 8.47, 1.14)
-    for y in (-22.3, -28.3, -30.3):
-        box(steel, x, y, 0, 8.57, 0.64, 8.75, 0.27)
-    box(rubber, x, -31.72, 0, 7.5, 1.56, 7.6, 0.64)
+            pin(yellow, x + s * 2.35, y + k * 0.98, h + 0.16, 0.09, 1.12, 2, 8)
+        pin(yellow, x + s * 2.35, y, h + 0.72, 0.105, 2.18, 1, 8)
+
+    # External hydraulic lines, matching the arm hardware.
+    for dx in (-0.44, 0.44):
+        hose(x + dx, -22.9, -19.42, 4.05, 1.0, 0.15)
+    pin(steel, x, -8.2, 5.84, 0.46, 0.72, 2, 10)
+    pin(lamp, x, -8.2, 6.34, 0.29, 0.42, 2, 10)
+
+    # Flared armor transitions to a stepped, recessed ion nozzle.
+    casing(
+        steel,
+        x,
+        [
+            (-20.84, 4.14, 4.24, 0),
+            (-23, 4.88, 4.55, 0),
+            (-29.55, 4.08, 3.94, 0),
+            (-31.6, 3.82, 3.53, 0),
+        ],
+        "Drive core",
+    )
+    casing(
+        ivory,
+        x,
+        [
+            (-21.61, 4.36, 4.44, 0),
+            (-24.06, 5.88, 5.42, 0.32),
+            (-26.46, 5.69, 5.08, 0.29),
+            (-29.42, 4.48, 4.25, 0),
+        ],
+        "Drive mantle",
+    )
+    for k in (-1, 1):
+        y = -25.23 + k * 0.47
+        casing(
+            red,
+            x,
+            [
+                (y + 0.26, 5.86 + 0.04 * k, 5.34 + 0.07 * k, 0.31),
+                (y - 0.24, 5.82 + 0.04 * k, 5.27 + 0.07 * k, 0.31),
+            ],
+            "Drive stripe",
+        )
+    # Faceted outboard guards and heat vanes.
+    cheek(
+        steel,
+        15.62,
+        16.48,
+        [
+            (-23.12, 0.75),
+            (-24.26, 1.53),
+            (-26.38, 1.21),
+            (-28.12, -0.64),
+            (-26.48, -1.58),
+            (-24.36, -1.06),
+        ],
+        0.095,
+        "Drive shield",
+    )
+    for k in range(3):
+        box(
+            navy, s * 16.49, -24.82 - 0.54 * k, 0, 0.14, 0.26, 1.69, 0.05
+        ).rotation_euler.x = 0.49
+
+    for y, w, h in [(-29.44, 4.55, 4.39), (-30.54, 4.27, 4.08), (-31.63, 4.06, 3.92)]:
+        casing(
+            navy,
+            x,
+            [
+                (y + 0.33, w - 0.21, h - 0.21, 0),
+                (y, w, h, 0),
+                (y - 0.39, w - 0.05, h - 0.05, 0),
+            ],
+            "Cooling band",
+        )
+        casing(
+            steel,
+            x,
+            [(y - 0.32, w, h, 0), (y - 0.46, w - 0.09, h - 0.09, 0)],
+            "Coolant fin",
+        )
+
+    casing(
+        rubber,
+        x,
+        [
+            (-31.85, 3.83, 3.72, 0),
+            (-32.5, 3.52, 3.39, 0),
+            (-32.5, 3.25, 3.08, 0),
+            (-32.12, 3.16, 2.99, 0),
+        ],
+        "Nozzle lip",
+    )
+    # A hollow throat leaves the emitter behind the lip.
+
     for i in range(-2, 3):
-        box(blue, x, -32.49, i * 1.16, 5.43, 0.02, 0.9)
+        z = i * 1.06
+        span = 3.11 - 0.54 * abs(i)
+        prism(
+            blue,
+            (x, -32.17, z),
+            1,
+            0.05,
+            [
+                (-span, -0.04),
+                (-span + 0.41, 0.4),
+                (span - 0.41, 0.4),
+                (span, -0.04),
+                (span - 0.5, -0.38),
+                (-span + 0.5, -0.38),
+            ],
+            0,
+            "Ion vane",
+        )
     joint("Engine_" + side, (x, -32.55, 0), hull)
     for y in (-24, 1):
         pin(steel, x, y, -5.26, 1.22, 1.6, 2)
@@ -673,57 +907,44 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
         # emitter, ending just above the short opposing tooth.
         if sign > 0:
             profile = [
-                (-0.18, 1.02),
-                (0.53, 1.02),
-                (1.4, 1.2),
-                (2.04, 1.12),
-                (2.48, 0.87),
-                (2.8, 0.46),
-                (2.98, -0.04),
-                (3.04, -0.56),
-                (3.32, -0.56),
-                (3.54, 0.1),
-                (3.6, 0.71),
-                (3.5, 1.29),
-                (3.2, 1.88),
-                (2.7, 2.38),
-                (2.02, 2.7),
-                (1.28, 2.76),
-                (0.5, 2.55),
-                (-0.21, 2.02),
+                (-0.16, 1.07),
+                (0.65, 1.07),
+                (1.42, 1.79),
+                (2.79, 1.33),
+                (3.09, -0.23),
+                (3.53, -0.33),
+                (3.6, -0.23),
+                (3.21, 1.98),
+                (1.34, 2.76),
+                (-0.17, 1.99),
             ]
             trim = [
-                (0.42, 1.81),
-                (1.26, 2.12),
-                (1.95, 2.07),
-                (2.61, 1.77),
-                (2.12, 2.22),
-                (1.31, 2.4),
-                (0.5, 2.14),
+                (0.43, 1.77),
+                (1.37, 2.09),
+                (2.55, 1.78),
+                (2.05, 2.16),
+                (1.33, 2.42),
+                (0.55, 2.1),
             ]
             width = 2.66
         else:
             profile = [
-                (-0.17, -1.01),
-                (0.69, -1.02),
-                (1.54, -1.27),
-                (2.24, -1.25),
-                (2.82, -1.01),
-                (3.04, -0.61),
-                (3.32, -0.61),
-                (3.26, -1.23),
-                (2.89, -1.68),
-                (2.18, -1.97),
-                (1.12, -2.09),
-                (0.14, -1.95),
-                (-0.17, -1.73),
+                (-0.17, -1.02),
+                (0.63, -1.02),
+                (1.62, -1.28),
+                (2.26, -1.13),
+                (3.09, -0.29),
+                (3.53, -0.39),
+                (2.22, -1.55),
+                (1.55, -1.76),
+                (-0.16, -1.93),
             ]
             trim = [
-                (0.54, -1.47),
-                (1.51, -1.62),
-                (2.42, -1.53),
-                (1.79, -1.79),
-                (0.57, -1.76),
+                (0.44, -1.28),
+                (1.55, -1.5),
+                (2.05, -1.39),
+                (1.71, -1.57),
+                (0.5, -1.73),
             ]
             width = 2.24
 
@@ -742,7 +963,7 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
                 v.co.x -= (center + v.co.x) * 0.16 * max(0, v.co.y - 0.75)
             part.data.update()
 
-        jaw_plate(yellow, profile, 0, width, 0.095, "Hook" if sign > 0 else "Mandible")
+        jaw_plate(yellow, profile, 0, width, 0.035, "Hook" if sign > 0 else "Mandible")
         for flank in (-1, 1):
             jaw_plate(navy, trim, flank * width / 2, 0.087, 0.027, "Jaw inlay")
         pin(steel, 0, 0, 0, 0.52, width + 0.25)

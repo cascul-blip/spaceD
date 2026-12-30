@@ -95,12 +95,12 @@ if hotaru:
         for side in ("Port", "Starboard"):
             for part in scene.objects["Shoulder_" + side].children_recursive:
                 part.hide_render = True
-        render("chute", (-110, 0, 0), 72, 1440, 580)
+        render("chute", (-110, 0, 0), 72, 1440, 580, (0, 0, 4))
     elif "intake" in sys.argv:
         scene.cycles.samples = 5
         for i in range(0, 128, 2):
             scene.frame_set(i+1)
-            render(f"intake/{i//2:03}", (-37, 130, 22), 57, 720, 440)
+            render(f"intake/{i//2:03}", (-37, 130, 22), 57, 720, 440, (0, 0, 2))
     elif "spin" in sys.argv:
         scene.cycles.samples = 4
         for i in range(128):
@@ -115,13 +115,14 @@ if hotaru:
             out = Path("/tmp")
         scene.frame_set(52)
         render("perspective", (-78, 109, 57), 81, 1500, 1000)
-        render("front", (0, 130, 0), 43, 1400, 1000)
+        render("front", (0, 130, 0), 43, 1400, 1000, (0, 0, 4))
+        render("rear", (0, -130, 0), 43, 1400, 1000, (0, 0, 4))
         render("top", (0, 0, 105), 79, 1200, 1200)
-        render("side", (-110, 0, 0), 79, 1440, 650)
+        render("side", (-110, 0, 0), 79, 1440, 650, (0, 0, 4))
         scene.frame_set(26)
-        render("closed", (-37, 130, 22), 57, 1400, 850)
+        render("closed", (-37, 130, 22), 57, 1400, 850, (0, 0, 2))
         scene.frame_set(111)
-        render("profile", (-110, 0, 0), 72, 1440, 580)
+        render("profile", (-110, 0, 0), 72, 1440, 580, (0, 0, 4))
         render("unload", (-85, -105, 85), 76, 1400, 980)
         for frame, name in [(1, "claw_closed"), (48, "claw_open")]:
             render_claw(frame, name, 1120, 840)

@@ -18,7 +18,20 @@ def surface(parts):
 
 
 scene = bpy.context.scene
-hull = surface(scene.objects["Hotaru"].children)
+hull = surface([*scene.objects["Hotaru"].children, *scene.objects["Cabin"].children])
+
+
+def heights(name):
+    part = scene.objects[name]
+    return ((part.matrix_world @ v.co).z for v in part.data.vertices)
+
+
+gap = min(heights("Bridge sill")) - max(heights("Crest"))
+print(f"Cabin sill above shoulder crest: {gap:.3f} m")
+if abs(gap - 0.7) > 0.03:
+    raise ValueError("Cabin sill height is outside tolerance")
+
+
 # Exclude the axle, which intentionally enters the hull at each end.
 gate = [
     o for o in scene.objects["Ore_grille"].children if not o.name.startswith("Spindle")
