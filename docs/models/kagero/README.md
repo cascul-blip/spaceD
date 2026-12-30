@@ -8,7 +8,7 @@
 
 [Port](blockout-port.png) · [Overhead](blockout-plan.png) · [Bow](blockout-bow.png) · [Stern](blockout-stern.png) · [Aft quarter](blockout-drives.png)
 
-The Phase 2 blockout establishes the primary hull volumes, four forward assault cannons, tiered dorsal bridge, and 2×2 quad-drive stern at roster scale (75 m). After bevels, the model measures **75.43 m** overall length (`Y = −37.62` to `+37.80`), **30.66 m** beam (`X = ±15.33`), and **27.07 m** height including the twin raked whip antennas (`Z = 0.00` keel baseline to `27.07`).
+The Phase 2 blockout establishes the primary hull volumes, four forward assault cannons, tiered dorsal bridge, and 2×2 quad-drive stern at roster scale (75 m). After bevels, the model measures **75.03 m** overall length (`Y = −37.62` to `+37.40`), **30.66 m** beam (`X = ±15.33`), and **27.07 m** height including the twin raked whip antennas (`Z = 0.00` keel baseline to `27.07`).
 
 ### Coordinate system and collections
 
@@ -17,7 +17,7 @@ Set 1 unit to 1 m. Forward is `+Y`, port is `−X`, starboard is `+X`, and up is
 | Collection | Contents |
 |---|---|
 | `01   Keel and machinery` | Octagonal structural inner core, ventral keel ribs and hatches, aft mechanical spine, lower flank trusses and viewport strips |
-| `02   Forward weapons` | Solid vertical central armored prow spine, ventral chin cap, and four heavy forward assault cannons (two vertically stacked pairs at `X = ±5.4`, `Z = 5.6` and `11.2`) |
+| `02   Forward weapons` | Solid vertical central armored prow spine, overarching brow/chin lips, deep recessed gun bays, and four heavy forward assault cannons (two vertically stacked pairs at `X = ±3.6`, `Z = 5.8` and `10.6`) |
 | `03   Hull armor  /  Port & Starboard` | Beveled ivory main flank armor belts, bow horizontal cheek dividers, lower hull skirts, and dorsal forward sensor blocks |
 | `04   Propulsion  /  Port & Starboard` | 2×2 quad-drive thruster nacelles (`X = ±8.2`, `Z = 4.6` and `13.0`) with ivory cowlings, dark octagonal nozzles, and cyan exhaust louvers |
 | `05   Bridge and masts` | Tiered mid-aft bridge tower, recessed amber window band, roof sensor cupola, mast pedestal, and twin raked whip antennas |
