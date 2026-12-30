@@ -4,7 +4,7 @@
 
 ## Agreed direction
 
-Fleeing famine, the player’s ancestors migrated into Sarvan territory aboard a great mothership. For 2,000 years the Sarvan Empire held their people in slavery and forced them to build its infrastructure. During mining operations the player discovers Amagi, the very ship that carried their ancestors there. They use their skills to bring it barely back to life before the Sarvan notice their absence. They flee with two harvesters and a handful of other vessels. Their priests have prophesied a return to their ancestral world, now occupied by another empire.
+Fleeing famine, the ancestors of the Hoshi no Tami migrated into Sarvan territory aboard a great mothership. For 2,000 years the Sarvan Empire held their people in slavery and forced them to build its infrastructure. During mining operations the player discovers Amagi, the very ship that carried their ancestors there. They use their skills to bring it barely back to life before the Sarvan notice their absence. They flee with two harvesters and a handful of other vessels. Their priests have prophesied a return to their ancestral world, now occupied by another empire.
 
 The fugitives rebuild while fighting only the outer patrols of an overwhelmingly superior army. In the finale the Sarvan box them in against a deadly nebula storm. As the mothership approaches, the storm miraculously parts for it and any ships close enough to it. The pursuing fleet follows into the opening. The storm closes on the Sarvan and destroys the entire pursuing force. The survivors begin Act 2 free of pursuit.
 

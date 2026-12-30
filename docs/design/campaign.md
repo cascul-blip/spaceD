@@ -12,13 +12,9 @@ A mission moves from briefing and arrival through exploration, development and o
 
 ## Four-act exodus
 
-Every faction in the campaign is human. Famine drove the player’s ancestors to seek refuge in Sarvan territory. Another empire took their original homeworld. Under Sarvan rule, the migrants and their descendants spent 2,000 years enslaved as the empire’s construction workforce.
+Every faction is human. The player civilization is the **Hoshi no Tami** (星の民), “People of the Stars.” They use this Japanese name in everyday speech and religious life. Famine drove their ancestors to seek refuge in Sarvan territory. Another empire took their original homeworld. The Sarvan enslaved the Hoshi no Tami for 2,000 years and forced them to build the empire’s infrastructure.
 
-The player discovers the ancestral mothership **Amagi** during mining operations and commands the fleet during the escape. Military command is independent of the priesthood. At the storm, a priest can urge the crossing. The commander gives the order to turn.
-
-Amagi carries a civilian population. Its size is open. The population gives the story human stakes while crew remains unlimited in gameplay. One proposed way to show this is to introduce a family at embarkation and hear from them again at the roll call after the storm.
-
-The priests preserve the history of the migration, interpret the prophecy and advise the commander throughout the journey. The mothership has no intelligence of its own. The crew must interpret its surviving records and restore its systems. While mining, they rediscover the derelict mothership that once carried their ancestors into Sarvan territory. The builders restore it in secret and flee toward a world foretold by their priests. Multiple factions enter the story over the journey.
+The player takes the role of an established protagonist with a name, appearance, personality and dialogue still to be written. This character discovers **Amagi** while mining and commands the fleet during the escape. The crew restores the ship in secret and interprets its surviving records. Amagi has no intelligence of its own.
 
 | Act | Campaign objective |
 |---|---|
@@ -29,18 +25,42 @@ The priests preserve the history of the migration, interpret the prophecy and ad
 
 The wording of the prophecy and the identity of the occupying empire remain open. Further divine interventions are likely. Only the storm crossing has been defined so far. Act boundaries need not coincide with mothership transformations.
 
-## Civilization name candidates
+## Leadership
 
-No selection yet. These are proposed uses of Hebrew and Japanese words and phrases as fictional names. The English readings are glosses.
+The Hoshi no Tami have two branches of leadership.
 
-| Name | Language | Meaning | Possible use |
-|---|---|---|---|
-| Bnei Shachar (בני שחר) | Hebrew | Children of dawn | An ancestral name that gains new meaning on the morning of the escape |
-| Bnei HaBrit (בני הברית) | Hebrew | Children of the covenant | A name preserved in prayers through generations of enslavement |
-| Akebono (曙) | Japanese | Dawn or daybreak | A short name for the people, easy to use in radio calls and diplomatic titles |
-| Hoshi no Tami (星の民) | Japanese | People of the stars | A name that recalls the migration even after centuries confined to the mines |
+- **Government** oversees civilian affairs and fleet defense. The commander leads military operations within the government.
+- **Priesthood** preserves the history of the migration, interprets the prophecy and advises the commander. The priests have no military command authority.
 
-An optional pairing uses Bnei Shachar in the old prayers and Akebono as the everyday name. Both evoke dawn. One could survive in a verse and the other in the miners’ customary greeting.
+At the storm, a priest urges the crossing. The commander gives the order to turn.
+
+## Population aboard Amagi
+
+The opening population includes civilians and military personnel. Crew remains unlimited in gameplay. A proposed recurring scene follows a family from embarkation to the roll call after the storm.
+
+| Population group | People | Share |
+|---|---:|---:|
+| Children and dependents | 132,000 | 22% |
+| Industrial workers | 144,000 | 24% |
+| Engineers and technicians | 72,000 | 12% |
+| Agricultural personnel | 48,000 | 8% |
+| Medical personnel | 19,200 | 3.2% |
+| Scientists and educators | 16,800 | 2.8% |
+| Military personnel | 60,000 | 10% |
+| Religious personnel | 4,800 | 0.8% |
+| Civilian administration and services | 43,200 | 7.2% |
+| Other civilians | 60,000 | 10% |
+| **Total** | **600,000** | **100%** |
+
+## Homeworld name candidates
+
+The homeworld will have a Japanese name expressing the promise of return. The choice is open.
+
+| Candidate | Japanese | Reading in the story |
+|---|---|---|
+| Yakusoku no Hoshi | 約束の星 | The Star of Promise. The word hoshi can also refer to a planet and echoes Hoshi no Tami. |
+| Yakusoku no Chi | 約束の地 | The Promised Land. The familiar phrase foregrounds the prophecy. |
+| Yakusoku no Furusato | 約束の故郷 | The Promised Homeland. Furusato evokes the place a family comes from. |
 
 ## Persistent state
 
