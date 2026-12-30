@@ -13,6 +13,8 @@ const HARVESTERS = [
     preload("res://assets/hotaru/harvester_3.glb")
 ]
 var hotaru := true
+var player: AnimationPlayer
+var paused := false
 var camera := Camera3D.new()
 var caption := Label.new()
 var ship: Node3D
@@ -42,7 +44,7 @@ func _ready() -> void:
     add_child(controls)
     controls.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
     controls.position = Vector2(32, 750)
-    controls.text = "H  Hotaru     T  Tsubame     /     Drag  Orbit     Wheel  Zoom     /     Space  Spin     1–4  Detail     R  Reset"
+    controls.text = "H  Hotaru     T  Tsubame     /     Drag  Orbit     Wheel  Zoom     /     Space  Spin     A  Harvest     1–4  Detail     R  Reset"
     controls.modulate = Color("96cddd")
     show_model(0)
     if "--verify" in OS.get_cmdline_user_args():
@@ -57,11 +59,27 @@ func add_sun(angles: Vector3, color: Color, power: float) -> void:
     sun.light_energy = power
 
 
-func show_model(level: int) -> void:
+func show_model(level: int, restart := false) -> void:
+    var time := 0.0
+    if restart:
+        paused = false
+    elif is_instance_valid(player):
+        time = player.current_animation_position
+    player = null
     if ship:
         ship.free()
     ship = (HARVESTERS if hotaru else MODELS)[level].instantiate()
     add_child(ship)
+    if hotaru:
+        player = ship.find_child("AnimationPlayer") as AnimationPlayer
+        if not player or not player.has_animation("Scene"):
+            push_error("Missing Hotaru harvesting animation")
+            get_tree().quit(1)
+            return
+        player.get_animation("Scene").loop_mode = Animation.LOOP_LINEAR
+        player.play("Scene")
+        player.seek(time, true)
+        player.speed_scale = 0.0 if paused else 1.0
     var title := "HAR-01    /    HOTARU" if hotaru else "FTR-01    /    TSUBAME"
     caption.text = title + "      •      LOD %d" % level
 
@@ -85,6 +103,10 @@ func _unhandled_input(event: InputEvent) -> void:
             camera.size = minf(120, camera.size * 1.1)
     if event is InputEventKey and event.pressed and not event.echo:
         match event.keycode:
+            KEY_A:
+                if player:
+                    paused = not paused
+                    player.speed_scale = 0.0 if paused else 1.0
             KEY_SPACE:
                 spin = not spin
             KEY_1, KEY_2, KEY_3, KEY_4:
@@ -95,7 +117,7 @@ func _unhandled_input(event: InputEvent) -> void:
                 yaw = -0.86
                 pitch = 0.56
                 camera.size = 57 if hotaru else 19
-                show_model(0)
+                show_model(0, true)
 
 
 func verify_models() -> void:
@@ -133,7 +155,7 @@ func verify_models() -> void:
         push_error("Hotaru geometry or detail check failed")
         get_tree().quit(1)
         return
-    print("Verified four Hotaru models, dimensions and detail levels")
+    print("Verified four Hotaru models and harvesting cycles")
     get_tree().quit()
 
 
@@ -144,14 +166,65 @@ func verify_harvesters() -> bool:
         var body := ship.find_child("Hotaru") as MeshInstance3D
         if not body or not body.mesh:
             return false
-        var count := body.mesh.get_faces().size() / 3
-        var bounds := body.get_aabb().size
-        print("Hotaru LOD ", level, " triangles ", count, " size ", bounds)
+        if not player or absf(player.current_animation_length - 8.0) > 0.01:
+            return false
+        var count := 0
+        for part in ship.find_children("*", "MeshInstance3D"):
+            count += part.mesh.get_faces().size() / 3
+        if level > 0 and (absf(player.current_animation_position - 3.6) > 0.01 or player.speed_scale != 0.0):
+            return false
+        # Extended arms with the jaws opening, before the sweep.
+        player.seek(2.125, true)
+        var bounds := body.get_aabb()
+        for part in ship.find_children("*", "MeshInstance3D"):
+            if not part.name.begins_with("Ore_") and not part.name.begins_with("Cutter_"):
+                bounds = bounds.merge(part.global_transform * part.get_aabb())
+        print("Hotaru LOD ", level, " triangles ", count, " size ", bounds.size)
         if count <= 0 or count >= previous:
             return false
-        if absf(bounds.z - 65.0) > 0.5 or absf(bounds.x - 28.6) > 1.0:
+        if absf(bounds.size.z - 65.0) > 0.6 or absf(bounds.size.x - 28.6) > 1.0:
             return false
-        if level == 0 and absf(bounds.y - 22.0) > 0.1:
+        if level == 0 and absf(body.get_aabb().size.y - 22.0) > 0.1:
             return false
         previous = count
+        if not verify_cycle():
+            return false
+        # Simulate changing detail in the middle of a paused cut.
+        player.seek(3.6, true)
+        paused = true
+        player.speed_scale = 0.0
     return true
+
+
+func verify_cycle() -> bool:
+    var gate := ship.find_child("Ore_grille") as Node3D
+    var ore := ship.find_child("Ore_00") as Node3D
+    if not gate or not ore:
+        return false
+    player.seek(0.0, true)
+    var closed := gate.to_global(Vector3.DOWN * 5.5)
+    player.seek(3.6, true)
+    var travel := gate.to_global(Vector3.DOWN * 5.5) - closed
+    if travel.y < 4.9 or travel.z < 5.4 or ore.scale.x < 0.9:
+        return false
+    for side in ["Port", "Starboard"]:
+        var wrist := ship.find_child("Wrist_" + side) as Node3D
+        var beam := ship.find_child("Cutter_" + side) as Node3D
+        var hook := ship.find_child("Upper_" + side) as Node3D
+        var tooth := ship.find_child("Lower_" + side) as Node3D
+        if not wrist or not beam or not hook or not tooth:
+            return false
+        player.seek(0.0, true)
+        var folded := wrist.global_position
+        player.seek(2.64, true)
+        if (beam.scale.z > 0.5) != (side == "Port"):
+            return false
+        player.seek(3.5, true)
+        if wrist.global_position.distance_to(folded) < 6 or beam.scale.z < 0.6:
+            return false
+        if absf(rad_to_deg(hook.rotation.x) - 26) > 0.2 or absf(rad_to_deg(tooth.rotation.x) + 18) > 0.2:
+            return false
+        player.seek(7.9, true)
+        if wrist.global_position.distance_to(folded) > 0.02 or beam.scale.z > 0.01:
+            return false
+    return gate.to_global(Vector3.DOWN * 5.5).distance_to(closed) < 0.02 and ore.scale.x < 0.01

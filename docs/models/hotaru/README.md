@@ -1,5 +1,25 @@
 # HAR-01 · Hotaru
 
+## Harvesting cycle
+
+[MP4 preview](harvest.mp4) · [Blender source](../../../art_source/hotaru.blend) · [Animated GLB](../../../game/assets/hotaru/harvester_0.glb)
+
+![Hotaru unfolds both arms, cuts ore and draws fragments through the front grille](harvest.gif)
+
+Open the Godot project and press F5. H selects Hotaru, A pauses or resumes the mechanism, Space toggles camera spin and R restarts. Keys 1–4 keep the current pose and pause state while changing detail. The GLBs each contain a single eight-second clip named `Scene`.
+
+The Blender timeline runs at 24 fps. Frame 193 matches frame 1. For a loop without a duplicate frame, render frames 1–192. Select the **Harvest** camera for a close view of the arms. The preview video uses alternate frames at 12 fps.
+
+| Frames | Motion |
+|---|---|
+| 1–49 | The two arms unfold from their parked pose. Three overlapping hydraulic stages extend on each side. |
+| 38–77 | The jaws open 26° above and 18° below the cutter. The grille swings 85° aft and up. |
+| 58–135 | Port fires first. Starboard follows nine frames later. Both wrists sweep down and return. |
+| 72–149 | Twelve fragments tumble from the beam tips through the ore chute. |
+| 135–193 | The claws close, the arms fold and the grille seals after the last fragment passes. |
+
+The cutter aim and sample ore trajectories are keyframed. Asteroid targeting, resource depletion and cargo accounting belong to gameplay. The hose harnesses follow the changing distance between their anchors.
+
 ## Phase 3 · Shoulder assembly
 
 [Editable Blender master](../../../art_source/hotaru.blend) · [Godot preview GLB](../../../game/assets/hotaru/harvester_0.glb) · [Full ship](assembly-overview.png) · [Shoulder concept](shoulder.png)
@@ -8,11 +28,12 @@
 
 Both shoulders now have separate armor plates over a structural spar, a recessed service hatch, lamps, latches, pivot rings and paired return hoses. The markings are editable geometry. The armored beam measures 28.67 m. Length is 64.99 m and height is 22 m with the mast. The cabin sill remains 0.70 m above the crest.
 
-Edit the assembly collections directly in Blender 4.3.2. Select the **Shoulder** camera for the close-up at 1600 × 980. The arms, cutter jaws, grille and drives remain static. The next modeling pass covers the arm linkages and claws. Rigging, the mining cycle and final materials are pending.
+Edit the assembly collections directly in Blender 4.3.2. Select the **Shoulder** camera for the close-up at 1600 × 980. The mechanism is rigged. Final surface detailing and materials remain pending.
 
-The preview exports contain 30,780, 14,000, 5,000 and 1,600 triangles. The three reduced meshes are automatic previews. Check silhouettes at play distance before using them in a fleet. Run these commands from the repository root after saving edits. The exporter joins the parts only in its background session.
+The preview exports contain 39,284, 14,548, 5,660 and 2,306 triangles. The three reduced meshes are automatic previews. Check silhouettes at play distance before using them in a fleet. Run these commands from the repository root after saving edits. The exporter batches parts by moving pivot in a separate Blender process.
 
 ```sh
+blender -b art_source/hotaru.blend --python-exit-code 1 -P art_source/scripts/check_harvest.py
 blender -b art_source/hotaru.blend --python-exit-code 1 -P art_source/scripts/export_hotaru.py
 godot --headless --path game --import
 godot --headless --path game --quit-after 5 -- --verify

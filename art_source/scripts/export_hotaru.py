@@ -1,9 +1,10 @@
-"""Export the static Hotaru study in a disposable background Blender session."""
+"""Export the animated Hotaru study in a disposable background Blender session."""
 
 from pathlib import Path
 
 import bpy
 import bmesh
+from mathutils import Matrix
 
 
 def export():
@@ -29,21 +30,50 @@ def export():
             mesh.to_mesh(part.data)
             mesh.free()
 
-    bpy.ops.object.join()
-    body = bpy.context.object
-    body.name = "Hotaru"
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    body.data.calc_loop_triangles()
-    total = len(body.data.loop_triangles)
-    reduce = body.modifiers.new("Preview reduction", "DECIMATE")
-    reduce.use_collapse_triangulate = True
+    # Batch rigid geometry per moving pivot. Keep ore fragments independent.
+    batches = {}
+    for obj in bpy.context.selected_objects:
+        if obj.animation_data is None:
+            batches.setdefault(obj.parent, []).append(obj)
+
+    bodies = []
+    for pivot, pieces in batches.items():
+        bpy.ops.object.select_all(action="DESELECT")
+        for piece in pieces:
+            piece.select_set(True)
+        body = bpy.context.view_layer.objects.active = pieces[0]
+        if len(pieces) > 1:
+            bpy.ops.object.join()
+        body.data.transform(body.matrix_local)
+        body.matrix_basis = Matrix.Identity(4)
+        body.name = f"{pivot.name}_mesh" if pivot else "Hotaru"
+        body.data.calc_loop_triangles()
+        bodies.append(body)
+
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in bpy.context.scene.objects:
+        if obj.type in {"MESH", "EMPTY"}:
+            obj.select_set(True)
+    total = sum(len(body.data.loop_triangles) for body in bodies)
+    reductions = []
+    for body in bodies:
+        if body.name.startswith("Cutter_"):
+            continue
+        reduce = body.modifiers.new("Preview reduction", "DECIMATE")
+        reduce.use_collapse_triangulate = True
+        reductions.append(reduce)
     for level, budget in enumerate((total, 14000, 5000, 1600)):
-        reduce.ratio = min(1, budget / total)
+        for reduce in reductions:
+            reduce.ratio = min(1, budget / total)
         bpy.ops.export_scene.gltf(
             filepath=str(out / f"harvester_{level}.glb"),
             use_selection=True,
             export_apply=True,
-            export_animations=False,
+            export_animations=True,
+            export_animation_mode="SCENE",
+            export_anim_scene_split_object=False,
+            export_anim_slide_to_zero=True,
+            export_frame_range=True,
             export_yup=True,
         )
 
