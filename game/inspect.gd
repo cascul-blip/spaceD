@@ -150,12 +150,12 @@ func verify_models() -> void:
         push_error("Hotaru animation or detail check failed")
         get_tree().quit(1)
         return
-    print("Verified four Hotaru models, moving joints and cutter timing")
+    print("Verified four Hotaru models, grille sweep, hydraulics and cutter timing")
     get_tree().quit()
 
 
 func verify_harvesters() -> bool:
-    var previous := 11000
+    var previous := 65001
     for level in HARVESTERS.size():
         show_model(level)
         var count := 0
@@ -165,15 +165,35 @@ func verify_harvesters() -> bool:
         if count <= 0 or count >= previous or absf(player.current_animation_length - 8.0) > 0.01:
             return false
         previous = count
+        var gate := ship.find_child("Ore_grille") as Node3D
+        if not gate or ship.find_child("Hatch_*"):
+            return false
+        player.seek(0, true)
+        var closed := gate.quaternion
+        var lip := gate.to_global(Vector3.DOWN * 9)
+        player.seek(3.5, true)
+        var travel := gate.to_global(Vector3.DOWN * 9) - lip
+        if travel.y < 8 or travel.z < 8 or absf(travel.x) > 0.01:
+            push_error("Grille failed to swing aft and up: %s" % travel)
+            return false
         for side in ["Port", "Starboard"]:
             var wrist := ship.find_child("Wrist_" + side) as Node3D
             var cutter := ship.find_child("Cutter_" + side) as Node3D
-            var hatch := ship.find_child("Hatch_" + side) as Node3D
-            if not wrist or not cutter or not hatch or not ship.find_child("Engine_" + side):
+            var rod := ship.find_child("Rod_" + side) as Node3D
+            var elbow := ship.find_child("Elbow_" + side) as Node3D
+            if not rod or not elbow:
+                return false
+            var offset := -1.97 if side == "Port" else 1.97
+            for frame in range(129):
+                player.seek(frame / 16.0, true)
+                var anchor := elbow.to_global(Vector3(offset, 0, -2))
+                if rod.to_global(Vector3.FORWARD).distance_to(anchor) > 0.05:
+                    push_error("Disconnected piston at frame %s" % frame)
+                    return false
+            if not wrist or not cutter or not ship.find_child("Engine_" + side):
                 return false
             player.seek(0, true)
             var start := wrist.global_position
-            var closed := hatch.quaternion
             player.seek(2.5, true)
             if (cutter.scale.x > 0.9) != (side == "Port"):
                 return false
@@ -181,7 +201,7 @@ func verify_harvesters() -> bool:
             if wrist.global_position.distance_to(start) < 6 or cutter.scale.x < 0.9:
                 return false
             player.seek(6.9, true)
-            if hatch.quaternion.angle_to(closed) < 1 or cutter.scale.x > 0.01:
+            if gate.quaternion.angle_to(closed) > 0.01 or cutter.scale.x > 0.01:
                 return false
             if wrist.global_position.distance_to(start) > 0.1:
                 return false

@@ -73,11 +73,16 @@ def render(name, pos, scale, w, h):
 
 
 if hotaru:
-    if "spin" in sys.argv:
+    if "intake" in sys.argv:
+        scene.cycles.samples = 5
+        for i in range(0, 128, 2):
+            scene.frame_set(i+1)
+            render(f"intake/{i//2:03}", (-37, 130, 22), 57, 720, 440)
+    elif "spin" in sys.argv:
         scene.cycles.samples = 4
         for i in range(128):
             scene.frame_set(i+1)
-            a = radians(-62 + i * 360 / 128)
+            a = radians(-105 + i * 360 / 128)
             render(f"frames/{i:03}", (-120 * sin(a), 120 * cos(a), 57), 83, 720, 720)
     else:
         scene.cycles.samples = 18
@@ -89,6 +94,8 @@ if hotaru:
         render("perspective", (-78, 109, 57), 81, 1500, 1000)
         render("top", (0, 0, 105), 79, 1200, 1200)
         render("side", (-110, 0, 0), 79, 1440, 650)
+        scene.frame_set(26)
+        render("closed", (-37, 130, 22), 57, 1400, 850)
         scene.frame_set(111)
         render("unload", (-85, -105, 85), 76, 1400, 980)
 elif "spin" in sys.argv:
