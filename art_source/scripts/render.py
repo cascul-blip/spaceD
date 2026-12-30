@@ -5,8 +5,9 @@ import bpy
 from mathutils import Vector
 
 root = Path(__file__).resolve().parents[2]
-hotaru = "Hotaru" in bpy.context.scene.objects
-out = root / "docs/models" / ("hotaru" if hotaru else "tsubame")
+if Path(bpy.data.filepath).stem != "tsubame":
+    raise RuntimeError("This preview script requires tsubame.blend")
+out = root / "docs/models" / "tsubame"
 out.mkdir(parents=True, exist_ok=True)
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
@@ -54,9 +55,9 @@ for pos, power, size, color in [
 ]:
     bpy.ops.object.light_add(type="AREA")
     light = bpy.context.object
-    aim(light, Vector(pos) * (3 if hotaru else 1))
-    light.data.energy = power * (9 if hotaru else 1)
-    light.data.size = size * (3 if hotaru else 1)
+    aim(light, Vector(pos))
+    light.data.energy = power
+    light.data.size = size
     light.data.color = color
 bpy.ops.object.camera_add()
 cam = scene.camera = bpy.context.object
@@ -73,35 +74,7 @@ def render(name, pos, scale, w, h, target=(0, 0, 0)):
     bpy.ops.render.render(write_still=True)
 
 
-def render_claw(frame, name, w, h):
-    # Follow the port wrist and isolate the arm from the chute.
-    arm = set(scene.objects["Shoulder_Port"].children_recursive)
-    for part in scene.objects:
-        if part.type == "MESH" and part not in arm:
-            part.hide_render = True
-    scene.frame_set(frame)
-    wrist = scene.objects["Wrist_Port"].matrix_world
-    target = wrist @ Vector((0, 3.6, 0))
-    render(name, (-110, 26, 13), 12.5, w, h, target)
-
-
-if hotaru:
-    if "claw" in sys.argv:
-        scene.cycles.samples = 6
-        for i in range(64):
-            render_claw(2*i+1, f"claw/{i:03}", 560, 420)
-    elif "chute" in sys.argv:
-        scene.cycles.samples = 18
-        for side in ("Port", "Starboard"):
-            for part in scene.objects["Shoulder_" + side].children_recursive:
-                part.hide_render = True
-        render("chute", (-110, 0, 0), 72, 1440, 580, (0, 0, 4))
-    elif "intake" in sys.argv:
-        scene.cycles.samples = 5
-        for i in range(0, 128, 2):
-            scene.frame_set(i+1)
-            render(f"intake/{i//2:03}", (-37, 130, 22), 57, 720, 440, (0, 0, 2))
-    elif "spin" in sys.argv:
+if "spin" in sys.argv:
         scene.cycles.samples = 4
         for i in range(128):
             scene.frame_set(i+1)
@@ -126,7 +99,7 @@ if hotaru:
         render("unload", (-85, -105, 85), 76, 1400, 980)
         for frame, name in [(1, "claw_closed"), (48, "claw_open")]:
             render_claw(frame, name, 1120, 840)
-elif "spin" in sys.argv:
+if "spin" in sys.argv:
     scene.cycles.samples = 5
     for i in range(96):
         a = radians(52 + i * 360 / 96)

@@ -6,11 +6,11 @@ In this single-player 3D space RTS, you command the Hoshi no Tami fleet as it es
 
 ## Fleet models
 
-[Hotaru v1 · animated harvester](docs/models/hotaru/README.md) · [Hotaru v2 · Blender blockout](docs/models/hotaru-v2/README.md) · [Tsubame fighter](docs/models/tsubame/README.md)
+[Hotaru harvester](docs/models/hotaru/README.md) · [Tsubame fighter](docs/models/tsubame/README.md)
 
-Import [game/project.godot](game/project.godot) in Godot 4 and press F5. The viewer opens on Hotaru. Press A to pause the mining cycle, T for Tsubame or H for Hotaru.
+Import [game/project.godot](game/project.godot) in Godot 4 and press F5. The viewer opens on Hotaru. Press T for Tsubame or H for Hotaru. Drag to orbit, scroll to zoom and press 1–4 for detail levels. Hotaru is a static modeling study.
 
-## Game design document v0.22
+## Game design document v0.23
 
 **Current focus — [fleet gallery](docs/design/fleet-gallery.md) and [Act 1](docs/design/act-1.md).** Recover the ancestral mothership, escape the Sarvan Empire and cross the storm. See [fleet travel](docs/design/fleet.md#hyperspace-travel) for the rules governing departure. The [proposed technology tree](docs/design/technology-tree.md) still needs cost and pacing tests.
 
@@ -52,5 +52,6 @@ The first playable campaign mission remains in design. Each chapter distinguishe
 - **v0.20** shortened Hotaru’s chute to the midpoint between the two previous lengths and flared the shoulder armor beneath the three-star panels.
 - **v0.21** tapered Hotaru’s shoulders inward below a raised ridge and fitted each cutter with a hooked upper jaw and smaller lower jaw.
 - **v0.22** gave Hotaru angular claws, raised the cabin sill to 0.70 m above the shoulders and rebuilt the stern with tapered armor and recessed drives.
+- **v0.23** retired the animated prototype and promoted the reference-based Hotaru model with layered shoulder armor and four preview detail levels.
 
 Later decisions take precedence. Keep new answers alongside the relevant rules and update the resume point when the discussion moves on.

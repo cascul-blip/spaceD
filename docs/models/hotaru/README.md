@@ -1,62 +1,79 @@
-# HAR-01 · Hotaru v1
+# HAR-01 · Hotaru
 
-This is the preserved mechanical prototype. See [Hotaru v2](../hotaru-v2/README.md) for the separate visual design study.
+## Phase 3 · Shoulder assembly
 
-[Concept sheet](../../art/hotaru.png) · [Eight-second video](turntable.mp4) · [Editable Blender model](../../../art_source/hotaru.blend) · [Animated GLB](../../../game/assets/hotaru/harvester_0.glb)
+[Editable Blender master](../../../art_source/hotaru.blend) · [Godot preview GLB](../../../game/assets/hotaru/harvester_0.glb) · [Full ship](assembly-overview.png) · [Shoulder concept](shoulder.png)
 
-![Front grille pivoting back and up as the cutters extend](cycle.gif)
+![Layered armor on the port shoulder](assembly-shoulder.png)
 
-## Inspect the motion
+Both shoulders now have separate armor plates over a structural spar, a recessed service hatch, lamps, latches, pivot rings and paired return hoses. The markings are editable geometry. The armored beam measures 28.67 m. Length is 64.99 m and height is 22 m with the mast. The cabin sill remains 0.70 m above the crest.
 
-Open [the Godot project](../../../game/project.godot) and press F5. Press Space to stop the camera, drag to orbit and scroll to zoom. A pauses or resumes the machinery. Keys 1–4 switch detail levels without restarting the cycle. T selects Tsubame, H returns to Hotaru and R resets the view and playback.
+Edit the assembly collections directly in Blender 4.3.2. Select the **Shoulder** camera for the close-up at 1600 × 980. The arms, cutter jaws, grille and drives remain static. The next modeling pass covers the arm linkages and claws. Rigging, the mining cycle and final materials are pending.
 
-The nominal 65 m length measures the hull with the arms straight and the jaws closed. The folded ship occupies less hangar space. The cab sits 7.25 m to port. Its sill stands 0.70 m above the shoulder crest on a sloped support. Its raked windshield meets a low, faceted roof. The shoulder armor flares to a ridge 2.05 m above the ship’s origin, then slopes inward past the vents toward the belly. The three-star panels follow the same bend. Each arm folds into a slot between the shoulder plates. Each arm pivots 12.65 m from the centerline. The upper and lower armor plates measure 2.88 m and 2.44 m across. The hydraulic cylinders extend as the elbows straighten. The looped hoses move with their respective arm sections.
-
-![Port claw opening around the cutter and closing again](claw.gif)
-
-The upper jaw has a peaked spine and a long, straight tooth that meets the shorter lower jaw below the beam axis. The upper jaw opens 23° and the lower jaw opens 15.64°. Both jaws open before ignition. See the [closed](claw_closed.png) and [open](claw_open.png) profiles with the rest of the ship hidden.
-
-The 16 m wide chute projects 10.69 m forward from the upper edge of the opening. The side plates descend at 40.4° to the floor and meet the hazard-striped lip. The intake has a fixed roof and a top-hinged front grille. The bottom of the grille sweeps back into the bay and up by 85° to clear the chute.
-
-| Blender frames at 16 fps | Motion |
-|---|---|
-| 1–13 | Arms folded and front grille shut |
-| 14–32 | Arms reach forward and jaws start to open |
-| 33–53 | Grille swings inward. Port cutter lights first, starboard follows six frames later |
-| 54–75 | Grille stays overhead as the wrists sweep down and back, then the cutters go dark |
-| 76–94 | Grille closes and both tools fold toward the shoulders |
-| 95–129 | Arms remain folded with the intake sealed |
-
-![Cutter pass](perspective.png)
-
-![Side profile with folded arms showing the chute slope](profile.png)
-
-[Front view of the shoulder flare](front.png) · [Chute profile with arms hidden](chute.png) · [Closed grille](closed.png) · [Top](top.png) · [Side](side.png) · [Rear](rear.png) · [Rear three-quarter](unload.png)
-
-Three sloped cargo plates on each flank carry the shoulder profile aft. The engine housings flare over the red bands and taper around recessed hexagonal exhausts.
-
-## Integration
-
-Each GLB has one synchronized animation named `Scene`. Blender +Y maps to Godot −Z. The Shoulder, Elbow, Wrist, Upper, Lower, Cutter, Hydraulic, Rod and Engine nodes use the suffixes `_Port` and `_Starboard`. The single front gate is named `Ore_grille`. The four levels contain 56,188, 18,038, 4,898 and 1,482 triangles respectively. The inspection scene switches them manually.
-
-This is a motion study. Cutter aim follows keyframes. Target tracking, ore transfer, a gas screen, docking with Amagi and resource accounting remain gameplay work. The last two detail levels use automated mesh reduction and need testing at fleet distances.
-
-## Rebuild
-
-Use Blender 4.3.2, Godot 4.7.2 and FFmpeg from the repository root. Save hand edits separately before regenerating the Blender source and GLBs.
+The preview exports contain 30,780, 14,000, 5,000 and 1,600 triangles. The three reduced meshes are automatic previews. Check silhouettes at play distance before using them in a fleet. Run these commands from the repository root after saving edits. The exporter joins the parts only in its background session.
 
 ```sh
-blender -b --python-exit-code 1 -P art_source/scripts/hotaru.py
-blender -b art_source/hotaru.blend --python-exit-code 1 -P art_source/scripts/check_hotaru.py
+blender -b art_source/hotaru.blend --python-exit-code 1 -P art_source/scripts/export_hotaru.py
 godot --headless --path game --import
 godot --headless --path game --quit-after 5 -- --verify
-blender -b art_source/hotaru.blend --python-exit-code 1 -P art_source/scripts/render.py
-blender -b art_source/hotaru.blend --python-exit-code 1 -P art_source/scripts/render.py -- spin
-blender -b art_source/hotaru.blend --python-exit-code 1 -P art_source/scripts/render.py -- intake
-blender -b art_source/hotaru.blend --python-exit-code 1 -P art_source/scripts/render.py -- chute
-blender -b art_source/hotaru.blend --python-exit-code 1 -P art_source/scripts/render.py -- claw
-cd docs/models/hotaru
-ffmpeg -y -framerate 16 -i frames/%03d.png -vf "hqdn3d=3:2:1:1" -c:v libx264 -crf 17 -pix_fmt yuv420p -movflags faststart turntable.mp4
-ffmpeg -y -framerate 8 -i intake/%03d.png -filter_complex "hqdn3d=4:3:1:1,split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=bayer" -loop 0 cycle.gif
-ffmpeg -y -framerate 8 -i claw/%03d.png -filter_complex "hqdn3d=4:3:1:1,split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=bayer" -loop 0 claw.gif
 ```
+
+## Phase 2 · Blockout archive
+
+[Compare the blockout outline with the paintings](blockout-fit.pdf)
+
+![Hotaru blockout with arms extended](blockout-overview.png)
+
+[Port](blockout-port.png) · [Overhead](blockout-plan.png) · [Bow](blockout-bow.png) · [Stern](blockout-stern.png) · [Aft quarter](blockout-drives.png)
+
+In the blockout, the closed claws and extended arms give a length of 64.99 m after bevels, a beam of 28.36 m and a height of 22 m including the mast. The sill is 0.70 m above the shoulder crest. Both shoulder shells end at station 40.8. The arm axes are 8.6 m off center, following the painted plan. These dimensions supersede the preliminary sheet estimates below.
+
+The teal contours in the comparison PDF come from the evaluated meshes. The clearest remaining differences are the squared tool tips, narrower aft cargo corners and simplified equipment above the holds. To inspect the fit in Blender, select **Port** or **Plan** under **07 Review cameras and lighting** and press **Ctrl + Numpad 0** with the pointer over the viewport. Set the output to 1774 × 887 for these two cameras. Enable viewport overlays to see the packed artwork. Adjust its opacity in Camera Data → Background Images. Return to **Overview** at 1600 × 1080 for the three-quarter view.
+
+## Phase 1 · Reference study A
+
+ [Six-sheet PDF](Hotaru.pdf) · [Transparent views for Blender](Hotaru-views.zip) · [Original concept](../../art/hotaru.png)
+
+The [original painting](../../art/hotaru.png) governs the character of the ship. Use sheets 01–03 for proposed proportions and sheets 04–06 for armor layering, materials and machinery. These are hand-drafted projections for modeling. They share stations but fine details are schematic.
+
+![Port shoulder study](shoulder.png)
+
+## Registration in Blender
+
+Set 1 unit to 1 m. Import each PNG as an image empty facing the viewer in orthographic mode with centered offsets. Keep the transparent padding. The long images span 72 m and the square images span 36 m at 30 pixels per meter. The origin sits midway along the 65 m length on the shoulder pivot plane. Forward is +Y, port is -X and up is +Z. With the arms extended and jaws closed, station S in meters maps to Blender Y = 32.5 − S.
+
+| View | Look along | Screen up | Image center XYZ (m) | Width |
+|---|---|---|---|---|
+| [Dorsal](dorsal.png) | −Z | +X | 0, 0, 0 | 72 m |
+| [Ventral](ventral.png) | +Z | −X | 0, 0, 0 | 72 m |
+| [Port](port.png) | +X | +Z | 0, 0, 5 | 72 m |
+| [Starboard](starboard.png) | −X | +Z | 0, 0, 5 | 72 m |
+| [Bow](bow.png) | −Y | +Z | 0, 0, 5 | 36 m |
+| [Stern](stern.png) | +Y | +Z | 0, 0, 5 | 36 m |
+
+The original concept establishes the 65 m overall length. The 0.7 m sill clearance follows the design direction. Other measurements are proposals, including the 28 m beam, 22 m height with mast, and shoulder pivots at (±9, 12.5, 0). The original plan puts the pivot farther forward than the side drawing. Station 20 follows the side drawing to retain room for the actuator.
+
+The underside, engine backs and concealed frame are interpretations. In the painted views the arm reach varies and the shoulder hinge is exposed for visibility. Follow the dimensioned views for reach and recess the hinge between cheek plates. The small source claw inset on sheet 06 shows the cutter hardware.
+
+![Three-quarter visual studies](quarters.png)
+
+## Painted studies · six exterior views
+
+[Download all six paintings](Hotaru-painted.zip)
+
+[Overhead](dorsal-study.png) · [Underside](ventral-study.png) · [Port](port-study.png) · [Starboard](starboard-study.png) · [Bow](bow-study.png) · [Stern](stern-study.png)
+
+The overhead and port studies use the original concept with the bow to the left and the claws closed. Use the overhead for deck layout and the profile for the arm silhouette and shoulder plating. The transparent image registration table above applies only to the schematic drawings.
+
+Use the port profile for all fore-to-aft positions, overriding the preliminary station table where they differ. Use the revised overhead for widths and lateral placement. Measure from the closed claw tips to the exhaust plane over 65 m, excluding image margins.
+
+| Feature | Port profile (m aft) | Revised overhead (m aft) |
+|---|---:|---:|
+| Ore lip | 14.0 | 14.6 |
+| Cabin front | 28.9 | 28.5 |
+| Cabin back | 43.8 | 43.2 |
+| Port shoulder back | 40.8 | 42.1 |
+
+These are approximate readings of painted edges. Mirror the shoulder geometry at the profile position. The painted overhead gives the port shoulder a slightly longer tail than its counterpart. Use the side view for mast height and placement.
+
+The starboard view faces right. The single port cabin appears on the right when viewed from the bow and on the left from the stern. Use the overhead for arm spacing and cabin offset, which vary slightly in the end views. The bow study shows the claws below the intake lip. Keep them just above the lip as in the port profile. The underside bracing and rear service hardware are proposed details.

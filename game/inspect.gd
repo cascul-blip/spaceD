@@ -13,8 +13,6 @@ const HARVESTERS = [
     preload("res://assets/hotaru/harvester_3.glb")
 ]
 var hotaru := true
-var player: AnimationPlayer
-var paused := false
 var camera := Camera3D.new()
 var caption := Label.new()
 var ship: Node3D
@@ -44,7 +42,7 @@ func _ready() -> void:
     add_child(controls)
     controls.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
     controls.position = Vector2(32, 750)
-    controls.text = "H  Hotaru     T  Tsubame     /     Drag  Orbit     Wheel  Zoom     /     Space  Spin     A  Animation     1–4  Detail     R  Reset"
+    controls.text = "H  Hotaru     T  Tsubame     /     Drag  Orbit     Wheel  Zoom     /     Space  Spin     1–4  Detail     R  Reset"
     controls.modulate = Color("96cddd")
     show_model(0)
     if "--verify" in OS.get_cmdline_user_args():
@@ -60,20 +58,12 @@ func add_sun(angles: Vector3, color: Color, power: float) -> void:
 
 
 func show_model(level: int) -> void:
-    var time := player.current_animation_position if is_instance_valid(player) else 0.0
     if ship:
         ship.free()
     ship = (HARVESTERS if hotaru else MODELS)[level].instantiate()
     add_child(ship)
     var title := "HAR-01    /    HOTARU" if hotaru else "FTR-01    /    TSUBAME"
     caption.text = title + "      •      LOD %d" % level
-    if hotaru:
-        player = ship.find_child("AnimationPlayer") as AnimationPlayer
-        var clip := player.get_animation_list()[0]
-        player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
-        player.play(clip)
-        player.seek(time, true)
-        player.speed_scale = 0.0 if paused else 1.0
 
 
 func _process(delta: float) -> void:
@@ -99,16 +89,9 @@ func _unhandled_input(event: InputEvent) -> void:
                 spin = not spin
             KEY_1, KEY_2, KEY_3, KEY_4:
                 show_model(event.keycode - KEY_1)
-            KEY_A:
-                if hotaru:
-                    paused = not paused
-                    player.speed_scale = 0.0 if paused else 1.0
             KEY_H, KEY_T, KEY_R:
                 if event.keycode != KEY_R:
                     hotaru = event.keycode == KEY_H
-                paused = false
-                if is_instance_valid(player):
-                    player.seek(0, true)
                 yaw = -0.86
                 pitch = 0.56
                 camera.size = 57 if hotaru else 19
@@ -147,10 +130,10 @@ func verify_models() -> void:
     print("Verified four models and all attachment points")
     hotaru = true
     if not verify_harvesters():
-        push_error("Hotaru animation or detail check failed")
+        push_error("Hotaru geometry or detail check failed")
         get_tree().quit(1)
         return
-    print("Verified four Hotaru models, grille sweep, hydraulics, jaws and cutter timing")
+    print("Verified four Hotaru models, dimensions and detail levels")
     get_tree().quit()
 
 
@@ -158,63 +141,17 @@ func verify_harvesters() -> bool:
     var previous := 65001
     for level in HARVESTERS.size():
         show_model(level)
-        var count := 0
-        for mesh in ship.find_children("*", "MeshInstance3D"):
-            count += mesh.mesh.get_faces().size() / 3
-        print("Hotaru LOD ", level, " triangles ", count)
-        if count <= 0 or count >= previous or absf(player.current_animation_length - 8.0) > 0.01:
+        var body := ship.find_child("Hotaru") as MeshInstance3D
+        if not body or not body.mesh:
+            return false
+        var count := body.mesh.get_faces().size() / 3
+        var bounds := body.get_aabb().size
+        print("Hotaru LOD ", level, " triangles ", count, " size ", bounds)
+        if count <= 0 or count >= previous:
+            return false
+        if absf(bounds.z - 65.0) > 0.5 or absf(bounds.x - 28.6) > 1.0:
+            return false
+        if level == 0 and absf(bounds.y - 22.0) > 0.1:
             return false
         previous = count
-        var gate := ship.find_child("Ore_grille") as Node3D
-        if not gate or ship.find_child("Hatch_*"):
-            return false
-        player.seek(0, true)
-        var closed := gate.quaternion
-        var lip := gate.to_global(Vector3.DOWN * 9)
-        player.seek(3.5, true)
-        var travel := gate.to_global(Vector3.DOWN * 9) - lip
-        if travel.y < 8 or travel.z < 8 or absf(travel.x) > 0.01:
-            push_error("Grille failed to swing aft and up: %s" % travel)
-            return false
-        for side in ["Port", "Starboard"]:
-            var wrist := ship.find_child("Wrist_" + side) as Node3D
-            var cutter := ship.find_child("Cutter_" + side) as Node3D
-            var rod := ship.find_child("Rod_" + side) as Node3D
-            var elbow := ship.find_child("Elbow_" + side) as Node3D
-            var hook := ship.find_child("Upper_" + side) as Node3D
-            var tooth := ship.find_child("Lower_" + side) as Node3D
-            if not rod or not elbow or not hook or not tooth:
-                return false
-            var offset := -1.97 if side == "Port" else 1.97
-            for frame in range(129):
-                player.seek(frame / 16.0, true)
-                var anchor := elbow.to_global(Vector3(offset, 0, -2))
-                if rod.to_global(Vector3.FORWARD).distance_to(anchor) > 0.05:
-                    push_error("Disconnected piston at frame %s" % frame)
-                    return false
-            if not wrist or not cutter or not ship.find_child("Engine_" + side):
-                return false
-            player.seek(0, true)
-            var start := wrist.global_position
-            var hook_rest := hook.quaternion
-            var tooth_rest := tooth.quaternion
-            player.seek(2.5, true)
-            if (cutter.scale.x > 0.9) != (side == "Port"):
-                return false
-            player.seek(3.2, true)
-            if wrist.global_position.distance_to(start) < 6 or cutter.scale.x < 0.9:
-                return false
-            var hook_angle := rad_to_deg(hook.quaternion.angle_to(hook_rest))
-            var tooth_angle := rad_to_deg(tooth.quaternion.angle_to(tooth_rest))
-            # Allow a quarter degree for interpolation after animation import.
-            if absf(hook_angle - 23.0) > 0.25 or absf(tooth_angle - 15.64) > 0.25:
-                push_error("Incorrect jaw travel on %s" % side)
-                return false
-            player.seek(6.9, true)
-            if hook.quaternion.angle_to(hook_rest) > 0.01 or tooth.quaternion.angle_to(tooth_rest) > 0.01:
-                return false
-            if gate.quaternion.angle_to(closed) > 0.01 or cutter.scale.x > 0.01:
-                return false
-            if wrist.global_position.distance_to(start) > 0.1:
-                return false
     return true
