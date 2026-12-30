@@ -8,7 +8,11 @@
 
 Open [the Godot project](../../../game/project.godot) and press F5. Press Space to stop the camera, drag to orbit and scroll to zoom. A pauses or resumes the machinery. Keys 1–4 switch detail levels without restarting the cycle. T selects Tsubame, H returns to Hotaru and R resets the view and playback.
 
-The nominal 65 m length measures the hull with the arms straight and the jaws closed. The folded ship occupies less hangar space. The cab sits 7.25 m to port. Its raked windshield meets a low, faceted roof. The shoulder armor flares outward below the roofline. The three-star panels project farther at the lower edge, above the recessed cooling vents. Each arm folds into a slot between the shoulder plates. Each arm pivots 12.65 m from the centerline. The upper and lower armor plates measure 2.88 m and 2.44 m across. The hydraulic cylinders extend as the elbows straighten. The looped hoses move with their respective arm sections.
+The nominal 65 m length measures the hull with the arms straight and the jaws closed. The folded ship occupies less hangar space. The cab sits 7.25 m to port. Its raked windshield meets a low, faceted roof. The shoulder armor flares to a ridge 2.05 m above the ship’s origin, then slopes inward past the vents toward the belly. The three-star panels follow the same bend. Each arm folds into a slot between the shoulder plates. Each arm pivots 12.65 m from the centerline. The upper and lower armor plates measure 2.88 m and 2.44 m across. The hydraulic cylinders extend as the elbows straighten. The looped hoses move with their respective arm sections.
+
+![Port claw opening around the cutter and closing again](claw.gif)
+
+The larger upper hook swings through 23° and curls below the beam axis to meet the smaller lower jaw, which swings through 15.64°. Both jaws open before ignition. See the [closed](claw_closed.png) and [open](claw_open.png) profiles with the rest of the ship hidden.
 
 The 16 m wide chute projects 10.69 m forward from the upper edge of the opening. The side plates descend at 40.4° to the floor and meet the hazard-striped lip. The intake has a fixed roof and a top-hinged front grille. The bottom of the grille sweeps back into the bay and up by 85° to clear the chute.
 
@@ -29,7 +33,7 @@ The 16 m wide chute projects 10.69 m forward from the upper edge of the opening.
 
 ## Integration
 
-Each GLB has one synchronized animation named `Scene`. Blender +Y maps to Godot −Z. The Shoulder, Elbow, Wrist, Upper, Lower, Cutter, Hydraulic, Rod and Engine nodes use the suffixes `_Port` and `_Starboard`. The single front gate is named `Ore_grille`. The four levels contain 53,908, 17,300, 4,688 and 1,548 triangles respectively. The inspection scene switches them manually.
+Each GLB has one synchronized animation named `Scene`. Blender +Y maps to Godot −Z. The Shoulder, Elbow, Wrist, Upper, Lower, Cutter, Hydraulic, Rod and Engine nodes use the suffixes `_Port` and `_Starboard`. The single front gate is named `Ore_grille`. The four levels contain 56,820, 18,238, 4,954 and 1,562 triangles respectively. The inspection scene switches them manually.
 
 This is a motion study. Cutter aim follows keyframes. Target tracking, ore transfer, a gas screen, docking with Amagi and resource accounting remain gameplay work. The last two detail levels use automated mesh reduction and need testing at fleet distances.
 
@@ -46,7 +50,9 @@ blender -b art_source/hotaru.blend --python-exit-code 1 -P art_source/scripts/re
 blender -b art_source/hotaru.blend --python-exit-code 1 -P art_source/scripts/render.py -- spin
 blender -b art_source/hotaru.blend --python-exit-code 1 -P art_source/scripts/render.py -- intake
 blender -b art_source/hotaru.blend --python-exit-code 1 -P art_source/scripts/render.py -- chute
+blender -b art_source/hotaru.blend --python-exit-code 1 -P art_source/scripts/render.py -- claw
 cd docs/models/hotaru
 ffmpeg -y -framerate 16 -i frames/%03d.png -vf "hqdn3d=3:2:1:1" -c:v libx264 -crf 17 -pix_fmt yuv420p -movflags faststart turntable.mp4
 ffmpeg -y -framerate 8 -i intake/%03d.png -filter_complex "hqdn3d=4:3:1:1,split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=bayer" -loop 0 cycle.gif
+ffmpeg -y -framerate 8 -i claw/%03d.png -filter_complex "hqdn3d=4:3:1:1,split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=bayer" -loop 0 claw.gif
 ```

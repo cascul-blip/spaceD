@@ -63,8 +63,9 @@ cam = scene.camera = bpy.context.object
 cam.data.type = "ORTHO"
 
 
-def render(name, pos, scale, w, h):
+def render(name, pos, scale, w, h, target=(0, 0, 0)):
     aim(cam, pos)
+    cam.location += Vector(target)
     cam.data.ortho_scale = scale
     scene.render.resolution_x = w
     scene.render.resolution_y = h
@@ -72,8 +73,24 @@ def render(name, pos, scale, w, h):
     bpy.ops.render.render(write_still=True)
 
 
+def render_claw(frame, name, w, h):
+    # Follow the port wrist and isolate the arm from the chute.
+    arm = set(scene.objects["Shoulder_Port"].children_recursive)
+    for part in scene.objects:
+        if part.type == "MESH" and part not in arm:
+            part.hide_render = True
+    scene.frame_set(frame)
+    wrist = scene.objects["Wrist_Port"].matrix_world
+    target = wrist @ Vector((0, 3.6, 0))
+    render(name, (-110, 26, 13), 12.5, w, h, target)
+
+
 if hotaru:
-    if "chute" in sys.argv:
+    if "claw" in sys.argv:
+        scene.cycles.samples = 6
+        for i in range(64):
+            render_claw(2*i+1, f"claw/{i:03}", 560, 420)
+    elif "chute" in sys.argv:
         scene.cycles.samples = 18
         for side in ("Port", "Starboard"):
             for part in scene.objects["Shoulder_" + side].children_recursive:
@@ -106,6 +123,8 @@ if hotaru:
         scene.frame_set(111)
         render("profile", (-110, 0, 0), 72, 1440, 580)
         render("unload", (-85, -105, 85), 76, 1400, 980)
+        for frame, name in [(1, "claw_closed"), (48, "claw_open")]:
+            render_claw(frame, name, 1120, 840)
 elif "spin" in sys.argv:
     scene.cycles.samples = 5
     for i in range(96):

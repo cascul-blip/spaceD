@@ -308,7 +308,7 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
     def cheek(mat, a, b, outline, bevel, name):
         return prism(mat, (s * (a + b) / 2, 0, 0), 0, b - a, outline, bevel, name)
 
-    cheek(
+    chassis = cheek(
         navy,
         8.28,
         15.95,
@@ -325,7 +325,7 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
         0.38,
         "Shoulder chassis",
     )
-    cheek(
+    skirt = cheek(
         sand,
         8.39,
         16.22,
@@ -352,35 +352,39 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
         (-5.48, -2.26),
     ]
     cheek(ivory, 8.24, 10.85, crest, 0.31, "Inboard shoulder")
-    # Keep the socket fixed. Widen the lower edge while retaining the roof width.
-    shoulder_x = 17.82
-    rake = 0.32
-    outer = cheek(ivory, 14.48, shoulder_x, crest, 0.34, "Outboard shoulder")
-    for v in outer.data.vertices:
-        if s * v.co.x > 0:
-            v.co.x -= s * rake * v.co.z
-    outer.data.update()
+    # Cut the plates at the widest part before bending them so the ridge
+    # runs continuously across the markings and their backing.
+    ridge_z = 2.05
+    shoulder_x = 18.46
 
-    def applique(mat, profile, base, thickness, name, slope=rake):
-        obj = cheek(mat, base, base + thickness, profile, 0, name)
-        for v in obj.data.vertices:
-            v.co.x -= s * slope * v.co.z
+    def fold(obj, shell=False, height=ridge_z, above=-0.54, below=0.37):
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        bmesh.ops.bisect_plane(
+            bm,
+            geom=list(bm.verts) + list(bm.edges) + list(bm.faces),
+            plane_co=(0, 0, height),
+            plane_no=(0, 0, 1),
+            dist=1e-6,
+        )
+        for v in bm.verts:
+            if shell and s * v.co.x < 0:
+                continue
+            dz = v.co.z - height
+            v.co.x += s * dz * (above if dz > 0 else below)
+        bm.to_mesh(obj.data)
+        bm.free()
         obj.data.update()
 
-    # The star panel stands proud on a tapered backing. Its top blends
-    # into the shoulder while a deeper lower sill casts a shadow.
-    panel_x = shoulder_x + 1.02
-    panel_rake = rake + 0.12
+    fold(cheek(ivory, 14.48, shoulder_x, crest, 0.34, "Outboard shoulder"), shell=True)
 
-    def panel_surface(profile, base, slope, inset=1):
-        return [
-            (
-                s * (base - slope * (3.5 + (z - 3.5) * inset)),
-                y * inset,
-                3.5 + (z - 3.5) * inset,
-            )
-            for y, z in profile
-        ]
+    def applique(mat, profile, base, thickness, name):
+        fold(cheek(mat, base, base + thickness, profile, 0, name))
+
+    panel_x = shoulder_x + 0.33
+
+    def panel_surface(profile, base, inset=1):
+        return [(s * base, y * inset, 3.5 + (z - 3.5) * inset) for y, z in profile]
 
     shield = [
         (-6.5, 1.05),
@@ -391,22 +395,26 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
         (5.46, 0.67),
         (-5.68, 0.67),
     ]
-    loft(
-        navy,
-        [
-            panel_surface(shield, shoulder_x - 0.05, rake),
-            panel_surface(shield, shoulder_x + 0.14, rake),
-        ],
-        "Shield seam",
+    fold(
+        loft(
+            navy,
+            [
+                panel_surface(shield, shoulder_x - 0.05),
+                panel_surface(shield, shoulder_x + 0.12),
+            ],
+            "Shield seam",
+        )
     )
-    loft(
-        ivory,
-        [
-            panel_surface(shield, shoulder_x + 0.10, rake, 0.98),
-            panel_surface(shield, panel_x - 0.12, panel_rake, 0.94),
-            panel_surface(shield, panel_x, panel_rake, 0.89),
-        ],
-        "Crest plate",
+    fold(
+        loft(
+            ivory,
+            [
+                panel_surface(shield, shoulder_x + 0.09, 0.98),
+                panel_surface(shield, panel_x - 0.10, 0.94),
+                panel_surface(shield, panel_x, 0.89),
+            ],
+            "Crest plate",
+        )
     )
     for y in (-4.84, 4.26):
         applique(
@@ -415,7 +423,6 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
             panel_x - 0.01,
             0.052,
             "Latch",
-            panel_rake,
         )
     cheek(
         ivory,
@@ -442,8 +449,21 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
         0.16,
         "Socket lining",
     )
-    # Skirt vent and angled service panel.
-    cheek(
+
+    # The lower return slopes inward toward the belly. Keep the inboard
+    # edge fixed and seat the cooling fins on the same inclined face.
+    for part in (skirt, chassis):
+        fold(part, shell=True, height=-3.03, above=0, below=0.48)
+
+    def incline(obj):
+        # Apply the shear in hull space, including the cant of each fin.
+        rotation = obj.rotation_euler.to_matrix()
+        for v in obj.data.vertices:
+            z = obj.location.z + (rotation @ v.co).z
+            v.co.x += s * 0.48 * (z + 3.03)
+        obj.data.update()
+
+    vent = cheek(
         navy,
         16.18,
         16.37,
@@ -451,11 +471,12 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
         0.08,
         "Heat sink",
     )
+    incline(vent)
     for k in range(8):
-        box(
-            steel, s * 16.39, -3.14 + k * 0.84, -3.56, 0.11, 0.32, 1.76, 0.04
-        ).rotation_euler.x = 0.24
-    box(lamp, s * 16.46, -2.45, -3.54, 0.12, 0.26, 0.73)
+        fin = box(steel, s * 16.39, -3.14 + k * 0.84, -3.56, 0.11, 0.32, 1.76, 0.04)
+        fin.rotation_euler.x = 0.24
+        incline(fin)
+    incline(box(lamp, s * 16.46, -2.45, -3.54, 0.12, 0.26, 0.73))
     for y in (7.4, 8.43):
         applique(
             red,
@@ -469,8 +490,8 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
             -0.265
         )
     for y, z, a in [(-3.34, 6.97, 0.045), (3.45, 7.25, 0.045)]:
-        box(sand, s * 12.48, y, z, 7.7, 0.1, 0.097).rotation_euler.x = a
-    for dx in (-2.9, 2.9):
+        box(sand, s * 12.08, y, z, 6.85, 0.1, 0.097).rotation_euler.x = a
+    for dx in (-2.9, 2.5):
         box(navy, s * (12.5 + dx), 1, 7.21, 0.56, 1.96, 0.13, 0.05).rotation_euler.x = (
             0.045
         )
@@ -498,7 +519,6 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
             panel_x - 0.01,
             0.09,
             "Fleet star",
-            panel_rake,
         )
     x = s * 10.6
     # Aft equipment pallets, hand rails and twin rectangular ion drives.
@@ -649,28 +669,85 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
             ("Upper_" if sign > 0 else "Lower_") + side, (0, 2.9, sign * 1.35), wrist
         )
         jaws.append(link)
-        profile = [
-            (0, -0.46),
-            (2.18, -0.46),
-            (3.18, -1.14),
-            (3.6, -0.9),
-            (2.79, 0.54),
-            (0, 0.84),
-        ]
-        prism(
-            yellow,
-            (0, 0, 0),
-            0,
-            2.82,
-            [(a, b * sign) for a, b in profile],
-            0.14,
-            "Claw",
-        )
-        pin(steel, 0, 0, 0, 0.59, 3.08)
-        for dx in (-0.9, 0.9):
-            box(navy, dx, 1.25, sign * 0.71, 0.32, 2.38, 0.18).rotation_euler.x = (
-                -sign * 0.11
+        # Side profiles in wrist coordinates. The hook wraps around the
+        # emitter, ending just above the short opposing tooth.
+        if sign > 0:
+            profile = [
+                (-0.18, 1.02),
+                (0.53, 1.02),
+                (1.4, 1.2),
+                (2.04, 1.12),
+                (2.48, 0.87),
+                (2.8, 0.46),
+                (2.98, -0.04),
+                (3.04, -0.56),
+                (3.32, -0.56),
+                (3.54, 0.1),
+                (3.6, 0.71),
+                (3.5, 1.29),
+                (3.2, 1.88),
+                (2.7, 2.38),
+                (2.02, 2.7),
+                (1.28, 2.76),
+                (0.5, 2.55),
+                (-0.21, 2.02),
+            ]
+            trim = [
+                (0.42, 1.81),
+                (1.26, 2.12),
+                (1.95, 2.07),
+                (2.61, 1.77),
+                (2.12, 2.22),
+                (1.31, 2.4),
+                (0.5, 2.14),
+            ]
+            width = 2.66
+        else:
+            profile = [
+                (-0.17, -1.01),
+                (0.69, -1.02),
+                (1.54, -1.27),
+                (2.24, -1.25),
+                (2.82, -1.01),
+                (3.04, -0.61),
+                (3.32, -0.61),
+                (3.26, -1.23),
+                (2.89, -1.68),
+                (2.18, -1.97),
+                (1.12, -2.09),
+                (0.14, -1.95),
+                (-0.17, -1.73),
+            ]
+            trim = [
+                (0.54, -1.47),
+                (1.51, -1.62),
+                (2.42, -1.53),
+                (1.79, -1.79),
+                (0.57, -1.76),
+            ]
+            width = 2.24
+
+        def jaw_plate(mat, outline, center, depth, bevel, name):
+            part = prism(
+                mat,
+                (center, 0, 0),
+                0,
+                depth,
+                [(y, z - sign * 1.35) for y, z in outline],
+                bevel,
+                name,
             )
+            # Narrow the cutting end in plan as well as in profile.
+            for v in part.data.vertices:
+                v.co.x -= (center + v.co.x) * 0.16 * max(0, v.co.y - 0.75)
+            part.data.update()
+
+        jaw_plate(yellow, profile, 0, width, 0.095, "Hook" if sign > 0 else "Mandible")
+        for flank in (-1, 1):
+            jaw_plate(navy, trim, flank * width / 2, 0.087, 0.027, "Jaw inlay")
+        pin(steel, 0, 0, 0, 0.52, width + 0.25)
+        pin(rubber, 0, 0, 0, 0.34, width + 0.34)
+        pin(sand, 0, 0, 0, 0.22, width + 0.38, 0, 8)
     link = beam = joint("Cutter_" + side, (0, 5.02, 0), wrist)
     pin(fire, 0, 2, 0, 0.113, 4, 1, 8)
     pin(fire, 0, 4, 0, 0.24, 0.3, 1, 8)
@@ -705,7 +782,7 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
             jaw,
             "rotation_euler",
             [
-                (f, (sign * radians(a), 0, 0))
+                (f, (sign * radians(a if sign > 0 else a * 0.68), 0, 0))
                 for f, a in [(1, 0), (22, 0), (36, 23), (76, 23), (88, 0), (129, 0)]
             ],
         )

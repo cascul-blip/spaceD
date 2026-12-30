@@ -37,3 +37,20 @@ for side in ("Port", "Starboard"):
         if hull.overlap(surface(arm)):
             raise ValueError(f"{side} arm intersects the hull at frame {frame}")
     print(f"{side} arm clears the hull during extension and folding")
+
+# Test both ignition schedules, including the frames where each beam grows.
+for side in ("Port", "Starboard"):
+    upper = scene.objects["Upper_" + side]
+    lower = scene.objects["Lower_" + side]
+    cutter = scene.objects["Cutter_" + side]
+    for frame in range(scene.frame_start, scene.frame_end + 1):
+        scene.frame_set(frame)
+        hook = surface(upper.children)
+        tooth = surface(lower.children)
+        if hook.overlap(tooth):
+            raise ValueError(f"{side} jaws intersect at frame {frame}")
+        if cutter.scale.y > 0.01:
+            beam = surface(cutter.children)
+            if hook.overlap(beam) or tooth.overlap(beam):
+                raise ValueError(f"{side} jaw obstructs cutter at frame {frame}")
+    print(f"{side} jaws clear each other and the cutter")

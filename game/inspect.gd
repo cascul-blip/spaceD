@@ -150,7 +150,7 @@ func verify_models() -> void:
         push_error("Hotaru animation or detail check failed")
         get_tree().quit(1)
         return
-    print("Verified four Hotaru models, grille sweep, hydraulics and cutter timing")
+    print("Verified four Hotaru models, grille sweep, hydraulics, jaws and cutter timing")
     get_tree().quit()
 
 
@@ -181,7 +181,9 @@ func verify_harvesters() -> bool:
             var cutter := ship.find_child("Cutter_" + side) as Node3D
             var rod := ship.find_child("Rod_" + side) as Node3D
             var elbow := ship.find_child("Elbow_" + side) as Node3D
-            if not rod or not elbow:
+            var hook := ship.find_child("Upper_" + side) as Node3D
+            var tooth := ship.find_child("Lower_" + side) as Node3D
+            if not rod or not elbow or not hook or not tooth:
                 return false
             var offset := -1.97 if side == "Port" else 1.97
             for frame in range(129):
@@ -194,13 +196,23 @@ func verify_harvesters() -> bool:
                 return false
             player.seek(0, true)
             var start := wrist.global_position
+            var hook_rest := hook.quaternion
+            var tooth_rest := tooth.quaternion
             player.seek(2.5, true)
             if (cutter.scale.x > 0.9) != (side == "Port"):
                 return false
             player.seek(3.2, true)
             if wrist.global_position.distance_to(start) < 6 or cutter.scale.x < 0.9:
                 return false
+            var hook_angle := rad_to_deg(hook.quaternion.angle_to(hook_rest))
+            var tooth_angle := rad_to_deg(tooth.quaternion.angle_to(tooth_rest))
+            # Allow a quarter degree for interpolation after animation import.
+            if absf(hook_angle - 23.0) > 0.25 or absf(tooth_angle - 15.64) > 0.25:
+                push_error("Incorrect jaw travel on %s" % side)
+                return false
             player.seek(6.9, true)
+            if hook.quaternion.angle_to(hook_rest) > 0.01 or tooth.quaternion.angle_to(tooth_rest) > 0.01:
+                return false
             if gate.quaternion.angle_to(closed) > 0.01 or cutter.scale.x > 0.01:
                 return false
             if wrist.global_position.distance_to(start) > 0.1:
