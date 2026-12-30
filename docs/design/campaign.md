@@ -14,9 +14,9 @@ A mission moves from briefing and arrival through exploration, development and o
 
 Every faction is human. The player civilization is the **Hoshi no Tami** (星の民), “People of the Stars.” They use this Japanese name in everyday speech and religious life. Famine drove their ancestors from **Yakusoku** (約束, “Promise”). Another human empire took the planet. The Sarvan welcomed the refugees at first. Over several reigns, successive Sarvan rulers stripped away their freedoms until the Hoshi no Tami were enslaved. Their 2,000 years of forced construction work followed that initial period of refuge.
 
-The player takes the role of a male protagonist. His name, appearance, personality and dialogue remain open. He discovers **Amagi** beneath a vast mining colony populated almost entirely by Hoshi no Tami workers and their families. Over several months, the builders secretly restore essential systems and organize the evacuation of 600,000 people. He commands the fleet during the escape. Amagi has no intelligence of its own. The crew must interpret its surviving records.
+The player takes the role of **Kaito Shimizu**, a 34-year-old mining operations supervisor with an industrial engineering background. He discovers **Amagi** inside a large asteroid beneath a vast mining colony populated almost entirely by Hoshi no Tami workers and their families. Over several months, the builders secretly restore essential systems and organize the evacuation of 600,000 people. He commands the fleet during the escape. Amagi has no intelligence of its own. The crew must interpret its surviving records.
 
-**Provisional timeline.** Allow years to decades for the journey and the campaigns that follow. The exact duration and time between acts remain open.
+**Campaign timeline.** Plan for 20 years, taking Kaito from age 34 to 54. The proposed split gives Act 1 one year, Act 2 twelve years, Act 3 three years and Act 4 four years.
 
 | Act | Campaign objective |
 |---|---|
@@ -29,7 +29,7 @@ The wording of the prophecy and the identity of the occupying empire remain open
 
 ## Leadership
 
-The Hoshi no Tami have two branches of leadership.
+The monarchy disappeared during enslavement. The Hoshi no Tami restore it during the escape. The choice of the first restored monarch remains open. The civilization has two branches of leadership.
 
 - **Government** takes the form of a monarchy. The outgoing monarch chooses a successor, who may be a relative or someone outside the royal family. Descent alone confers no automatic right to rule. The government oversees civilian affairs and fleet defense. The commander leads military operations within the government.
 - **Priesthood** preserves the history of the migration, interprets the prophecy and advises the commander. The priests have no military command authority.

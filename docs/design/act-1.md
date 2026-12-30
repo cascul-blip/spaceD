@@ -6,7 +6,7 @@
 
 The Hoshi no Tami fled famine on Yakusoku aboard Amagi. The Sarvan welcomed them. Over several reigns the empire turned its guests into an enslaved workforce. The Hoshi no Tami spent the next 2,000 years building Sarvan infrastructure.
 
-Beneath a vast mining colony inhabited almost entirely by Hoshi no Tami workers and their families, the future commander discovers the ship that brought their ancestors here. He and the colony spend months secretly restoring Amagi and preparing a coordinated evacuation. All 600,000 board before the Sarvan discover their absence. They escape with two harvesters and a handful of other vessels. Their priests have prophesied a return to Yakusoku, now occupied by another empire.
+Kaito Shimizu discovers Amagi inside a large asteroid beneath a mining colony inhabited almost entirely by Hoshi no Tami workers and their families. The Hoshi no Tami restore their monarchy during the escape. He and the colony spend months secretly restoring Amagi and preparing a coordinated evacuation. All 600,000 board before the Sarvan discover their absence. They escape with two harvesters and a handful of other vessels. Their priests have prophesied a return to Yakusoku, now occupied by another empire.
 
 The fugitives rebuild while fighting only the outer patrols of an overwhelmingly superior army. In the finale the Sarvan box them in against a deadly nebula storm. As the mothership approaches, the storm miraculously parts for it and any ships close enough to it. The pursuing fleet follows into the opening. The storm closes on the Sarvan and destroys the entire pursuing force. The survivors begin Act 2 free of pursuit.
 
@@ -54,7 +54,7 @@ When a scout loses contact, its formation searches the last known position. Disp
 
 ### 1. The Buried Ship
 
-The player directs two harvesters into a mineral seam and spots a row of fasteners. Following the line for hundreds of meters reveals the curve of a buried hull. Inside, a priest recognizes the opening lines of a prayer inscribed beside a sealed door. The miners have heard those lines at every departure for the pits. The inscription continues with a verse their families have lost. It names Amagi. An engineer finds that same name stamped into the keel plates.
+Kaito directs two [Hotaru harvesters](ship-art.md) into a mineral seam and spots a row of fasteners. Following the line for hundreds of meters reveals the curve of a buried hull. Inside, a priest recognizes the opening lines of a prayer inscribed beside a sealed door. The miners have heard those lines at every departure for the pits. The inscription continues with a verse their families have lost. It names Amagi. An engineer finds that same name stamped into the keel plates.
 
 **Months of preparation.** Play the discovery and first power restoration, then advance time through a sequence of shift reports. A freight lift marked for ore begins carrying habitat panels. Ventilation crews connect the old residential decks to the mine’s air supply. By the final shift, the builders have restored propulsion, one bay and the jump drive. Leave the remaining damage for later missions.
 
