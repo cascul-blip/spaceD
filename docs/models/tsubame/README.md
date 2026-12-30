@@ -4,7 +4,11 @@
 
 ![Three-quarter view of Tsubame with ivory plating, a gold canopy and swept tail](perspective.png)
 
-## Inspect the first model
+## Silhouette revision
+
+The main guns sit 1.82 m apart in two recessed channels flanking the nose. The [top view](top.png) shows the swept wingtips reaching just behind the nozzles. In the [rear view](rear.png), each tail curves around the outer side of its drive. The guards taper into twin blades that extend 8 m beyond the engines.
+
+## Inspect the model
 
 For Blender alone, download the linked blend file and open it in Blender 4.3 or newer. The texture is packed. Use Material Preview for the stripes and stars. The model has separate editable parts. Save manual edits under another filename before running the generator.
 
@@ -17,11 +21,11 @@ For the Godot viewer, download and extract the repository ZIP or clone it. Impor
 
 ## Asset notes
 
-The fighter measures 22 m long, 14 m across and 3.65 m high. Its nose points along +Y in Blender and −Z in Godot. The origin sits near the wing roots. Six empty nodes mark the left and right muzzle, launch and exhaust positions. Use the names Gun_Port, Gun_Starboard, Missile_Port, Missile_Starboard, Engine_Port and Engine_Starboard. Emit exhaust toward local +Z in Godot.
+The fighter measures 22 m long, 14 m across and 3.53 m high. Its nose points along +Y in Blender and −Z in Godot. The origin sits near the wing roots. Six empty nodes mark the left and right muzzle, launch and exhaust positions. Use the names Gun_Port, Gun_Starboard, Missile_Port, Missile_Starboard, Engine_Port and Engine_Starboard. Emit exhaust toward local +Z in Godot.
 
 | Viewer key | GLB | Triangles |
 |---|---|---:|
-| 1 | fighter_0 | 5,928 |
+| 1 | fighter_0 | 5,804 |
 | 2 | fighter_1 | 2,000 |
 | 3 | fighter_2 | 500 |
 | 4 | fighter_3 | 98 |
@@ -30,7 +34,7 @@ This is an inspection prototype. The viewer switches levels manually. The lowest
 
 ## Rebuild from the repository root
 
-Tested with Blender 4.3.2, Godot 4.7.2 and FFmpeg. Blender includes its own Python runtime. The optional first command needs Pillow and NumPy in system Python and redraws the included 2048 × 2048 armor texture. Skip it to keep manual texture edits. The second command regenerates the editable source and all four GLBs, overwriting previous outputs.
+Tested with Blender 4.3.2, Godot 4.7.2 and FFmpeg. Blender includes its own Python runtime. The optional first command needs Pillow and NumPy in system Python and redraws the included 2048 × 2048 armor texture. Skip it to keep manual texture edits. The Blender script checks for obstructions along each gun and exhaust centerline. It regenerates the editable source and all four GLBs, overwriting previous outputs.
 
 ```sh
 python art_source/scripts/paint.py

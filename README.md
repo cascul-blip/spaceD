@@ -8,7 +8,7 @@ In this single-player 3D space RTS, you command the Hoshi no Tami fleet as it es
 
 [View the renders and turntable](docs/models/tsubame/README.md) or import [game/project.godot](game/project.godot) in Godot 4 and press F5 to inspect the fighter.
 
-## Game design document v0.15
+## Game design document v0.16
 
 **Current focus — [fleet gallery](docs/design/fleet-gallery.md) and [Act 1](docs/design/act-1.md).** Recover the ancestral mothership, escape the Sarvan Empire and cross the storm. See [fleet travel](docs/design/fleet.md#hyperspace-travel) for the rules governing departure. The [proposed technology tree](docs/design/technology-tree.md) still needs cost and pacing tests.
 
@@ -43,5 +43,6 @@ The first playable campaign mission remains in design. Each chapter distinguishe
 - **v0.13** introduced the first three ship concepts and confirmed Kaito Shimizu, the restored monarchy, the asteroid colony and a 20-year campaign framework.
 - **v0.14** added 14 concept illustrations covering the rest of the player roster and 15 proposed Sarvan designs.
 - **v0.15** added the scripted Tsubame model, four exported detail levels and a Godot inspection scene.
+- **v0.16** revised the Tsubame with recessed guns, swept wings and long forked tail guards around the drives.
 
 Later decisions take precedence. Keep new answers alongside the relevant rules and update the resume point when the discussion moves on.

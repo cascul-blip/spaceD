@@ -4,7 +4,6 @@ from pathlib import Path
 from math import pi, sin, cos
 import bpy
 import bmesh
-from mathutils import Vector
 
 root = Path(__file__).resolve().parents[2]
 out = root / "game/assets/tsubame"
@@ -57,6 +56,9 @@ def mesh(name, verts, faces, mat):
         uv = data.uv_layers.new()
         for loop in data.loops:
             x, y, z = data.vertices[loop.vertex_index].co
+            # Keep the long tail blades inside the original paint sheet.
+            if y < -6:
+                y = -6 + (y + 6) / 2
             uv.data[loop.index].uv = (0.5 + x * 90 / 2048, 0.5 + y * 90 / 2048)
     obj = bpy.data.objects.new(name, data)
     scene.collection.objects.link(obj)
@@ -131,10 +133,21 @@ shell(
     armor,
     [
         (11, -0.024, 0.024, -0.1, 0.02),
-        (8, -0.55, 0.55, 0, 0.33),
-        (5.4, -0.83, 0.83, 0, 0.57),
+        (8, -0.62, 0.62, 0, 0.35),
+        (7.2, -0.66, 0.66, 0, 0.43),
+        (5.1, -0.7, 0.7, 0, 0.58),
         (3.6, -0.96, 0.96, 0, 0.66),
         (2, -0.98, 0.98, 0, 0.70),
+    ],
+)
+shell(
+    "Chin",
+    armor,
+    [
+        (8.35, -0.44, 0.44, -0.09, 0.13),
+        (7.2, -1.19, 1.19, -0.13, 0.18),
+        (5.1, -1.66, 1.66, -0.15, 0.31),
+        (3.3, -1.87, 1.87, -0.16, 0.38),
     ],
 )
 shell(
@@ -209,11 +222,10 @@ for s, tag in [(-1, "Port"), (1, "Starboard")]:
         "Wing core",
         navy,
         [
-            (4.6, 1.4, 1.65, 0, 0.15),
-            (2, 1.23, 3.54, 0, 0.5),
-            (-1, 1.32, 6.2, 0.02, 0.25),
-            (-2.25, 1.72, 3.62, 0, 0.36),
-            (-5, 2.36, 3.42, 0, 0.19),
+            (3.9, 1.4, 1.85, 0, 0.15),
+            (1, 1.23, 3.18, -0.09, 0.45),
+            (-2.65, 1.32, 4.91, -0.08, 0.28),
+            (-6.8, 6.48, 6.79, 0, 0.07),
         ],
     )
     panel(
@@ -221,11 +233,11 @@ for s, tag in [(-1, "Port"), (1, "Starboard")]:
         armor,
         [
             (4.82, 1.55, 1.65, 0.05, 0.08),
-            (3.5, 1.48, 2.62, 0.1, 0.36),
-            (1.2, 1.3, 4.45, 0.1, 0.52),
-            (-0.5, 2, 5.92, 0.08, 0.35),
-            (-1.25, 3.75, 6.52, 0.06, 0.19),
-            (-1.95, 6.92, 7, 0, 0.035),
+            (3.5, 1.38, 2.35, 0.1, 0.36),
+            (1.2, 1.3, 3.5, 0.1, 0.52),
+            (-2.6, 2, 5.16, 0.08, 0.37),
+            (-4.4, 4.75, 5.9, 0.06, 0.21),
+            (-7.45, 6.92, 7, 0, 0.035),
         ],
     )
     panel(
@@ -242,37 +254,53 @@ for s, tag in [(-1, "Port"), (1, "Starboard")]:
         "Spar root",
         navy,
         [
-            (0.4, 2.1, 3.33, 0, 0.42),
-            (-2.3, 2.12, 3.65, -0.02, 0.69),
-            (-4.6, 2.37, 3.74, -0.08, 0.64),
-            (-7.6, 3.28, 4.03, 0.05, 0.16),
+            (0.4, 2.1, 3.06, 0, 0.42),
+            (-2.3, 2.12, 3.49, -0.02, 0.69),
+            (-4.6, 2.37, 3.54, -0.08, 0.64),
+            (-7.35, 2.89, 3.15, 0.05, 0.16),
         ],
     )
-    panel(
-        "Swallowtail",
-        armor,
-        [
-            (-1.2, 3.03, 3.55, 0.21, 0.25),
-            (-3.6, 2.65, 3.73, 0.2, 0.57),
-            (-5.5, 2.96, 3.86, 0.16, 0.43),
-            (-7.8, 3.42, 4.02, 0.18, 0.26),
-            (-11, 4.18, 4.24, 0.34, 0.04),
-        ],
-    )
+    # A hollow arc wraps each drive. Narrow the arc aft of the nozzle
+    # and lift its centerline to carry the same skin into the tail blade.
+    rings = []
+    for y, z, inner, outer, degrees in [
+        (-1.6, -0.14, 1.17, 1.7, 54),
+        (-3.4, -0.14, 1.22, 2.04, 68),
+        (-5.2, -0.14, 1.18, 2.09, 66),
+        (-6.3, -0.14, 1.13, 2.03, 51),
+        (-7.6, 0, 1.28, 1.98, 23),
+        (-10, 0.19, 1.58, 2.17, 11),
+        (-13, 0.34, 2.03, 2.41, 5),
+        (-16, 0.52, 2.72, 2.78, 0.8),
+    ]:
+        angles = [degrees * pi / 180 * (i / 3 - 1) for i in range(7)]
+        rings.append([
+            (s * (1.46 + r * cos(a)), y, z + (inner + (r - inner) * 0.46) * sin(a))
+            for r, arc in [(outer, angles), (inner, reversed(angles))]
+            for a in arc
+        ])
+    tail = loft(tag + " Swallowtail", rings, armor)
+    tail.data.materials.append(navy)
+    # The inner surface of the drive guard is lined in indigo.
+    for face in tail.data.polygons:
+        if 2 <= face.index < 2 + 5 * 14 and 7 <= (face.index - 2) % 14 < 13:
+            face.material_index = 1
     panel(
         "Ventral fin",
         armor,
         [
             (-2.6, 2.65, 3, -0.38, 0.18),
             (-4.8, 2.89, 3.44, -0.73, 0.31),
-            (-7.1, 3.48, 3.59, -1.76, 0.07),
+            (-7.1, 3.32, 3.43, -1.64, 0.07),
         ],
     )
     panel(
         "Cheek",
         armor,
         [
-            (5.7, 1.06, 1.22, 0.06, 0.16),
+            (7.16, 1.14, 1.22, 0.03, 0.06),
+            (5.55, 1.17, 1.68, 0.18, 0.31),
+            (4.9, 0.65, 1.83, 0.21, 0.39),
             (3.3, 0.87, 2.15, 0.13, 0.55),
             (1.3, 0.75, 2.19, 0.2, 0.64),
             (-1.15, 0.83, 1.73, 0.24, 0.43),
@@ -281,7 +309,7 @@ for s, tag in [(-1, "Port"), (1, "Starboard")]:
     x = 1.46 * s
 
     def engine(name, mat, profile):
-        return shaft(tag + " " + name, mat, x, -0.14, profile, 20)
+        return shaft(tag + " " + name, mat, x, -0.14, profile, 16)
 
     engine("Turbine", navy, [(0.1, 0.76), (-1.55, 1.16), (-4.35, 1.12), (-5.6, 0.94)])
     engine("Nozzle", iron, [(-4.8, 1.06), (-5.77, 1.01), (-5.94, 0.99), (-5.88, 0.84)])
@@ -297,7 +325,7 @@ for s, tag in [(-1, "Port"), (1, "Starboard")]:
             x + 1.11 * cos(a),
             -0.14 + 1.11 * sin(a),
             [(-2.8, 0.046), (-4.34, 0.046)],
-            6,
+            5,
         )
     socket("Engine_" + tag, x, -6.21, -0.14)
     for y, r in [(-2.55, 1.17), (-4.35, 1.15), (-5.44, 1.055)]:
@@ -314,33 +342,43 @@ for s, tag in [(-1, "Port"), (1, "Starboard")]:
             x + 1.01 * cos(a),
             -0.14 + 1.01 * sin(a),
             [(-5.46, 0.063), (-5.87, 0.048)],
-            6,
+            5,
         )
-    gun = s * 1.16
+    panel(
+        "Gun well",
+        black,
+        [
+            (7.77, 0.56, 0.69, 0, 0.034),
+            (7.15, 0.56, 1.17, 0, 0.085),
+            (5.5, 0.57, 1.27, 0.06, 0.11),
+            (4.8, 0.56, 1.22, 0.19, 0.2),
+        ],
+    )
+    gun = s * 0.91
     shaft(
         tag + " cannon shroud",
         black,
         gun,
-        0.12,
-        [(2.8, 0.43), (4.5, 0.38), (5.4, 0.26)],
+        0.235,
+        [(4.4, 0.29), (5.4, 0.26)],
     )
     shaft(
         tag + " cannon",
         iron,
         gun,
-        0.12,
+        0.235,
         [(4.8, 0.24), (5.7, 0.235), (5.9, 0.16), (6.9, 0.142)],
     )
-    shaft(tag + " bore", black, gun, 0.12, [(6.89, 0.105), (6.91, 0.105)])
+    shaft(tag + " bore", black, gun, 0.235, [(6.89, 0.105), (6.91, 0.105)])
     for y in [5.4, 5.68, 6.5]:
         shaft(
             tag + " barrel ring",
             navy,
             gun,
-            0.12,
+            0.235,
             [(y, 0.25 if y < 6 else 0.17), (y + 0.09, 0.25 if y < 6 else 0.17)],
         )
-    socket("Gun_" + tag, gun, 6.93, 0.12)
+    socket("Gun_" + tag, gun, 6.93, 0.235)
     panel(
         "Missile bay",
         iron,
@@ -352,7 +390,7 @@ for s, tag in [(-1, "Port"), (1, "Starboard")]:
         ],
     )
     socket("Missile_" + tag, s * 1.97, 1.7, -0.89)
-    shaft(tag + " beacon", lamp, s * 3.67, 0.04, [(-3, 0.074), (-3.46, 0.074)], 8)
+    shaft(tag + " beacon", lamp, s * 3.53, 0.04, [(-4.1, 0.074), (-4.56, 0.074)], 8)
     for i in range(5):
         y = -0.58 - i * 0.185
         panel(
@@ -360,6 +398,29 @@ for s, tag in [(-1, "Port"), (1, "Starboard")]:
             navy,
             [(y, 1.82, 2.55, 0.87, 0.045), (y - 0.095, 1.88, 2.59, 0.87, 0.035)],
         )
+
+
+# Fit the extended profile to the 22 m fleet scale, preserving the nose datum.
+def fit_length(co):
+    co.y = 11 + (co.y - 11) * 22 / 27
+
+
+for obj in scene.objects:
+    if obj.type == "MESH":
+        for vertex in obj.data.vertices:
+            fit_length(vertex.co)
+        obj.data.update()
+    else:
+        fit_length(obj.location)
+
+# Check centerline clearance through the nose cutouts and past the guards.
+depsgraph = bpy.context.evaluated_depsgraph_get()
+for side in ("Port", "Starboard"):
+    for part, direction in [("Gun", 1), ("Engine", -1)]:
+        marker = scene.objects[f"{part}_{side}"]
+        hit = scene.ray_cast(depsgraph, marker.location, (0, direction, 0))
+        if hit[0]:
+            raise ValueError(f"{marker.name} obstructed by {hit[4].name}")
 
 source = root / "art_source/tsubame.blend"
 for screen in bpy.data.screens:
@@ -378,6 +439,7 @@ def include(name, level):
                 "Delta",
                 "Swallowtail",
                 "Lance",
+                "Chin",
                 "Turbine",
                 "Keel",
                 "Canopy",
@@ -391,6 +453,7 @@ def include(name, level):
                 "Delta",
                 "Swallowtail",
                 "Lance",
+                "Chin",
                 "Turbine",
                 "Keel",
                 "Canopy",
