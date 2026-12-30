@@ -23,3 +23,11 @@ The original concept establishes the 65 m overall length. The 0.7 m sill clearan
 The underside, engine backs and concealed frame are interpretations. In the painted views the arm reach varies and the shoulder hinge is exposed for visibility. Follow the dimensioned views for reach and recess the hinge between cheek plates. The small source claw inset on sheet 06 shows the cutter hardware, with v1 taking priority for the tooth silhouette.
 
 ![Three-quarter visual studies](quarters.png)
+
+## Painted studies · dorsal and port
+
+[Overhead](dorsal-study.png) · [Port profile](port-study.png)
+
+Both studies use the original concept with the bow to the left and the claws closed. Use the overhead for deck layout and the profile for the arm silhouette and shoulder plating. The transparent image registration table above applies only to the schematic drawings.
+
+Scaling each silhouette from claw tip to exhaust to 65 m puts the front of the cabin near station 34 in the overhead and 29 in profile. The aft shoulder edge also differs, near stations 36 and 41 respectively. For the first blockout use the proposed stations 29 and 40 from sheet 01. Ignore the painted mast's projected length in plan.
