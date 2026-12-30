@@ -1,4 +1,4 @@
-"""Check the moving grille against the fixed hull in the editable Blender file."""
+"""Check the moving grille and arms against the fixed hull in the editable Blender file."""
 
 import bpy
 from mathutils.bvhtree import BVHTree
@@ -28,3 +28,12 @@ for frame in range(32, 95):
     if hull.overlap(surface(gate)):
         raise ValueError(f"Ore grille intersects the hull at frame {frame}")
 print("Ore grille clears the hull through the opening and closing strokes")
+
+# The new shoulder plates flank a narrow slot for each articulated arm.
+for side in ("Port", "Starboard"):
+    arm = scene.objects["Shoulder_" + side].children_recursive
+    for frame in range(13, 95):
+        scene.frame_set(frame)
+        if hull.overlap(surface(arm)):
+            raise ValueError(f"{side} arm intersects the hull at frame {frame}")
+    print(f"{side} arm clears the hull during extension and folding")

@@ -10,7 +10,7 @@ In this single-player 3D space RTS, you command the Hoshi no Tami fleet as it es
 
 Import [game/project.godot](game/project.godot) in Godot 4 and press F5. The viewer opens on Hotaru. Press A to pause the mining cycle, T for Tsubame or H for Hotaru.
 
-## Game design document v0.18
+## Game design document v0.19
 
 **Current focus — [fleet gallery](docs/design/fleet-gallery.md) and [Act 1](docs/design/act-1.md).** Recover the ancestral mothership, escape the Sarvan Empire and cross the storm. See [fleet travel](docs/design/fleet.md#hyperspace-travel) for the rules governing departure. The [proposed technology tree](docs/design/technology-tree.md) still needs cost and pacing tests.
 
@@ -48,5 +48,6 @@ The first playable campaign mission remains in design. Each chapter distinguishe
 - **v0.16** revised the Tsubame with recessed guns, swept wings and long forked tail guards around the drives.
 - **v0.17** added the animated Hotaru harvester and ship selection in the Godot viewer.
 - **v0.18** revised Hotaru with slim hydraulic arms, a wider intake, an inward-swinging front grille and a rounded port cab.
+- **v0.19** extended the Hotaru chute to a 30° slope and introduced enclosed arm pivots, angled shoulders and a lower, faceted cab.
 
 Later decisions take precedence. Keep new answers alongside the relevant rules and update the resume point when the discussion moves on.

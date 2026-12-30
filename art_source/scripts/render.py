@@ -73,7 +73,13 @@ def render(name, pos, scale, w, h):
 
 
 if hotaru:
-    if "intake" in sys.argv:
+    if "chute" in sys.argv:
+        scene.cycles.samples = 18
+        for side in ("Port", "Starboard"):
+            for part in scene.objects["Shoulder_" + side].children_recursive:
+                part.hide_render = True
+        render("chute", (-110, 0, 0), 72, 1440, 580)
+    elif "intake" in sys.argv:
         scene.cycles.samples = 5
         for i in range(0, 128, 2):
             scene.frame_set(i+1)
@@ -97,6 +103,7 @@ if hotaru:
         scene.frame_set(26)
         render("closed", (-37, 130, 22), 57, 1400, 850)
         scene.frame_set(111)
+        render("profile", (-110, 0, 0), 72, 1440, 580)
         render("unload", (-85, -105, 85), 76, 1400, 980)
 elif "spin" in sys.argv:
     scene.cycles.samples = 5

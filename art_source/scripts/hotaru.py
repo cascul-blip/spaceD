@@ -1,7 +1,7 @@
 """HAR-01. Metres, +Y forward. Build editable parts, then batch by moving link."""
 
 from pathlib import Path
-from math import sin, cos, pi, radians
+from math import sin, cos, pi, radians, tan
 import bpy
 import bmesh
 
@@ -78,7 +78,11 @@ def solid(mat, pos, verts, faces, bevel, name):
     bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
     if bevel:
         bmesh.ops.bevel(
-            bm, geom=list(bm.edges), offset=bevel, segments=3, clamp_overlap=True
+            bm,
+            geom=list(bm.edges),
+            offset=bevel,
+            segments=3 if bevel >= 0.2 else 2,
+            clamp_overlap=True,
         )
     bm.to_mesh(data)
     bm.free()
@@ -127,22 +131,21 @@ def loft(mat, rings, name):
 
 
 def cab_layer(mat, name, sections):
-    # Rounded corner stations, with a raked windshield and a narrower crown.
+    # A short front facet and long diagonal lights on either side of the bridge.
     rings = []
-    for z, width, front, back, r in sections:
-        ring = []
-        for k, (x, y) in enumerate(
-            [
-                (width - r, front - r),
-                (-width + r, front - r),
-                (-width + r, back + r),
-                (width - r, back + r),
-            ]
-        ):
-            for j in range(9):
-                a = pi / 2 * (k + j / 8)
-                ring.append((x + r * cos(a) - 7.25, y + r * sin(a), z))
-        rings.append(ring)
+    for z, w, front, back, cut in sections:
+        half = [
+            (w * 0.54, front),
+            (w * 0.88, front - cut * 0.56),
+            (w, front - cut),
+            (w, back + 1.65),
+            (w - 0.62, back + 0.48),
+            (w - 1.56, back),
+        ]
+        rings.append(
+            [(x - 7.25, y, z) for x, y in half]
+            + [(-x - 7.25, y, z) for x, y in reversed(half)]
+        )
     loft(mat, rings, name)
 
 
@@ -182,11 +185,14 @@ for i in range(-3, 4):
 
 # A real recess behind the front grille leaves the entire swept volume clear.
 box(rubber, 0, 0.8, 0, 16, 0.6, 10)
-box(steel, 0, 9, -5.31, 16, 16.4, 0.68, 0.15, "Ore chute")
-box(navy, 0, 17.11, -5.17, 16, 0.44, 0.89, 0.08)
+# Side plates descend from the lintel at 30 degrees above the conveyor.
+run = (4.8 + 4.3) / tan(radians(30))
+lip = 11.5 + run
+box(steel, 0, (lip + 0.8) / 2, -5.31, 16, lip - 0.8, 0.68, 0.15, "Ore chute")
+box(navy, 0, lip, -5.17, 16, 0.52, 0.89, 0.08)
 for i in range(-8, 9):
-    box(yellow, i * 0.9, 17.36, -5.17, 0.44, 0.08, 0.82).rotation_euler.y = 0.55
-    box(steel, i * 0.9, 9, -4.82, 0.24, 15, 0.29, 0.07)
+    box(yellow, i * 0.9, lip + 0.28, -5.17, 0.44, 0.08, 0.82).rotation_euler.y = 0.55
+    box(steel, i * 0.9, (lip + 1) / 2, -4.82, 0.24, lip - 2, 0.29, 0.07)
     box(lamp, i * 0.9, 1.28, -2, 0.12, 0.12, 1.2)
     box(steel, i * 0.9, 1.15, -0.2, 0.25, 0.3, 8)
 box(navy, 0, 5.75, 5.45, 16.6, 12.6, 0.88, 0.19, "Fixed roof")
@@ -212,55 +218,73 @@ for f, angle in [(1, 0), (32, 0), (53, 85), (75, 85), (94, 0), (129, 0)]:
     gate.keyframe_insert(data_path="rotation_euler", frame=f)
 link = hull
 
-cab_layer(
-    steel, "Bridge mount", [(3.4, 3.75, -1, -10, 1), (6.42, 4.37, -0.42, -10, 1.3)]
-)
+cab_layer(steel, "Bridge mount", [(3.4, 3.7, -0.8, -11, 2), (6.28, 4.8, 1.7, -10.7, 3)])
 cab_layer(
     ivory,
     "Bridge sill",
     [
-        (6, 4.36, -0.43, -10, 1.3),
-        (6.56, 4.84, 0.63, -10.35, 1.8),
-        (6.97, 4.78, 0.59, -10.3, 1.8),
+        (5.83, 4.32, 1.6, -10.65, 3),
+        (6.57, 5.1, 2.46, -10.5, 3.2),
+        (6.98, 5.03, 2.36, -10.47, 3.2),
     ],
 )
 cab_layer(
     navy,
     "Window seals",
-    [(6.94, 4.56, 0.46, -10.2, 1.68), (7.19, 4.53, 0.34, -10.18, 1.68)],
+    [(6.96, 4.88, 2.19, -10.32, 3.1), (7.12, 4.86, 2.05, -10.31, 3.1)],
 )
 cab_layer(
     glass,
     "Wraparound windshield",
-    [(7.16, 4.47, 0.29, -10.1, 1.68), (10.23, 3.98, -1.37, -9.9, 1.48)],
+    [(7.1, 4.76, 2.04, -10.19, 3.1), (9.8, 3.91, -0.65, -9.87, 2.58)],
 )
 cab_layer(
-    navy, "Header", [(10.18, 4.06, -1.27, -10, 1.52), (10.4, 4.12, -1.31, -10, 1.55)]
+    navy, "Header", [(9.75, 3.98, -0.52, -9.96, 2.58), (9.92, 4.04, -0.55, -10.01, 2.6)]
 )
 cab_layer(
     ivory,
     "Bridge crown",
     [
-        (10.34, 4.31, -1.16, -10.25, 1.6),
-        (10.62, 4.28, -1.2, -10.2, 1.6),
-        (11.12, 3.93, -1.66, -9.98, 1.62),
-        (11.37, 3.39, -2.24, -9.56, 1.68),
+        (9.86, 4.19, -0.37, -10.2, 2.72),
+        (10.1, 4.12, -0.45, -10.13, 2.7),
+        (10.74, 3.13, -2.69, -9.41, 1.69),
     ],
 )
-box(navy, -7.25, -6, 11.4, 4.85, 4, 0.34, 0.15)
+cab_layer(
+    navy,
+    "Roof inset",
+    [(10.73, 2.2, -3.56, -8.68, 1.2), (10.86, 2.08, -3.83, -8.53, 1.12)],
+)
 for i in range(5):
-    box(steel, -7.25, -7.6 + i * 0.76, 11.58, 3.93, 0.45, 0.11, 0.04)
-for dx in (-2.66, 0, 2.66):
-    box(navy, -7.25 + dx, -0.54, 8.7, 0.17, 0.24, 3.62, 0.06).rotation_euler.x = 0.497
+    box(steel, -7.25, -7.66 + i * 0.74, 10.89, 3.37, 0.46, 0.1, 0.04)
 for sign in (-1, 1):
-    for y, w in [(-2.82, 0.24), (-6.47, 0.22), (-8.42, 1.46)]:
-        box(
-            ivory if w > 1 else navy, -7.25 + sign * 4.24, y, 8.72, 0.28, w, 3.42, 0.09
-        ).rotation_euler.y = (-sign * 0.158)
-    box(lamp, -7.25 + sign * 2.5, 0.61, 6.74, 0.4, 0.1, 0.16)
+    # Mullions join corresponding points on the two windshield profiles.
+    for dx, y, dx2, y2, width in [
+        (2.57, 2.04, 2.11, -0.65, 0.16),
+        (4.19, 0.304, 3.44, -2.095, 0.14),
+        (4.76, -1.06, 3.91, -3.23, 0.19),
+        (4.76, -5.52, 3.91, -6.32, 0.16),
+        (4.76, -7.77, 3.91, -7.86, 1.7),
+    ]:
+        rings = []
+        for xx, yy, z in [(dx, y, 7.06), (dx2, y2, 9.89)]:
+            rings.append(
+                [
+                    (-7.25 + sign * xx + u, yy + v, z)
+                    for u, v in [
+                        (-0.11, -width / 2),
+                        (0.11, -width / 2),
+                        (0.11, width / 2),
+                        (-0.11, width / 2),
+                    ]
+                ]
+            )
+        loft(navy if width < 1 else ivory, rings, "Bridge frame")
+    box(lamp, -7.25 + sign * 2.42, 2.43, 6.76, 0.34, 0.12, 0.14)
+box(navy, -7.25, 0.68, 8.47, 0.14, 0.23, 3.9, 0.04).rotation_euler.x = 0.784
 for x, h in [(-9, 3.3), (-8, 2), (-7.5, 2.5)]:
-    pin(steel, x, -8, 11.36 + h / 2, 0.085, h, 2)
-pin(lamp, -9, -8, 14.66, 0.14, 0.32, 2)
+    pin(steel, x, -8, 10.75 + h / 2, 0.085, h, 2)
+pin(lamp, -9, -8, 14.05, 0.14, 0.32, 2)
 box(steel, 3.6, -6, 4.3, 5, 8, 2, 0.4)
 for i in range(6):
     box(navy, 3.6, -8.7 + i, 5.3, 4, 0.65, 0.36)
@@ -272,54 +296,227 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
         (s * 8.02, 11, 0),
         0,
         0.57,
-        [(-10, -5.55), (6.2, -5.55), (6.2, -4.3), (0.5, 4.8), (-10, 4.8)],
+        [(-10, -5.55), (lip - 11, -5.55), (lip - 11, -4.3), (0.5, 4.8), (-10, 4.8)],
         0.12,
     )
     for y in (3, 6, 9):
         box(lamp, s * 7.72, y, -2.96, 0.09, 1.54, 0.16)
         box(steel, s * 7.73, y, -3.26, 0.08, 2.2, 0.28)
     box(lamp, s * 7.71, 12.8, -2.96, 0.09, 2.8, 0.16)
-    box(steel, x, 2, 0, 8.1, 18, 10.6, 1.35)
-    for y, d in [(2.87, 10.24), (-4.38, 4)]:
-        box(ivory, x, y, 0.72, 8.46, d, 11.64, 1.3, "Shoulder")
-    prism(
-        ivory,
-        (x, 8, 0),
-        0,
-        8.18,
-        [(-2, 1), (4.6, 1.8), (4.6, 3.1), (-1.0, 6.5), (-2, 6.5)],
-        0.42,
+
+    # The crest falls toward both ends. Leave a slot between the two cheeks
+    # so that the boom can fold up without crossing the armor.
+    def cheek(mat, a, b, outline, bevel, name):
+        return prism(mat, (s * (a + b) / 2, 0, 0), 0, b - a, outline, bevel, name)
+
+    cheek(
+        navy,
+        8.28,
+        15.95,
+        [
+            (-8, -2.8),
+            (-5, -5.3),
+            (11, -5.3),
+            (12, -3.8),
+            (9.35, 1.3),
+            (8.4, 4.7),
+            (-5, 4.6),
+            (-8, 2.1),
+        ],
+        0.38,
+        "Shoulder chassis",
     )
-    for dx in (-0.53, 0.53):
-        box(red, x + dx, 9.8, 4.87, 0.64, 5.75, 0.095).rotation_euler.x = -0.546
-    for dx in (-2.94, 2.94):
-        box(steel, x + dx, 5.6, 6.55, 0.62, 1.8, 0.12)
-        for y in (5, 5.6, 6.2):
-            box(rubber, x + dx, y, 6.63, 0.4, 0.24, 0.08)
-    box(sand, x, 1.4, 6.56, 5.8, 4.2, 0.1)
-    box(ivory, x, 1.4, 6.63, 5.54, 3.94, 0.12)
-    box(steel, x, -0.08, 6.72, 1.52, 0.31, 0.12)
-    box(navy, x, 9.7, -0.6, 7.95, 3, 6.5, 0.65)
-    box(sand, x, 10, -4, 7.95, 3.6, 2.7, 0.43)
-    for dx in (-2.8, 2.8):
-        box(lamp, x + dx, 11.87, -4, 1, 0.16, 0.43)
-    for y in (-3.8, 4):
-        box(navy, s * 16.59, y, -2.38, 0.24, 4.8, 2.6, 0.1)
+    cheek(
+        sand,
+        8.39,
+        16.22,
+        [
+            (-7, -2.2),
+            (-4.32, -5.56),
+            (9.84, -5.56),
+            (13.47, -3.2),
+            (12.8, -2.15),
+            (-6, 1.23),
+        ],
+        0.27,
+        "Chin guard",
+    )
+    crest = [
+        (-8.12, 0.19),
+        (-6.91, 4.01),
+        (-3.43, 6.98),
+        (3.47, 7.29),
+        (7.81, 6.11),
+        (13.86, 1.84),
+        (13.23, -1.36),
+        (10.92, -2.64),
+        (-5.48, -2.26),
+    ]
+    cheek(ivory, 8.24, 10.85, crest, 0.31, "Inboard shoulder")
+    # Tumblehome on the outer shell carries the insignia and side panels.
+    outer = cheek(ivory, 14.48, 16.84, crest, 0.34, "Outboard shoulder")
+    for v in outer.data.vertices:
+        if s * v.co.x > 0:
+            v.co.x -= s * 0.19 * max(0, v.co.z)
+    outer.data.update()
+
+    def applique(mat, profile, base, thickness, name):
+        obj = cheek(mat, base, base + thickness, profile, 0, name)
+        for v in obj.data.vertices:
+            v.co.x -= s * 0.19 * v.co.z
+        obj.data.update()
+
+    applique(
+        sand,
+        [
+            (-6.5, 1.05),
+            (-5.39, 3.94),
+            (-3.16, 6.11),
+            (3.34, 6.41),
+            (5.94, 1.66),
+            (5.46, 0.67),
+            (-5.68, 0.67),
+        ],
+        16.82,
+        0.074,
+        "Shield seam",
+    )
+    applique(
+        ivory,
+        [
+            (-6.34, 1.14),
+            (-5.27, 3.86),
+            (-3.12, 6.01),
+            (3.27, 6.3),
+            (5.78, 1.66),
+            (5.41, 0.79),
+            (-5.65, 0.79),
+        ],
+        16.88,
+        0.105,
+        "Crest plate",
+    )
+    for y in (-5.25, 4.9):
+        applique(
+            steel,
+            [(y, 1.06), (y + 0.46, 1.06), (y + 0.46, 1.47), (y, 1.47)],
+            16.97,
+            0.052,
+            "Latch",
+        )
+    cheek(
+        ivory,
+        10.72,
+        14.59,
+        [
+            (-8.12, 0.19),
+            (-6.91, 4.01),
+            (-3.43, 6.98),
+            (3.47, 7.29),
+            (7.81, 6.11),
+            (9.27, 5.08),
+            (9.27, 1.2),
+            (-4, -1.2),
+        ],
+        0.27,
+        "Crest",
+    )
+    cheek(
+        steel,
+        10.76,
+        14.55,
+        [(7.8, 2.3), (9.8, 2.3), (9.46, 4.57), (8.34, 5.03)],
+        0.16,
+        "Socket lining",
+    )
+    # Skirt vent and angled service panel.
+    cheek(
+        navy,
+        16.18,
+        16.37,
+        [(-3.79, -4.9), (3.22, -4.9), (4.69, -2.31), (-4.9, -2.1)],
+        0.08,
+        "Heat sink",
+    )
+    for k in range(8):
+        box(
+            steel, s * 16.39, -3.14 + k * 0.84, -3.56, 0.11, 0.32, 1.76, 0.04
+        ).rotation_euler.x = 0.24
+    box(lamp, s * 16.46, -2.45, -3.54, 0.12, 0.26, 0.73)
+    for y in (7.4, 8.43):
+        cheek(
+            red,
+            16.828,
+            16.871,
+            [(y, -1.89), (y + 0.63, -1.89), (y + 1.91, 0), (y + 1.28, 0)],
+            0,
+            "Fleet stripe",
+        )
+        applique(
+            red,
+            [(y + 1.28, 0), (y + 1.91, 0), (y + 3.48, 2.3), (y + 2.85, 2.3)],
+            16.828,
+            0.043,
+            "Fleet stripe",
+        )
+    for dx in (-0.54, 0.54):
+        box(red, s * (12.65 + dx), 5.66, 6.742, 0.65, 4.32, 0.067).rotation_euler.x = (
+            -0.265
+        )
+    for y, z, a in [(-3.34, 6.97, 0.045), (3.45, 7.25, 0.045)]:
+        box(sand, s * 12.48, y, z, 7.7, 0.1, 0.097).rotation_euler.x = a
+    for dx in (-2.9, 2.9):
+        box(navy, s * (12.5 + dx), 1, 7.21, 0.56, 1.96, 0.13, 0.05).rotation_euler.x = (
+            0.045
+        )
         for k in range(4):
-            box(steel, s * 16.75, y - 1.45 + k, -2.45, 0.13, 0.43, 1.54)
-    badges(s * 16.62, 6.1, 2.1)
+            box(
+                steel,
+                s * (12.5 + dx),
+                0.36 + k * 0.42,
+                7.28 + 0.018 * k,
+                0.43,
+                0.19,
+                0.09,
+                0.02,
+            )
+    for dx in (-2.66, 2.66):
+        box(lamp, s * (12.48 + dx), 13.7, 0.44, 0.57, 0.23, 0.93, 0.08)
     for i in (-1, 0, 1):
         star = []
         for k in range(10):
             r = (0.72 if i == 0 else 0.54) * (1 if k % 2 == 0 else 0.43)
             star.append((r * sin(k * pi / 5), r * cos(k * pi / 5)))
-        prism(yellow, (s * 16.62, 0.75 + i * 1.74, 3.5 - 0.45 * abs(i)), 0, 0.09, star)
+        applique(
+            yellow,
+            [(u + 0.75 + i * 1.74, v + 3.5 - 0.45 * abs(i)) for u, v in star],
+            16.975,
+            0.09,
+            "Fleet star",
+        )
     x = s * 10.6
     # Aft equipment pallets, hand rails and twin rectangular ion drives.
     box(navy, x, -14, 0, 8.6, 16, 9, 0.85)
     for j in range(3):
         y = -9.25 - 4.9 * j
-        box(ivory, x, y, -0.38, 9.45, 4.72, 7.82, 0.55, "Cargo pallet")
+        prism(
+            ivory,
+            (x, y, 0),
+            1,
+            4.74,
+            [
+                (-4.72, -2.6),
+                (-3.26, -4.3),
+                (3.26, -4.3),
+                (4.72, -2.6),
+                (4.72, 1.93),
+                (3.09, 3.61),
+                (-3.09, 3.61),
+                (-4.72, 1.93),
+            ],
+            0.21,
+            "Cargo pallet",
+        )
         box(steel, x, y, 4.4, 6.3, 4.4, 2.16, 0.38)
         box(navy, x, y, 5.46, 4.78, 3.2, 0.46, 0.15)
         box(navy, s * 15.34, y, 0, 0.15, 2.25, 1.62)
@@ -335,7 +532,7 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
     for y in (-9.25, -14.15, -19.05):
         box(steel, s * 15.35, y, -2.22, 0.12, 3.5, 0.48)
         for k in (-1, 1):
-            box(sand, s * 15.35, y + k * 1.65, 1, 0.13, 0.21, 3.1)
+            box(sand, s * 15.35, y + k * 1.65, 0.45, 0.13, 0.21, 2.64)
     box(navy, x, -26, 0, 8.3, 11.4, 8.5, 1)
     box(ivory, x, -25, 0.48, 8.85, 5.9, 8.47, 1.14)
     for y in (-22.3, -28.3, -30.3):
@@ -369,21 +566,24 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
             0.19,
             "Boom armor",
         )
-        pin(steel, 0, 0, 0, 1.43, w + 0.36)
-        pin(rubber, 0, 0, 0, 1.22, w + 0.55)
-        pin(steel, 0, 0, 0, 0.98, w + 0.72)
-        pin(sand, 0, 0, 0, 0.68, w + 0.83)
-        for i in range(8):
-            a = i * pi / 4
-            pin(
-                rubber,
-                s * (w / 2 + 0.38),
-                0.84 * cos(a),
-                0.84 * sin(a),
-                0.092,
-                0.13,
+        pin(steel, 0, 0, 0, 0.66, w - 0.38)
+        # Enclose the pin ends in fitted, moving armor.
+        for sign in (-1, 1):
+            prism(
+                ivory,
+                (sign * (w / 2 - 0.11), 0, 0),
                 0,
-                8,
+                0.29,
+                [
+                    (-0.84, -0.39),
+                    (-0.57, 0.69),
+                    (0.26, 1.03),
+                    (1.85, 0.84),
+                    (1.88, -0.34),
+                    (0.48, -0.88),
+                ],
+                0.1,
+                "Pivot shroud",
             )
         for sign in (-1, 1):
             dx = sign * (w / 2 - 0.18)
@@ -416,9 +616,24 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
     link = wrist
     box(navy, 0, 1.76, 0, 2.7, 4.9, 2.64, 0.65)
     box(ivory, 0, 1.8, 0.4, 2.9, 3.82, 2.22, 0.44)
-    pin(rubber, 0, 0, 0, 1.34, 3.28)
-    pin(steel, 0, 0, 0, 1.03, 3.52)
-    pin(sand, 0, 0, 0, 0.71, 3.66)
+    pin(steel, 0, 0, 0, 0.64, 2.45)
+    for sign in (-1, 1):
+        prism(
+            ivory,
+            (sign * 1.32, 0, 0),
+            0,
+            0.27,
+            [
+                (-0.91, -0.46),
+                (-0.6, 0.72),
+                (0.66, 1.12),
+                (2.2, 0.72),
+                (1.9, -0.58),
+                (0.31, -0.94),
+            ],
+            0.09,
+            "Wrist guard",
+        )
     pin(steel, 0, 3.9, 0, 0.99, 1.65, 1)
     pin(rubber, 0, 4.76, 0, 0.78, 0.3, 1)
     pin(lamp, 0, 4.96, 0, 0.49, 0.17, 1)
