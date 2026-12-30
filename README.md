@@ -2,9 +2,9 @@
 
 SpaceD is a single-player 3D space RTS about keeping a fleet alive across a handcrafted campaign. Your slow-moving mothership builds the fleet, repairs smaller ships and carries your industrial base from one battlefield to the next. Losing it ends the mission.
 
-## Game design document v0.5
+## Game design document v0.6
 
-**Resume with the [proposed technology tree](docs/design/technology-tree.md).** Research decisions A–F are settled. Review unlock order, costs and campaign pacing next.
+**Next design topic — enemy faction identity.** The research rules are settled. The [proposed technology tree](docs/design/technology-tree.md) still needs cost and pacing tests.
 
 | Chapter | Contents |
 |---|---|
@@ -24,5 +24,6 @@ This is a design archive. No game build exists yet. Each chapter distinguishes a
 - **v0.3** added continuous spending, pausable projects, expandable storage, free mothership repairs below cruiser size and commissioning captured ships. Crew is unlimited. Emergency abilities are deferred.
 - **v0.4** restricted capture to battlecruiser size and above, dropped reverse engineering, set the scrap refund and simplified strike craft. Added directional armor as a separate health pool, progressive shields, unobstructed friendly fire lanes and damaging destruction explosions.
 - **v0.5** established continuous research with saved progress, half-rate mothership research, campaign bonuses and nonexclusive branches. Scrapping requires a return to the mothership and permanently loses veterancy.
+- **v0.6** set a global eight-ship research cap, unlimited RP storage, fixed mothership income and five levels of fleet-wide statistical upgrades.
 
 Later decisions take precedence. Keep new answers alongside the relevant rules and update the resume point when the discussion moves on.

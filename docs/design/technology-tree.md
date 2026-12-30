@@ -32,6 +32,20 @@ All names, gates, costs and milestone placements below are for discussion. Each 
 - Capital shields cover battlecruisers, carriers and battleships. After Cruiser shields, add Destroyer shields (900 RP), Frigate shields (900 RP) and Corvette and support shields (900 RP) in order during Vanguard. Require all three for Miniaturization, which covers fighters and bombers. Scout shields (900 RP) follows Miniaturization.
 - Keep the spinal prototype and AMATERASU hidden until their story reveals. Show conventional hulls as locked. Reveal the final projects early enough to use them.
 
+## Five-level fleet upgrades
+
+The table above preserves the original cost baseline. Its partial statistical tracks, including Armor I–IV and Thrusters I–II, need repricing over five levels. Each general statistic has a single fleet-wide track. Hull unlocks and physical conversions remain separate.
+
+Example prices for kinetic damage follow. Each bonus is the total over base damage. Stage placements, prices and percentages are provisional.
+
+| Level | Earliest milestone | Step RP | Cumulative RP | Total bonus |
+|---|---|---:|---:|---:|
+| I | Pioneer | 250 | 250 | 5% |
+| II | Expedition | 600 | 850 | 10% |
+| III | Vanguard | 1,200 | 2,050 | 15% |
+| IV | Ascendant | 2,400 | 4,450 | 20% |
+| V | Late Ascendant story event | 4,800 | 9,250 | 25% |
+
 ## Pacing experiment
 
 Assume 1 RP/s per ship, 30 simulated minutes per mission and five missions per stage for arithmetic only. Average research ship counts include time before construction and losses. Exclude bonuses from the baseline.
@@ -43,4 +57,6 @@ Assume 1 RP/s per ship, 30 simulated minutes per mission and five missions per s
 | Vanguard | 3 | 210 | 31,500 | 31,200 |
 | Ascendant | 5 | 330 | 49,500 | 49,200 |
 
-This run generates 108,000 RP against 98,220 RP of work. The margin is 9,780 RP before bonuses. Check how much idle income carries into each reveal. Test shorter missions, research ship losses and long post-objective harvesting before choosing a cap.
+This run generates 108,000 RP against 98,220 RP of work. The margin is 9,780 RP before bonuses. Check how much idle income carries into each reveal. Test shorter missions, research ship losses and long post-objective harvesting when testing the eight-ship cap.
+
+Adding the example kinetic track alone would bring the baseline to 107,470 RP, leaving 530 RP. A single research ship lost for ten minutes costs 600 RP of income. Reallocate existing statistical upgrade budgets across five levels and test campaign bonuses before adding more tracks at these prices. Verify that a recovering player can finish without waiting around after objectives.
