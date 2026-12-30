@@ -24,11 +24,13 @@ The underside, engine backs and concealed frame are interpretations. In the pain
 
 ![Three-quarter visual studies](quarters.png)
 
-## Painted studies · dorsal and port
+## Painted studies · six exterior views
 
-[Overhead](dorsal-study.png) · [Port profile](port-study.png)
+[Download all six paintings](Hotaru-v2-painted.zip)
 
-Both studies use the original concept with the bow to the left and the claws closed. Use the overhead for deck layout and the profile for the arm silhouette and shoulder plating. The transparent image registration table above applies only to the schematic drawings.
+[Overhead](dorsal-study.png) · [Underside](ventral-study.png) · [Port](port-study.png) · [Starboard](starboard-study.png) · [Bow](bow-study.png) · [Stern](stern-study.png)
+
+The overhead and port studies use the original concept with the bow to the left and the claws closed. Use the overhead for deck layout and the profile for the arm silhouette and shoulder plating. The transparent image registration table above applies only to the schematic drawings.
 
 Use the port profile for all fore-to-aft positions, overriding the preliminary station table where they differ. Use the revised overhead for widths and lateral placement. Measure from the closed claw tips to the exhaust plane over 65 m, excluding image margins.
 
@@ -40,3 +42,5 @@ Use the port profile for all fore-to-aft positions, overriding the preliminary s
 | Port shoulder back | 40.8 | 42.1 |
 
 These are approximate readings of painted edges. Mirror the shoulder geometry at the profile position. The painted overhead gives the port shoulder a slightly longer tail than its counterpart. Use the side view for mast height and placement.
+
+The starboard view faces right. The single port cabin appears on the right when viewed from the bow and on the left from the stern. Use the overhead for arm spacing and cabin offset, which vary slightly in the end views. The bow study shows the claws below the intake lip. Keep them just above the lip as in the port profile. The underside bracing and rear service hardware are proposed details.
