@@ -4,7 +4,9 @@
 
 ## Agreed direction
 
-Fleeing famine, the ancestors of the Hoshi no Tami migrated into Sarvan territory aboard a great mothership. For 2,000 years the Sarvan Empire held their people in slavery and forced them to build its infrastructure. During mining operations the player discovers Amagi, the very ship that carried their ancestors there. They use their skills to bring it barely back to life before the Sarvan notice their absence. They flee with two harvesters and a handful of other vessels. Their priests have prophesied a return to their ancestral world, now occupied by another empire.
+The Hoshi no Tami fled famine on Yakusoku aboard Amagi. The Sarvan welcomed them. Over several reigns the empire turned its guests into an enslaved workforce. The Hoshi no Tami spent the next 2,000 years building Sarvan infrastructure.
+
+Beneath a vast mining colony inhabited almost entirely by Hoshi no Tami workers and their families, the future commander discovers the ship that brought their ancestors here. He and the colony spend months secretly restoring Amagi and preparing a coordinated evacuation. All 600,000 board before the Sarvan discover their absence. They escape with two harvesters and a handful of other vessels. Their priests have prophesied a return to Yakusoku, now occupied by another empire.
 
 The fugitives rebuild while fighting only the outer patrols of an overwhelmingly superior army. In the finale the Sarvan box them in against a deadly nebula storm. As the mothership approaches, the storm miraculously parts for it and any ships close enough to it. The pursuing fleet follows into the opening. The storm closes on the Sarvan and destroys the entire pursuing force. The survivors begin Act 2 free of pursuit.
 
@@ -54,9 +56,11 @@ When a scout loses contact, its formation searches the last known position. Disp
 
 The player directs two harvesters into a mineral seam and spots a row of fasteners. Following the line for hundreds of meters reveals the curve of a buried hull. Inside, a priest recognizes the opening lines of a prayer inscribed beside a sealed door. The miners have heard those lines at every departure for the pits. The inscription continues with a verse their families have lost. It names Amagi. An engineer finds that same name stamped into the keel plates.
 
-Use the harvesters to clear the buried launch doors and bring the power system online. The builders can restore propulsion, one bay and the jump drive before the next Sarvan shift check. Leave the remaining damage for the campaign. Give the player a few workboats or escorts and the two harvesters. The first flight order takes the mothership out of the mine.
+**Months of preparation.** Play the discovery and first power restoration, then advance time through a sequence of shift reports. A freight lift marked for ore begins carrying habitat panels. Ventilation crews connect the old residential decks to the mine’s air supply. By the final shift, the builders have restored propulsion, one bay and the jump drive. Leave the remaining damage for later missions.
 
-Teach recall by docking the two harvesters the player has just flown. Have the player align the bow with the departure marker while the harvesters return. The miners know which side of the ship still has intact armor, so the approach of the inspection patrol gives that turn a cost. Show the approaching inspection patrol and give enough time to recover everyone. The first fleet jump carries the escapees out of the mining district. At the close, a priest names the promised world.
+**The last shift.** The player clears the launch doors with the same two harvesters. Families board through underground freight galleries while the regular ore trains continue to run overhead. The departure manifest reaches 600,000 just before the inspection patrol arrives. The first flight order takes Amagi out of the mine.
+
+Teach recall by docking the two harvesters the player has just flown. Have the player align the bow with the departure marker while the harvesters return. The miners know which side of the ship still has intact armor, so the approach of the inspection patrol gives that turn a cost. Show the approaching inspection patrol and give enough time to recover everyone. The first fleet jump carries the escapees out of the mining district. At the close, a priest speaks the name of the promised world, Yakusoku.
 
 ### 2. Two Wells
 

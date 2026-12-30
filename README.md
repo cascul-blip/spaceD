@@ -1,10 +1,10 @@
 # Amagi: The Long Journey
 
-In this single-player 3D space RTS, you command the Hoshi no Tami fleet as it escapes the Sarvan Empire after 2,000 years of enslavement. Aboard Amagi, 600,000 people are returning to an occupied homeworld. The mothership builds the fleet, repairs smaller ships and carries your industrial base between battles. Losing it ends the mission.
+In this single-player 3D space RTS, you command the Hoshi no Tami fleet as it escapes the Sarvan Empire after 2,000 years of enslavement. Aboard Amagi, 600,000 people are returning to Yakusoku, their occupied homeworld. The mothership builds the fleet, repairs smaller ships and carries your industrial base between battles. Losing it ends the mission.
 
-## Game design document v0.11
+## Game design document v0.12
 
-**Current focus — [homeworld names](docs/design/campaign.md#homeworld-name-candidates) and [Act 1](docs/design/act-1.md).** Recover the ancestral mothership, escape the Sarvan Empire and cross the storm. See [fleet travel](docs/design/fleet.md#hyperspace-travel) for the rules governing departure. The [proposed technology tree](docs/design/technology-tree.md) still needs cost and pacing tests.
+**Current focus — [the monarchy](docs/design/campaign.md#leadership) and [Act 1](docs/design/act-1.md).** Recover the ancestral mothership, escape the Sarvan Empire and cross the storm. See [fleet travel](docs/design/fleet.md#hyperspace-travel) for the rules governing departure. The [proposed technology tree](docs/design/technology-tree.md) still needs cost and pacing tests.
 
 | Chapter | Contents |
 |---|---|
@@ -31,5 +31,6 @@ This is a design archive. No game build exists yet. Each chapter distinguishes a
 - **v0.9** established the famine, loss of the ancestral homeworld, millennia of enslavement, human factions and priestly advisers. Jumping ships must face their destination. Carriers transport docked strike craft and the mothership gains tactical jumps late in the campaign.
 - **v0.10** established the return to the occupied ancestral world, 2,000 years of enslavement, the player’s discovery of Amagi, independent military command and a civilian population aboard the ship.
 - **v0.11** set the title, the Hoshi no Tami identity, the 600,000-person manifest, two branches of leadership and an established player character.
+- **v0.12** named Yakusoku, established succession by royal designation, confirmed a male protagonist and placed the evacuation after months of secret restoration. The campaign may span years to decades.
 
 Later decisions take precedence. Keep new answers alongside the relevant rules and update the resume point when the discussion moves on.

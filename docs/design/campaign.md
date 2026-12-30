@@ -12,15 +12,17 @@ A mission moves from briefing and arrival through exploration, development and o
 
 ## Four-act exodus
 
-Every faction is human. The player civilization is the **Hoshi no Tami** (星の民), “People of the Stars.” They use this Japanese name in everyday speech and religious life. Famine drove their ancestors to seek refuge in Sarvan territory. Another empire took their original homeworld. The Sarvan enslaved the Hoshi no Tami for 2,000 years and forced them to build the empire’s infrastructure.
+Every faction is human. The player civilization is the **Hoshi no Tami** (星の民), “People of the Stars.” They use this Japanese name in everyday speech and religious life. Famine drove their ancestors from **Yakusoku** (約束, “Promise”). Another human empire took the planet. The Sarvan welcomed the refugees at first. Over several reigns, successive Sarvan rulers stripped away their freedoms until the Hoshi no Tami were enslaved. Their 2,000 years of forced construction work followed that initial period of refuge.
 
-The player takes the role of an established protagonist with a name, appearance, personality and dialogue still to be written. This character discovers **Amagi** while mining and commands the fleet during the escape. The crew restores the ship in secret and interprets its surviving records. Amagi has no intelligence of its own.
+The player takes the role of a male protagonist. His name, appearance, personality and dialogue remain open. He discovers **Amagi** beneath a vast mining colony populated almost entirely by Hoshi no Tami workers and their families. Over several months, the builders secretly restore essential systems and organize the evacuation of 600,000 people. He commands the fleet during the escape. Amagi has no intelligence of its own. The crew must interpret its surviving records.
+
+**Provisional timeline.** Allow years to decades for the journey and the campaigns that follow. The exact duration and time between acts remain open.
 
 | Act | Campaign objective |
 |---|---|
 | [1 · Rebuild and escape](act-1.md) | Rebuild under Sarvan pursuit. A deadly nebula storm parts for the mothership and nearby ships, then closes on the pursuing armada and destroys it. |
 | 2 · The crossing | Travel toward the promised world, free of Sarvan pursuit. Attempt diplomacy with other human civilizations. If talks fail, choose war or avoidance where possible. Branching paths are under consideration. |
-| 3 · The homeworld | Reclaim the promised world, the ancestral homeworld now occupied by another human empire. |
+| 3 · The homeworld | Reclaim Yakusoku, the promised world, from the occupying empire. |
 | 4 · The surrounding territory | Take control of the territory around the homeworld. |
 
 The wording of the prophecy and the identity of the occupying empire remain open. Further divine interventions are likely. Only the storm crossing has been defined so far. Act boundaries need not coincide with mothership transformations.
@@ -29,7 +31,7 @@ The wording of the prophecy and the identity of the occupying empire remain open
 
 The Hoshi no Tami have two branches of leadership.
 
-- **Government** oversees civilian affairs and fleet defense. The commander leads military operations within the government.
+- **Government** takes the form of a monarchy. The outgoing monarch chooses a successor, who may be a relative or someone outside the royal family. Descent alone confers no automatic right to rule. The government oversees civilian affairs and fleet defense. The commander leads military operations within the government.
 - **Priesthood** preserves the history of the migration, interprets the prophecy and advises the commander. The priests have no military command authority.
 
 At the storm, a priest urges the crossing. The commander gives the order to turn.
@@ -51,16 +53,6 @@ The opening population includes civilians and military personnel. Crew remains u
 | Civilian administration and services | 43,200 | 7.2% |
 | Other civilians | 60,000 | 10% |
 | **Total** | **600,000** | **100%** |
-
-## Homeworld name candidates
-
-The homeworld will have a Japanese name expressing the promise of return. The choice is open.
-
-| Candidate | Japanese | Reading in the story |
-|---|---|---|
-| Yakusoku no Hoshi | 約束の星 | The Star of Promise. The word hoshi can also refer to a planet and echoes Hoshi no Tami. |
-| Yakusoku no Chi | 約束の地 | The Promised Land. The familiar phrase foregrounds the prophecy. |
-| Yakusoku no Furusato | 約束の故郷 | The Promised Homeland. Furusato evokes the place a family comes from. |
 
 ## Persistent state
 
