@@ -1,7 +1,7 @@
 """HAR-01. Metres, +Y forward. Build editable parts, then batch by moving link."""
 
 from pathlib import Path
-from math import sin, cos, pi, radians, tan
+from math import sin, cos, pi, radians
 import bpy
 import bmesh
 
@@ -185,9 +185,8 @@ for i in range(-3, 4):
 
 # A real recess behind the front grille leaves the entire swept volume clear.
 box(rubber, 0, 0.8, 0, 16, 0.6, 10)
-# Side plates descend from the lintel at 30 degrees above the conveyor.
-run = (4.8 + 4.3) / tan(radians(30))
-lip = 11.5 + run
+# Midpoint of the short (17.11 m) and extended (27.26 m) lip positions.
+lip = 22.185
 box(steel, 0, (lip + 0.8) / 2, -5.31, 16, lip - 0.8, 0.68, 0.15, "Ore chute")
 box(navy, 0, lip, -5.17, 16, 0.52, 0.89, 0.08)
 for i in range(-8, 9):
@@ -353,56 +352,70 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
         (-5.48, -2.26),
     ]
     cheek(ivory, 8.24, 10.85, crest, 0.31, "Inboard shoulder")
-    # Tumblehome on the outer shell carries the insignia and side panels.
-    outer = cheek(ivory, 14.48, 16.84, crest, 0.34, "Outboard shoulder")
+    # Keep the socket fixed. Widen the lower edge while retaining the roof width.
+    shoulder_x = 17.82
+    rake = 0.32
+    outer = cheek(ivory, 14.48, shoulder_x, crest, 0.34, "Outboard shoulder")
     for v in outer.data.vertices:
         if s * v.co.x > 0:
-            v.co.x -= s * 0.19 * max(0, v.co.z)
+            v.co.x -= s * rake * v.co.z
     outer.data.update()
 
-    def applique(mat, profile, base, thickness, name):
+    def applique(mat, profile, base, thickness, name, slope=rake):
         obj = cheek(mat, base, base + thickness, profile, 0, name)
         for v in obj.data.vertices:
-            v.co.x -= s * 0.19 * v.co.z
+            v.co.x -= s * slope * v.co.z
         obj.data.update()
 
-    applique(
-        sand,
+    # The star panel stands proud on a tapered backing. Its top blends
+    # into the shoulder while a deeper lower sill casts a shadow.
+    panel_x = shoulder_x + 1.02
+    panel_rake = rake + 0.12
+
+    def panel_surface(profile, base, slope, inset=1):
+        return [
+            (
+                s * (base - slope * (3.5 + (z - 3.5) * inset)),
+                y * inset,
+                3.5 + (z - 3.5) * inset,
+            )
+            for y, z in profile
+        ]
+
+    shield = [
+        (-6.5, 1.05),
+        (-5.39, 3.94),
+        (-3.16, 6.11),
+        (3.34, 6.41),
+        (5.94, 1.66),
+        (5.46, 0.67),
+        (-5.68, 0.67),
+    ]
+    loft(
+        navy,
         [
-            (-6.5, 1.05),
-            (-5.39, 3.94),
-            (-3.16, 6.11),
-            (3.34, 6.41),
-            (5.94, 1.66),
-            (5.46, 0.67),
-            (-5.68, 0.67),
+            panel_surface(shield, shoulder_x - 0.05, rake),
+            panel_surface(shield, shoulder_x + 0.14, rake),
         ],
-        16.82,
-        0.074,
         "Shield seam",
     )
-    applique(
+    loft(
         ivory,
         [
-            (-6.34, 1.14),
-            (-5.27, 3.86),
-            (-3.12, 6.01),
-            (3.27, 6.3),
-            (5.78, 1.66),
-            (5.41, 0.79),
-            (-5.65, 0.79),
+            panel_surface(shield, shoulder_x + 0.10, rake, 0.98),
+            panel_surface(shield, panel_x - 0.12, panel_rake, 0.94),
+            panel_surface(shield, panel_x, panel_rake, 0.89),
         ],
-        16.88,
-        0.105,
         "Crest plate",
     )
-    for y in (-5.25, 4.9):
+    for y in (-4.84, 4.26):
         applique(
             steel,
             [(y, 1.06), (y + 0.46, 1.06), (y + 0.46, 1.47), (y, 1.47)],
-            16.97,
+            panel_x - 0.01,
             0.052,
             "Latch",
+            panel_rake,
         )
     cheek(
         ivory,
@@ -444,18 +457,10 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
         ).rotation_euler.x = 0.24
     box(lamp, s * 16.46, -2.45, -3.54, 0.12, 0.26, 0.73)
     for y in (7.4, 8.43):
-        cheek(
-            red,
-            16.828,
-            16.871,
-            [(y, -1.89), (y + 0.63, -1.89), (y + 1.91, 0), (y + 1.28, 0)],
-            0,
-            "Fleet stripe",
-        )
         applique(
             red,
-            [(y + 1.28, 0), (y + 1.91, 0), (y + 3.48, 2.3), (y + 2.85, 2.3)],
-            16.828,
+            [(y, -1.89), (y + 0.63, -1.89), (y + 3.48, 2.3), (y + 2.85, 2.3)],
+            shoulder_x - 0.012,
             0.043,
             "Fleet stripe",
         )
@@ -490,9 +495,10 @@ for s, side in [(-1, "Port"), (1, "Starboard")]:
         applique(
             yellow,
             [(u + 0.75 + i * 1.74, v + 3.5 - 0.45 * abs(i)) for u, v in star],
-            16.975,
+            panel_x - 0.01,
             0.09,
             "Fleet star",
+            panel_rake,
         )
     x = s * 10.6
     # Aft equipment pallets, hand rails and twin rectangular ion drives.

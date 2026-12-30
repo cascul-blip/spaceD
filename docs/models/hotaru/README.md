@@ -8,9 +8,9 @@
 
 Open [the Godot project](../../../game/project.godot) and press F5. Press Space to stop the camera, drag to orbit and scroll to zoom. A pauses or resumes the machinery. Keys 1–4 switch detail levels without restarting the cycle. T selects Tsubame, H returns to Hotaru and R resets the view and playback.
 
-The nominal 65 m length measures the hull with the arms straight and the jaws closed. The folded ship occupies less hangar space. The cab sits 7.25 m to port. Its raked windshield meets a low, faceted roof. Angled shoulder plates cover the arm pivots, leaving a slot for each boom to fold into. Each arm pivots 12.65 m from the centerline. The upper and lower armor plates measure 2.88 m and 2.44 m across. The hydraulic cylinders extend as the elbows straighten. The looped hoses move with their respective arm sections.
+The nominal 65 m length measures the hull with the arms straight and the jaws closed. The folded ship occupies less hangar space. The cab sits 7.25 m to port. Its raked windshield meets a low, faceted roof. The shoulder armor flares outward below the roofline. The three-star panels project farther at the lower edge, above the recessed cooling vents. Each arm folds into a slot between the shoulder plates. Each arm pivots 12.65 m from the centerline. The upper and lower armor plates measure 2.88 m and 2.44 m across. The hydraulic cylinders extend as the elbows straighten. The looped hoses move with their respective arm sections.
 
-The 16 m wide chute projects 15.76 m forward from the upper edge of the opening. The side plates descend at 30° to the floor and meet the hazard-striped lip just behind the cutters. The intake has a fixed roof and a top-hinged front grille. The bottom of the grille sweeps back into the bay and up by 85° to clear the chute.
+The 16 m wide chute projects 10.69 m forward from the upper edge of the opening. The side plates descend at 40.4° to the floor and meet the hazard-striped lip. The intake has a fixed roof and a top-hinged front grille. The bottom of the grille sweeps back into the bay and up by 85° to clear the chute.
 
 | Blender frames at 16 fps | Motion |
 |---|---|
@@ -25,11 +25,11 @@ The 16 m wide chute projects 15.76 m forward from the upper edge of the opening.
 
 ![Side profile with folded arms showing the chute slope](profile.png)
 
-[Chute profile with arms hidden](chute.png) · [Closed grille](closed.png) · [Top](top.png) · [Side](side.png) · [Folded arms and rear drives](unload.png)
+[Front view of the shoulder flare](front.png) · [Chute profile with arms hidden](chute.png) · [Closed grille](closed.png) · [Top](top.png) · [Side](side.png) · [Folded arms and rear drives](unload.png)
 
 ## Integration
 
-Each GLB has one synchronized animation named `Scene`. Blender +Y maps to Godot −Z. The Shoulder, Elbow, Wrist, Upper, Lower, Cutter, Hydraulic, Rod and Engine nodes use the suffixes `_Port` and `_Starboard`. The single front gate is named `Ore_grille`. The four levels contain 53,928, 17,308, 4,683 and 1,550 triangles respectively. The inspection scene switches them manually.
+Each GLB has one synchronized animation named `Scene`. Blender +Y maps to Godot −Z. The Shoulder, Elbow, Wrist, Upper, Lower, Cutter, Hydraulic, Rod and Engine nodes use the suffixes `_Port` and `_Starboard`. The single front gate is named `Ore_grille`. The four levels contain 53,908, 17,300, 4,688 and 1,548 triangles respectively. The inspection scene switches them manually.
 
 This is a motion study. Cutter aim follows keyframes. Target tracking, ore transfer, a gas screen, docking with Amagi and resource accounting remain gameplay work. The last two detail levels use automated mesh reduction and need testing at fleet distances.
 

@@ -98,6 +98,7 @@ if hotaru:
             out = Path("/tmp")
         scene.frame_set(52)
         render("perspective", (-78, 109, 57), 81, 1500, 1000)
+        render("front", (0, 130, 0), 43, 1400, 1000)
         render("top", (0, 0, 105), 79, 1200, 1200)
         render("side", (-110, 0, 0), 79, 1440, 650)
         scene.frame_set(26)
