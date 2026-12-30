@@ -1,0 +1,89 @@
+from pathlib import Path
+from math import radians, sin, cos
+import sys
+import bpy
+from mathutils import Vector
+
+root = Path(__file__).resolve().parents[2]
+out = root / "docs/models/tsubame"
+out.mkdir(parents=True, exist_ok=True)
+scene = bpy.context.scene
+scene.render.engine = "CYCLES"
+scene.cycles.samples = 48
+scene.cycles.use_adaptive_sampling = False
+scene.cycles.max_bounces = 2
+scene.cycles.sample_clamp_indirect = 1.5
+scene.cycles.use_denoising = False
+scene.render.resolution_percentage = 100
+scene.world = bpy.data.worlds.new("Studio")
+scene.world.color = (0.24, 0.3, 0.42)
+scene.render.film_transparent = True
+scene.use_nodes = True
+tree = scene.node_tree
+tree.nodes.clear()
+
+
+def node(t):
+    return tree.nodes.new("CompositorNode" + t)
+
+
+layers = node("RLayers")
+over = node("AlphaOver")
+over.inputs[1].default_value = (0.017, 0.025, 0.047, 1)
+tree.links.new(layers.outputs["Image"], over.inputs[2])
+glow = node("Glare")
+glow.glare_type = "FOG_GLOW"
+glow.quality = "HIGH"
+glow.threshold = 2
+glow.size = 7
+tree.links.new(over.outputs[0], glow.inputs[0])
+tree.links.new(glow.outputs[0], node("Composite").inputs[0])
+
+
+def aim(o, xyz):
+    o.location = xyz
+    o.rotation_euler = (-Vector(xyz)).to_track_quat("-Z", "Y").to_euler()
+
+
+for pos, power, size, color in [
+    ((8, 3, 13), 3700, 9, (1, 0.93, 0.82)),
+    ((-9, -8, 6), 2800, 6, (0.55, 0.76, 1)),
+    ((-3, 8, -8), 1250, 7, (0.8, 0.85, 1)),
+    ((2, -10, 1), 900, 4, (1, 0.55, 0.31)),
+]:
+    bpy.ops.object.light_add(type="AREA")
+    light = bpy.context.object
+    aim(light, pos)
+    light.data.energy = power
+    light.data.size = size
+    light.data.color = color
+bpy.ops.object.camera_add()
+cam = scene.camera = bpy.context.object
+cam.data.type = "ORTHO"
+
+
+def render(name, pos, scale, w, h):
+    aim(cam, pos)
+    cam.data.ortho_scale = scale
+    scene.render.resolution_x = w
+    scene.render.resolution_y = h
+    scene.render.filepath = str(out / name)
+    bpy.ops.render.render(write_still=True)
+
+
+if "spin" in sys.argv:
+    scene.cycles.samples = 5
+    for i in range(96):
+        a = radians(52 + i * 360 / 96)
+        render(f"frames/{i:03}", (-40 * sin(a), 40 * cos(a), 22), 25, 720, 720)
+elif "test" in sys.argv:
+    render("test", (-15, 17, 14), 25, 900, 630)
+else:
+    cam.data.type = "PERSP"
+    cam.data.lens = 56
+    render("perspective", (-22, 25, 21), 25, 1600, 1120)
+    cam.data.type = "ORTHO"
+    render("top", (0, 0, 25), 24, 1400, 1400)
+    render("side", (-25, 0, 0), 24, 1400, 500)
+    render("front", (0, 25, 0), 16, 1400, 560)
+    render("rear", (0, -25, 0), 16, 1400, 560)

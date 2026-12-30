@@ -4,7 +4,11 @@ In this single-player 3D space RTS, you command the Hoshi no Tami fleet as it es
 
 ![Amagi leaving the mining asteroid](docs/art/amagi-first-launch.png)
 
-## Game design document v0.14
+## First 3D model · Tsubame
+
+[View the renders and turntable](docs/models/tsubame/README.md) or import [game/project.godot](game/project.godot) in Godot 4 and press F5 to inspect the fighter.
+
+## Game design document v0.15
 
 **Current focus — [fleet gallery](docs/design/fleet-gallery.md) and [Act 1](docs/design/act-1.md).** Recover the ancestral mothership, escape the Sarvan Empire and cross the storm. See [fleet travel](docs/design/fleet.md#hyperspace-travel) for the rules governing departure. The [proposed technology tree](docs/design/technology-tree.md) still needs cost and pacing tests.
 
@@ -20,7 +24,7 @@ In this single-player 3D space RTS, you command the Hoshi no Tami fleet as it es
 | [Research](docs/design/research.md) | RP generation, queue, refits and campaign gates |
 | [Development plan](docs/design/development.md) | Godot architecture, performance targets and milestones |
 
-This is a design archive. No game build exists yet. Each chapter distinguishes agreed rules from proposed details. Names, numerical balance tables, mission counts and specific loadouts are working examples unless explicitly agreed. The 500-vessel cap, production groups of three, repair rates and 90% scrap refund are decisions.
+The first playable campaign mission remains in design. Each chapter distinguishes agreed rules from proposed details. Names, numerical balance tables, mission counts and specific loadouts are working examples unless explicitly agreed. The 500-vessel cap, production groups of three, repair rates and 90% scrap refund are decisions.
 
 ## Decision history
 
@@ -38,5 +42,6 @@ This is a design archive. No game build exists yet. Each chapter distinguishes a
 - **v0.12** named Yakusoku, established succession by royal designation, confirmed a male protagonist and placed the evacuation after months of secret restoration. The campaign may span years to decades.
 - **v0.13** introduced the first three ship concepts and confirmed Kaito Shimizu, the restored monarchy, the asteroid colony and a 20-year campaign framework.
 - **v0.14** added 14 concept illustrations covering the rest of the player roster and 15 proposed Sarvan designs.
+- **v0.15** added the scripted Tsubame model, four exported detail levels and a Godot inspection scene.
 
 Later decisions take precedence. Keep new answers alongside the relevant rules and update the resume point when the discussion moves on.
