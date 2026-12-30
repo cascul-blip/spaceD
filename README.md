@@ -1,14 +1,15 @@
 # SpaceD
 
-SpaceD is a single-player 3D space RTS about keeping a fleet alive across a handcrafted campaign. Your slow-moving mothership builds the fleet, repairs smaller ships and carries your industrial base from one battlefield to the next. Losing it ends the mission.
+SpaceD is a single-player 3D space RTS about leading an exiled fleet to a new home across a handcrafted campaign. Your slow-moving mothership builds the fleet, repairs smaller ships and carries your industrial base from one battlefield to the next. Losing it ends the mission.
 
-## Game design document v0.6
+## Game design document v0.7
 
-**Next design topic — enemy faction identity.** The research rules are settled. The [proposed technology tree](docs/design/technology-tree.md) still needs cost and pacing tests.
+**Current focus — [Act 1](docs/design/act-1.md).** Rebuild under pursuit and escape the first empire. The reason for the pursuit is still open. The [proposed technology tree](docs/design/technology-tree.md) still needs cost and pacing tests.
 
 | Chapter | Contents |
 |---|---|
 | [Campaign and presentation](docs/design/campaign.md) | Mission flow, persistence, difficulty, art direction and scale |
+| [Act 1](docs/design/act-1.md) | First enemy, visual direction, pursuit and escape missions |
 | [Fleet command](docs/design/fleet.md) | Camera, controls, movement, veterancy and ship roster |
 | [Mothership and economy](docs/design/industry.md) | Harvesting, modules, construction, docking, repairs, salvage and capture |
 | [Combat](docs/design/combat.md) | Directional armor, targeting, weapon families, missiles and explosions |
@@ -25,5 +26,6 @@ This is a design archive. No game build exists yet. Each chapter distinguishes a
 - **v0.4** restricted capture to battlecruiser size and above, dropped reverse engineering, set the scrap refund and simplified strike craft. Added directional armor as a separate health pool, progressive shields, unobstructed friendly fire lanes and damaging destruction explosions.
 - **v0.5** established continuous research with saved progress, half-rate mothership research, campaign bonuses and nonexclusive branches. Scrapping requires a return to the mothership and permanently loses veterancy.
 - **v0.6** set a global eight-ship research cap, unlimited RP storage, fixed mothership income and five levels of fleet-wide statistical upgrades.
+- **v0.7** established the four-act exodus, the first enemy’s Persian-inspired desert heritage, shared economic rules and an escape finale against the full army.
 
 Later decisions take precedence. Keep new answers alongside the relevant rules and update the resume point when the discussion moves on.
