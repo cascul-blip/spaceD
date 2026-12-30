@@ -46,6 +46,26 @@ Use cinematic naval motion. Strike craft bank, make attack runs, break off, evad
 | Dreadnought | 35 | 30 |
 | Mothership | 15–25 | 45 |
 
+## Hyperspace travel
+
+**Strategic departure.** Every mission ends with a coordinated long-range jump. The mothership carries all ships of cruiser size and below. These ships lack their own drives and must dock with the mothership before departure. Being nearby or docked aboard a carrier is insufficient. Ships larger than cruisers have independent drives and jump in formation with the fleet. Ships left behind are permanently lost.
+
+| Vessel | Long-range travel | Free mothership repairs |
+|---|---|---|
+| Below cruiser size | Dock with mothership | Yes |
+| Cruiser, including heavy and guided missile cruisers | Dock with mothership | No |
+| Above cruiser size, including battlecruisers | Own drive | No |
+
+Classify unusual support hulls, carriers and captured ships by equivalent size. Record the assigned class on each ship definition so players can plan recovery.
+
+**Tactical micro-jumps.** Large drive-equipped ships can reposition within a battlefield. Each micro-jump consumes a resource and starts a cooldown. The resource, price, range and cooldown duration remain open. Gas from the existing stockpile is a candidate. Test whether the mothership itself should participate and how to prevent tactical jumps from bypassing required story crossings.
+
+### Proposed departure controls
+
+A fleet recall routes small hulls to the mothership, transfers carrier-based craft and readies independent drives. Show remaining docking time by group, disabled drives and a named list of ships at risk. Require confirmation before abandoning any vessel. Keep transit capacity separate from repair throughput so a full 500-ship roster can embark given enough time. External transit clamps could accommodate cruisers.
+
+In the [Act 1 finale](act-1.md), the storm opens in normal space. A ship can be close enough to cross safely and still need to dock for the subsequent jump.
+
 ## Strike craft
 
 Build scouts, fighters and bombers in groups of three. Research unlocks heavy fighter and heavy bomber upgrades. Interceptors and torpedo bombers no longer have independent production lines. Each craft maneuvers, takes damage and can die independently. Individual survivor selection and paid replacement of missing members at a dock are proposals. Existing craft receive general stat bonuses automatically. Converting to a heavy variant requires a [physical refit](research.md).

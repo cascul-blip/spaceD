@@ -4,17 +4,19 @@
 
 ## Agreed direction
 
-The exiles rebuild while crossing territory held by an overwhelmingly powerful enemy. For most of the act the player encounters only the fringes of its army. Individual patrols can be beaten. The full army converges in the finale, where the objective is to slow pursuit and escape with the fleet.
+The player’s people once migrated into Sarvan territory aboard a great mothership. The Sarvan Empire enslaved them and made them its construction workforce. During mining operations they uncover the very ship that carried them there. They use their skills to bring it barely back to life before the Sarvan notice their absence. They flee with two harvesters and a handful of other vessels. Their priests have prophesied a world where their people will make a home.
+
+The fugitives rebuild while fighting only the outer patrols of an overwhelmingly superior army. In the finale the Sarvan box them in against a deadly nebula storm. As the mothership approaches, the storm miraculously parts for it and any ships close enough to it. The pursuing fleet follows into the opening. The storm closes on the Sarvan and destroys the entire pursuing force. The survivors begin Act 2 free of pursuit.
 
 The enemy descended from a desert tribe that became a spacefaring power. Its ships have smooth curves, brown hulls and gold accents. Visual references are the hovering desert barges of Star Wars and the sweeping forms and gold detailing of EVE Online’s Amarr. Give this faction an original silhouette rooted in its own history. It follows the same economic rules as the player.
 
-Everything below is a proposal, including names, lore, mission count and encounter mechanics.
+## Proposed setting details
 
-## The Sarvan Compact
+The established story beats above guide the following proposals. Mission names, dialogue, timing, encounter design and supporting lore remain open.
 
-On their desert world, Sarvan communities maintained covered cisterns along a long migration route. A caravan could cross the interior because the previous visitors left enough water for the next arrivals. In orbit, the same custom grew into a network of stocked way stations. Today the Compact's navy protects those stations and controls passage between them.
+### The Sarvan Empire
 
-One possible cause of the pursuit is a disputed evacuation. The exiles took ships from a sealed reserve to carry their people out. The Compact wants the vessels returned. The player cannot comply without abandoning the people aboard. This leaves open who ordered the original exile and whether the Compact had any part in it.
+On their desert world, Sarvan communities maintained covered cisterns along a migration route. In orbit, the same custom grew into a network of stocked way stations. The empire now controls passage between them. The escaping builders know where those stations store gas, how the docks are assembled and which repairs take longest. That knowledge gives them an advantage against a much larger force.
 
 ### Visual language
 
@@ -27,7 +29,7 @@ A Sarvan vessel in profile looks like a long, shallow bowl under a suspended can
 
 ## Pursuit doctrine
 
-The Compact knows where the next safe crossing lies. Its scouts shadow the exiles while heavier formations move ahead to close the exits. A player who pursues a retreating patrol can win the fight and still lose the best route.
+The empire knows where the next safe crossing lies. Its scouts shadow the escapees while heavier formations move ahead to close the exits. A player who pursues a retreating patrol can win the fight and still lose the best route.
 
 | Working ship name | Battlefield job | Player response |
 |---|---|---|
@@ -40,7 +42,7 @@ The Compact knows where the next safe crossing lies. Its scouts shadow the exile
 
 ### Making superior numbers fair
 
-Give the Compact an established fleet, working mines and finite reserves accumulated before contact. Account for forces already deployed separately from new production. Use the same metal and gas deposits, cargo delivery, storage limits, continuous spending, bay occupancy and repair rules as the player. A replacement requires delivered resources and a free bay.
+Give the empire an established fleet, working mines and finite reserves accumulated before contact. Account for forces already deployed separately from new production. Use the same metal and gas deposits, cargo delivery, storage limits, continuous spending, bay occupancy and repair rules as the player. A replacement requires delivered resources and a free bay.
 
 Show loaded harvesters returning and hulls assembling at the yards. If the player cuts a route, local production continues until stores run low. A cruiser already on its way still arrives. Track named patrols across missions so a destroyed escort cannot reappear without a replacement. Use the existing 1,000-enemy simulation target to budget the finale.
 
@@ -48,9 +50,13 @@ When a scout loses contact, its formation searches the last known position. Disp
 
 ## Five proposed missions
 
-### 1. The Empty Anchorage
+### 1. The Buried Ship
 
-A damaged mothership drifts among the ribs of an abandoned transfer station. Restore harvesting, repair propulsion and leave the anchorage. A single Kite sweeps across the wrecks. The player can hide beneath the station or send fighters after it. A successful report brings a patrol early. A second small deposit near the starting berth makes a recovery possible after losing a harvester.
+Two harvesters cut into a mineral seam. One cutter exposes a row of fasteners, evenly spaced for hundreds of meters. As the camera pulls back, the miners recognize a hull. Inside, a migration register bears their own family names.
+
+Use the harvesters to clear the buried launch doors and bring the power system online. The builders can restore propulsion, one bay and the jump drive before the next Sarvan shift check. Leave the remaining damage for the campaign. Give the player a few workboats or escorts and the two harvesters. The first flight order takes the mothership out of the mine.
+
+Teach recall by docking the two harvesters the player has just flown. Show the approaching inspection patrol and give enough time to recover everyone. The first fleet jump carries the escapees out of the mining district. At the close, a priest names the promised world.
 
 ### 2. Two Wells
 
@@ -66,21 +72,21 @@ A forward yard is preparing Gatekeepers to close the escape route. Launch a limi
 
 ### 5. The Last Crossing
 
-The entire army arrives in view behind the player. Its center advances steadily while fast wings climb and dive around the exiles. The mothership must reach a clear jump corridor and finish charging its drive. Make the army visible early enough to plan a retreat.
+**The trap.** Open with the storm behind the fleet. Sarvan formations converge from the front, flanks, above and below. Establish the danger by showing a wreck disintegrate at the storm edge. The player's initial orders are to delay the closing wings and recall scattered ships. The raid in mission 4 determines how much time the rear guard can buy. Even complete success there leaves the main army intact.
 
-| Phase | Decision | Feedback |
-|---|---|---|
-| Choose a route | Take a short exposed crossing or a longer path behind a moon | Show estimated mothership arrival and observed intercept times |
-| Fight a delaying action | Disable the lead cruiser's engines, draw scouts away or break through a thin wing | Update intercept estimates as real ships slow or divert |
-| Recall the rear guard | Hold for distant veterans or jump before the corridor closes | Show charge, ships inside the departure radius and returning groups with ETAs |
+**The turn.** When the last conventional route closes, a priest asks the commander to turn toward the storm. Mark a point just short of the lethal boundary. Let the player issue the move. The first break in the clouds must appear before the mothership takes lethal damage. Cut the combat chatter for a moment so the player can see the storm drawing back on both sides of the bow.
 
-A sample decision at full charge gives the closest enemy cruiser 45 seconds to reach firing range. The veteran escorts need 65 seconds to return. Disabling the cruiser could buy those 20 seconds. A roster warning before departure should name every ship that would be left behind. Whether stranded ships are permanently lost or eligible for later rescue remains open.
+**The passage.** Keep the crossing playable in normal space. The opening follows the mothership in three dimensions. Show its edge with flowing clouds and an optional tactical outline. Warn stragglers by name and show time to rejoin. A proposed close escort order keeps ships within the safe volume. Let players slow down to collect veterans at the risk of incoming fire. Nearby undocked ships can cross. The miracle depends on proximity, not hull class or drive status.
 
-Victory comes from jumping the mothership clear. No kill quota or mandatory sacrifice. Carry the survivors, damage, stores and research into Act 2. End on a quiet roll call using the actual names of ships that made the crossing.
+**The pursuit.** The Sarvan see a navigable channel and commit the entire pursuing fleet. Keep the passage visibly open behind the survivors long enough for the enemy to follow. Once the mothership reaches the far side, the storm folds shut along the length of the channel. The pursuing armada is wiped out. No surviving Sarvan pursuit group enters Act 2.
+
+**The silence.** Leave the camera with the survivors. Let the sensor display clear one contact at a time. A harvester calls in first, using the same call sign the player heard at the mine. Give the player time to account for survivors, dock all cruiser-sized and smaller vessels, then order the [mission-ending fleet jump](fleet.md#hyperspace-travel). Ships left behind are permanently gone.
+
+No kill quota or scripted friendly sacrifice. The crossing must remain possible with a depleted fleet. The player can save everyone with good timing. Keep the miracle unexplained and unique to this scene.
 
 ## Playtest questions
 
 - Can a depleted fleet escape without a specific optional technology or a successful raid in mission 4?
-- Can a strong player save every escort through good timing without having to destroy the main army?
+- Can a player see the safe volume from above and below, recover every escort and tell when a ship still needs to dock?
 - Can players see how disrupting the yard changed the number and arrival time of interceptors?
 - Does a vertical maneuver break contact in a way the player can predict and repeat?

@@ -6,7 +6,7 @@
 
 Metal and gas are finite. Harvesters fill their holds, travel to the mothership or a mobile refinery, unload and return to work. Only delivered cargo becomes available. Start with a multipurpose harvester. Heavy harvesters trade speed for payload. Intercepting transports or moving a refinery changes the economics of distant deposits.
 
-Metal comes from asteroids, debris and wrecks and supports hulls, armor, structure and repairs. Gas from clouds, nebulae and collection zones supports propulsion, electronics, shields and advanced weapons. Both have storage limits that upgrades expand. There is no crew, ammunition or fuel budget. Research ships and the mothership generate [RP](research.md).
+Metal comes from asteroids, debris and wrecks and supports hulls, armor, structure and repairs. Gas from clouds, nebulae and collection zones supports propulsion, electronics, shields and advanced weapons. Both have storage limits that upgrades expand. There is no crew, ammunition or routine movement fuel budget. Tactical micro-jumps consume a resource that remains to be chosen. Research ships and the mothership generate [RP](research.md).
 
 ## Evolution
 
@@ -68,7 +68,7 @@ See [strike craft orders](fleet.md) for three-ship prices.
 
 ## Repairs
 
-Every vessel smaller than a cruiser, including destroyers, can dock with the mothership for free hull and armor repairs. Cruisers and above require paid work. Classify support vessels by equivalent size. Shields recharge freely. Paid field repairs are available even to smaller ships that cannot afford time away from battle.
+Every vessel smaller than a cruiser, including destroyers, can dock with the mothership for free hull and armor repairs. Cruisers and above require paid work. Cruisers must still dock at the mothership for [hyperspace travel](fleet.md#hyperspace-travel). Transport docking grants no free repairs. Classify support vessels by equivalent size. Shields recharge freely. Paid field repairs are available even to smaller ships that cannot afford time away from battle.
 
 Let M and G be original costs, h the fraction of maximum hull missing and a the fraction of total armor missing across all faces. Armor costs one quarter of equivalent hull work.
 

@@ -12,20 +12,20 @@ A mission moves from briefing and arrival through exploration, development and o
 
 ## Four-act exodus
 
-An exiled people seek a new homeland. Multiple factions enter the story over the journey.
+The Sarvan Empire enslaved the player’s people and put them to work building its infrastructure. While mining, they rediscover the derelict mothership that once carried their ancestors into Sarvan territory. The builders restore it in secret and flee toward a world foretold by their priests. Multiple factions enter the story over the journey.
 
 | Act | Campaign objective |
 |---|---|
-| [1 · Rebuild and escape](act-1.md) | Rebuild while evading a superior Persian-inspired space power. Fight its outer patrols and delay the full army long enough to escape. |
-| 2 · The crossing | Travel toward the new homeland. Attempt diplomacy with other empires and species. If talks fail, choose war or avoidance where possible. Branching paths are under consideration. |
-| 3 · The homeworld | Conquer the world chosen as the new home. |
+| [1 · Rebuild and escape](act-1.md) | Rebuild under Sarvan pursuit. A deadly nebula storm parts for the mothership and nearby ships, then closes on the pursuing armada and destroys it. |
+| 2 · The crossing | Travel toward the promised world, free of Sarvan pursuit. Attempt diplomacy with other empires and species. If talks fail, choose war or avoidance where possible. Branching paths are under consideration. |
+| 3 · The homeworld | Conquer the promised world. |
 | 4 · The surrounding territory | Take control of the territory around the homeworld. |
 
-The cause of exile, the pursuers’ motives and the identity of later factions remain open. Act boundaries need not coincide with mothership transformations.
+The wording of the prophecy and the identity of later factions remain open. Act boundaries need not coincide with mothership transformations.
 
 ## Persistent state
 
-Carry the mothership, stage and modules, surviving ships, captured vessels, names, ranks, experience, damage, metal, gas, banked RP, research queue order, progress on every technology and unlocked technology into the next mission. Lost ships stay lost. Leave uncollected deposits and local objectives behind. Enemy continuity depends on the story. The latest production proposal also preserves partially built projects.
+Carry the mothership, stage and modules, surviving ships, captured vessels, names, ranks, experience, damage, metal, gas, banked RP, research queue order, progress on every technology and unlocked technology into the next mission. Every mission ends in a coordinated [fleet jump](fleet.md#hyperspace-travel). Destroyed ships and ships left behind at departure are permanently lost, with no later rescue. Leave uncollected deposits and local objectives behind. Enemy continuity depends on the story. The latest production proposal also preserves partially built projects.
 
 A ship built early can become a decorated veteran worth extracting from a losing fight. Rebuilding an equivalent hull takes time and loses its service record.
 
