@@ -2,9 +2,9 @@
 
 SpaceD is a single-player 3D space RTS about keeping a fleet alive across a handcrafted campaign. Your slow-moving mothership builds the fleet, repairs smaller ships and carries your industrial base from one battlefield to the next. Losing it ends the mission.
 
-## Game design document v0.4
+## Game design document v0.5
 
-**Resume with [research decisions A–F](docs/design/research.md).** The player ship roster and combat proposals are recorded. The six research choices are still open. Once answered, the next design task is to map technologies to prerequisites, RP costs, levels, ship unlocks and campaign pacing.
+**Resume with the [proposed technology tree](docs/design/technology-tree.md).** Research decisions A–F are settled. Review unlock order, costs and campaign pacing next.
 
 | Chapter | Contents |
 |---|---|
@@ -12,7 +12,7 @@ SpaceD is a single-player 3D space RTS about keeping a fleet alive across a hand
 | [Fleet command](docs/design/fleet.md) | Camera, controls, movement, veterancy and ship roster |
 | [Mothership and economy](docs/design/industry.md) | Harvesting, modules, construction, docking, repairs, salvage and capture |
 | [Combat](docs/design/combat.md) | Directional armor, targeting, weapon families, missiles and explosions |
-| [Research](docs/design/research.md) | Branches, current assumptions and outstanding questions |
+| [Research](docs/design/research.md) | RP generation, queue, refits and campaign gates |
 | [Development plan](docs/design/development.md) | Godot architecture, performance targets and milestones |
 
 This is a design archive. No game build exists yet. Each chapter distinguishes agreed rules from proposed details. Names, numerical balance tables, mission counts and specific loadouts are working examples unless explicitly agreed. The 500-vessel cap, production groups of three, repair rates and 90% scrap refund are decisions.
@@ -23,5 +23,6 @@ This is a design archive. No game build exists yet. Each chapter distinguishes a
 - **v0.2** settled on numbered groups, direct orders, tougher veterans, cinematic naval movement and a hard ship cap. No command points, fuel or ammunition management.
 - **v0.3** added continuous spending, pausable projects, expandable storage, free mothership repairs below cruiser size and commissioning captured ships. Crew is unlimited. Emergency abilities are deferred.
 - **v0.4** restricted capture to battlecruiser size and above, dropped reverse engineering, set the scrap refund and simplified strike craft. Added directional armor as a separate health pool, progressive shields, unobstructed friendly fire lanes and damaging destruction explosions.
+- **v0.5** established continuous research with saved progress, half-rate mothership research, campaign bonuses and nonexclusive branches. Scrapping requires a return to the mothership and permanently loses veterancy.
 
 Later decisions take precedence. Keep new answers alongside the relevant rules and update the resume point when the discussion moves on.

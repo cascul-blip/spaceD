@@ -48,7 +48,7 @@ Use cinematic naval motion. Strike craft bank, make attack runs, break off, evad
 
 ## Strike craft
 
-Build scouts, fighters and bombers in groups of three. Research unlocks heavy fighter and heavy bomber upgrades. Interceptors and torpedo bombers no longer have independent production lines. Each craft maneuvers, takes damage and can die independently. Individual survivor selection and paid replacement of missing members at a dock are proposals. The refit rule awaits [research decision C](research.md).
+Build scouts, fighters and bombers in groups of three. Research unlocks heavy fighter and heavy bomber upgrades. Interceptors and torpedo bombers no longer have independent production lines. Each craft maneuvers, takes damage and can die independently. Individual survivor selection and paid replacement of missing members at a dock are proposals. Existing craft receive general stat bonuses automatically. Converting to a heavy variant requires a [physical refit](research.md).
 
 | Order | Metal | Gas | Seconds for three |
 |---|---:|---:|---:|

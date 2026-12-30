@@ -1,62 +1,38 @@
 # Research and technology
 
-[Design index](../../README.md)
+[Design index](../../README.md) · [Proposed technology tree](technology-tree.md)
 
-## Agreed foundation
+## A. Continuous generation
 
-The mothership can build dedicated research ships. Each slowly generates research points (RP). The ships occupy fleet slots and need protection. Research and accumulated points carry between missions. The branching tree unlocks equipment, classes and upgrades, including heavy fighters and heavy bombers. Shields become available to additional ship sizes through research. Capturing a ship gives command of that vessel only. There is no reverse engineering.
+Each research ship contributes the same fixed rate R in research points (RP) per simulation second. The mothership contributes R/2 independently. With N research ships the fleet generates **(N + 0.5) × R**. There are no diminishing returns. Losing every research ship still leaves a way to finish work.
 
-## Resume here — six unanswered questions
+Research ships use fleet slots. Tune the maximum research ship count downward if output proves excessive. The rate and cap are balance parameters. The earlier suggested stage limits of 2, 4, 6 and 8 remain candidates.
 
-All suggestions in this section are provisional. No answers have been recorded yet.
+## B. One active technology
 
-### A. How should research output scale?
+- Assign generated RP continuously to the first eligible technology in the player's ordered queue. Completion occurs when its RP cost is met, with no additional timer.
+- Changing priority redirects future income. Each technology owns its invested points. An untouched project starts at zero, while a resumed one continues at its saved balance. Removing a project from the queue preserves its progress.
+- No RP is lost. Carry excess into the next project. When nothing is eligible, bank unused RP for the next eligible project. Preserve fractions. Banking and automatic application are the proposed handling of idle income.
+- Save queue order, every partial balance, unlocked technologies, campaign reveals and banked RP across saves and missions. Ship losses change the rate going forward.
 
-The original example used diminishing returns. For one through six ships the fleet would generate 1.0, 1.9, 2.7, 3.4, 4.0 and 4.5 RP/s respectively. The latest suggestion gives each ship a fixed rate and caps the number by mothership stage.
+### Example
 
-| Stage | Pioneer | Expedition | Vanguard | Ascendant |
-|---|---:|---:|---:|---:|
-| Suggested research ship limit | 2 | 4 | 6 | 8 |
+With R = 1 and two ships, income is 2.5 RP/s. After 40 seconds, armor has 100 of 300 RP. Move a fresh 60 RP project ahead of it. After 25 more seconds the new project is complete and armor has 102.5 RP. All 162.5 RP are accounted for.
 
-The latter adds a class-specific limit alongside the 500-ship fleet cap. Decide whether that restriction is desirable.
+Show the active technology, invested and required RP, rate, ETA, stored RP and draggable queue. A paused item should show its saved progress. Recalculate estimates after ship losses or reordering.
 
-### B. When does a purchase take effect?
+## C. Fleet upgrades
 
-Choose immediate unlock on spending RP or a second research timer. Immediate unlock is suggested because generation already takes time.
+Apply general statistical improvements immediately to eligible existing vessels. Major physical changes require a refit. Research unlocks heavy fighter and heavy bomber conversions. A proposed dock refit costs the construction price difference, takes time and preserves ID, name and veterancy.
 
-### C. How do existing ships benefit?
+## D. Campaign visibility
 
-1. Apply every upgrade immediately.
-2. Require a shipyard refit for every upgrade.
-3. Give new equipment only to newly built ships.
-4. Apply statistical bonuses automatically and refit major physical changes. This is the current suggestion.
+Most of the tree is visible. Show locked milestones with their requirements. Keep selected story technologies hidden until their reveal, including names and revealing dependency labels. Revelation may precede eligibility. Capturing a vessel never unlocks its blueprints.
 
-One proposed refit lets veteran fighters and bombers dock, pay the difference in build cost and emerge after a short delay with a new model and equipment. Preserve names, IDs and experience. Decide this along with the general upgrade rule.
+## E. Completion
 
-### D. What can players see and buy?
+All branches can be researched in one campaign. No choice permanently excludes another. Test total income against the full tree and time remaining after the final reveal.
 
-Choose between a tree available from the start subject to prerequisites and one with additional story gates. The suggestion is to show the whole tree and mark milestone requirements on advanced technologies.
+## F. Campaign bonuses
 
-### E. Can every branch eventually be completed?
-
-The suggestion allows all technologies, with scarce RP making order important. Possible exclusive choices include armor versus shields, railguns versus beams, speed versus lower manufacturing costs, and larger warheads versus larger salvos.
-
-### F. Should exploration accelerate research?
-
-Choose passive generation alone or passive generation plus optional bonuses for investigating anomalies, ancient structures, stellar phenomena, nebulae and unusual asteroids. The latter rewards risking research ships beyond the defensive perimeter.
-
-## Proposed branches
-
-| Branch | Subjects |
-|---|---|
-| Industrial | Mining, refining, fabrication, repairs and recycling |
-| Ship engineering | New hull classes, heavy fighter and heavy bomber variants |
-| Weapons | Kinetics, energy, missiles and torpedoes |
-| Defensive systems | Armor, shields and point defense |
-| Propulsion | Engines, maneuvering and jump systems |
-| Electronics | Sensors, targeting and electronic warfare |
-| Mothership systems | Modules, storage and heavy weapons |
-
-Suggested shield progression begins with basic mothership shields. Extend coverage in order to heavy capital ships and battlecruisers, cruisers, destroyers, frigates, corvettes and support ships, fighters and bombers, then scouts. Separate upgrades could increase capacity, regeneration, generator durability and resistance or shorten recharge delay.
-
-After A–F, draft the complete tree and check expected RP income per mission against upgrade costs. Account for time spent harvesting after objectives and the possibility of losing research ships.
+Ships generate continuously regardless of position. Award additional RP at specific authored campaign moments. Apply awards through the same queue and overflow rules. Candidate events include recovering a scientific archive or investigating an anomaly. Event identities, values and timing remain proposals. Track claimed rewards to avoid duplicate payouts on reload.

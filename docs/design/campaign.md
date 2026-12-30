@@ -12,7 +12,7 @@ A mission moves from briefing and arrival through exploration, development and o
 
 ## Persistent state
 
-Carry the mothership, stage and modules, surviving ships, captured vessels, names, ranks, experience, damage, metal, gas, RP and unlocked technology into the next mission. Lost ships stay lost. Leave uncollected deposits and local objectives behind. Enemy continuity depends on the story. The latest production proposal also preserves partially built projects.
+Carry the mothership, stage and modules, surviving ships, captured vessels, names, ranks, experience, damage, metal, gas, banked RP, research queue order, progress on every technology and unlocked technology into the next mission. Lost ships stay lost. Leave uncollected deposits and local objectives behind. Enemy continuity depends on the story. The latest production proposal also preserves partially built projects.
 
 A ship built early can become a decorated veteran worth extracting from a losing fight. Rebuilding an equivalent hull takes time and loses its service record.
 

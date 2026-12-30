@@ -6,7 +6,7 @@
 
 Metal and gas are finite. Harvesters fill their holds, travel to the mothership or a mobile refinery, unload and return to work. Only delivered cargo becomes available. Start with a multipurpose harvester. Heavy harvesters trade speed for payload. Intercepting transports or moving a refinery changes the economics of distant deposits.
 
-Metal comes from asteroids, debris and wrecks and supports hulls, armor, structure and repairs. Gas from clouds, nebulae and collection zones supports propulsion, electronics, shields and advanced weapons. Both have storage limits that upgrades expand. There is no crew, ammunition or fuel budget. Research ships separately generate RP.
+Metal comes from asteroids, debris and wrecks and supports hulls, armor, structure and repairs. Gas from clouds, nebulae and collection zones supports propulsion, electronics, shields and advanced weapons. Both have storage limits that upgrades expand. There is no crew, ammunition or fuel budget. Research ships and the mothership generate [RP](research.md).
 
 ## Evolution
 
@@ -38,7 +38,7 @@ Mount modules at visible attachment points. Each uses one or more slots. Limit u
 |---|---|
 | Industrial | Fabrication plant (+15% speed), metal or gas refinery (+15% yield), storage (+25%), auxiliary production queue, recycling, repair bay |
 | Military | Point defense, flak, heavy cannon, missile battery, shield capacity, reinforced armor, shield regeneration |
-| Science | RP coordination, extended sensors, anomaly scanner, electronic warfare, nearby fleet targeting |
+| Science | Research queue monitoring, extended sensors, anomaly scanner, electronic warfare, nearby fleet targeting |
 | Support | Paid repair drones, hangars, crew training for starting XP, salvage tractor beams, faster jump charging |
 
 ## Production
@@ -87,7 +87,7 @@ Distinguish three operations by the state of the vessel.
 
 1. **Wreckage.** Recover resources from destroyed ships of either side. Proposed recovery ranges are 5–10% for strike craft, 10–15% for corvettes, 15–25% for frigates, 20–30% for destroyers, 25–35% for cruisers and 30–40% for capital ships. Reactor damage, remaining structure, salvage research and experience can affect yield. Handcrafted derelicts can provide salvage and towing objectives.
 2. **Enemy capture.** Only battlecruiser-size or larger ships qualify. Disable, attach salvage ships, protect the boarding operation, commission the vessel and repair its systems. Retain the enemy hull and weapons, add player markings and count it toward the cap. No reverse engineering or blueprint unlock. Capture yields a commissioned ship, which can later be scrapped normally.
-3. **Scrapping.** All player-controlled ships, including allied acquisitions and captures, refund **90% of original metal and gas**. Assign captured hulls a resource value. Proposed procedure requires a compatible yard, confirmation and dismantling time. On completion release slots and erase the ship's service record. Protecting the mission-critical mothership from scrapping is a proposed exception to confirm.
+3. **Scrapping.** All player-controlled ships, including allied acquisitions and captures, refund **90% of original metal and gas**. Assign captured hulls a resource value. The ship must fly back to the mothership, dock and be dismantled there. Mobile yards and carriers cannot scrap ships. Award the refund and free the fleet slot on completion. Scrapping permanently loses all veterancy. A replacement must be built from scratch. A confirmation prompt is proposed. Protecting the mission-critical mothership from scrapping is a proposed exception to confirm.
 
 | Proposed target | Salvage ships | Boarding seconds |
 |---|---:|---:|
@@ -99,4 +99,6 @@ Distinguish three operations by the state of the vessel.
 
 Judge carriers by equivalent hull size. A smaller light carrier falls below the threshold. Whether story vessels get immunity remains open.
 
-**Balance check.** A battleship at 10% hull costs 1,260 metal and 270 gas for hull work alone. Scrapping and replacing it costs a net 350 metal and 150 gas at the agreed flat refund. Test whether lost time and veterancy justify repairing it. Keep the 90% rule while testing. Also resolve refunds above storage capacity and captures at the fleet cap.
+**Balance check.** A battleship at 10% hull costs 1,260 metal and 270 gas for hull work alone. Scrapping and replacing it costs a net 350 metal and 150 gas at the agreed flat refund. Include return flight, docking, dismantling, waiting for a bay and the full 180-second example build time. Add transit back to the fighting to measure actual time off the line. Compare that absence and lost veterancy against field repair time and cost. A captured hull may be impossible to replace.
+
+**Docking detail to test.** A dedicated external dismantling berth could accept cruisers and larger hulls without granting free repair access. Keep the free-repair cutoff at destroyers. Keep the 90% rule while testing. Also resolve refunds above storage capacity and captures at the fleet cap.
