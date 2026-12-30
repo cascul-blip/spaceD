@@ -30,4 +30,13 @@ The underside, engine backs and concealed frame are interpretations. In the pain
 
 Both studies use the original concept with the bow to the left and the claws closed. Use the overhead for deck layout and the profile for the arm silhouette and shoulder plating. The transparent image registration table above applies only to the schematic drawings.
 
-Scaling each silhouette from claw tip to exhaust to 65 m puts the front of the cabin near station 34 in the overhead and 29 in profile. The aft shoulder edge also differs, near stations 36 and 41 respectively. For the first blockout use the proposed stations 29 and 40 from sheet 01. Ignore the painted mast's projected length in plan.
+Use the port profile for all fore-to-aft positions, overriding the preliminary station table where they differ. Use the revised overhead for widths and lateral placement. Measure from the closed claw tips to the exhaust plane over 65 m, excluding image margins.
+
+| Feature | Port profile (m aft) | Revised overhead (m aft) |
+|---|---:|---:|
+| Ore lip | 14.0 | 14.6 |
+| Cabin front | 28.9 | 28.5 |
+| Cabin back | 43.8 | 43.2 |
+| Port shoulder back | 40.8 | 42.1 |
+
+These are approximate readings of painted edges. Mirror the shoulder geometry at the profile position. The painted overhead gives the port shoulder a slightly longer tail than its counterpart. Use the side view for mast height and placement.
