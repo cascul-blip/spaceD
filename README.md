@@ -2,9 +2,9 @@
 
 SpaceD is a single-player 3D space RTS about leading a fleet fleeing enslavement toward a world foretold by its priests across a handcrafted campaign. Your slow-moving mothership builds the fleet, repairs smaller ships and carries your industrial base from one battlefield to the next. Losing it ends the mission.
 
-## Game design document v0.9
+## Game design document v0.10
 
-**Current focus — [Act 1](docs/design/act-1.md).** Recover the ancestral mothership, escape the Sarvan Empire and cross the storm. See [fleet travel](docs/design/fleet.md#hyperspace-travel) for the rules governing departure. The [proposed technology tree](docs/design/technology-tree.md) still needs cost and pacing tests.
+**Current focus — [civilization names](docs/design/campaign.md#civilization-name-candidates) and [Act 1](docs/design/act-1.md).** Recover the ancestral mothership, escape the Sarvan Empire and cross the storm. See [fleet travel](docs/design/fleet.md#hyperspace-travel) for the rules governing departure. The [proposed technology tree](docs/design/technology-tree.md) still needs cost and pacing tests.
 
 | Chapter | Contents |
 |---|---|
@@ -29,5 +29,6 @@ This is a design archive. No game build exists yet. Each chapter distinguishes a
 - **v0.7** established the four-act exodus, the first enemy’s Persian-inspired desert heritage, shared economic rules and an escape finale against the full army.
 - **v0.8** established the mining discovery, escape from enslavement, promised world, storm crossing, drive classes, tactical micro-jumps and permanent losses at departure.
 - **v0.9** established the famine, loss of the ancestral homeworld, millennia of enslavement, human factions and priestly advisers. Jumping ships must face their destination. Carriers transport docked strike craft and the mothership gains tactical jumps late in the campaign.
+- **v0.10** established the return to the occupied ancestral world, 2,000 years of enslavement, the player’s discovery of Amagi, independent military command and a civilian population aboard the ship.
 
 Later decisions take precedence. Keep new answers alongside the relevant rules and update the resume point when the discussion moves on.

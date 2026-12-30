@@ -12,7 +12,11 @@ A mission moves from briefing and arrival through exploration, development and o
 
 ## Four-act exodus
 
-Every faction in the campaign is human. Famine drove the player’s ancestors to seek refuge in Sarvan territory. Another empire took their original homeworld. Under Sarvan rule, the migrants and their descendants spent thousands of years enslaved as the empire’s construction workforce.
+Every faction in the campaign is human. Famine drove the player’s ancestors to seek refuge in Sarvan territory. Another empire took their original homeworld. Under Sarvan rule, the migrants and their descendants spent 2,000 years enslaved as the empire’s construction workforce.
+
+The player discovers the ancestral mothership **Amagi** during mining operations and commands the fleet during the escape. Military command is independent of the priesthood. At the storm, a priest can urge the crossing. The commander gives the order to turn.
+
+Amagi carries a civilian population. Its size is open. The population gives the story human stakes while crew remains unlimited in gameplay. One proposed way to show this is to introduce a family at embarkation and hear from them again at the roll call after the storm.
 
 The priests preserve the history of the migration, interpret the prophecy and advise the commander throughout the journey. The mothership has no intelligence of its own. The crew must interpret its surviving records and restore its systems. While mining, they rediscover the derelict mothership that once carried their ancestors into Sarvan territory. The builders restore it in secret and flee toward a world foretold by their priests. Multiple factions enter the story over the journey.
 
@@ -20,10 +24,23 @@ The priests preserve the history of the migration, interpret the prophecy and ad
 |---|---|
 | [1 · Rebuild and escape](act-1.md) | Rebuild under Sarvan pursuit. A deadly nebula storm parts for the mothership and nearby ships, then closes on the pursuing armada and destroys it. |
 | 2 · The crossing | Travel toward the promised world, free of Sarvan pursuit. Attempt diplomacy with other human civilizations. If talks fail, choose war or avoidance where possible. Branching paths are under consideration. |
-| 3 · The homeworld | Conquer the promised world. |
+| 3 · The homeworld | Reclaim the promised world, the ancestral homeworld now occupied by another human empire. |
 | 4 · The surrounding territory | Take control of the territory around the homeworld. |
 
-Whether the promised world is the lost homeworld remains open, as do the wording of the prophecy and the identities of later factions. Act boundaries need not coincide with mothership transformations.
+The wording of the prophecy and the identity of the occupying empire remain open. Further divine interventions are likely. Only the storm crossing has been defined so far. Act boundaries need not coincide with mothership transformations.
+
+## Civilization name candidates
+
+No selection yet. These are proposed uses of Hebrew and Japanese words and phrases as fictional names. The English readings are glosses.
+
+| Name | Language | Meaning | Possible use |
+|---|---|---|---|
+| Bnei Shachar (בני שחר) | Hebrew | Children of dawn | An ancestral name that gains new meaning on the morning of the escape |
+| Bnei HaBrit (בני הברית) | Hebrew | Children of the covenant | A name preserved in prayers through generations of enslavement |
+| Akebono (曙) | Japanese | Dawn or daybreak | A short name for the people, easy to use in radio calls and diplomatic titles |
+| Hoshi no Tami (星の民) | Japanese | People of the stars | A name that recalls the migration even after centuries confined to the mines |
+
+An optional pairing uses Bnei Shachar in the old prayers and Akebono as the everyday name. Both evoke dawn. One could survive in a verse and the other in the miners’ customary greeting.
 
 ## Persistent state
 

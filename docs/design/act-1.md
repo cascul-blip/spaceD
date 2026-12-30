@@ -4,7 +4,7 @@
 
 ## Agreed direction
 
-Fleeing famine, the player’s ancestors migrated into Sarvan territory aboard a great mothership. For thousands of years the Sarvan Empire held their people in slavery and forced them to build its infrastructure. During mining operations they uncover the very ship that carried them there. They use their skills to bring it barely back to life before the Sarvan notice their absence. They flee with two harvesters and a handful of other vessels. Their priests have prophesied a world where their people will make a home.
+Fleeing famine, the player’s ancestors migrated into Sarvan territory aboard a great mothership. For 2,000 years the Sarvan Empire held their people in slavery and forced them to build its infrastructure. During mining operations the player discovers Amagi, the very ship that carried their ancestors there. They use their skills to bring it barely back to life before the Sarvan notice their absence. They flee with two harvesters and a handful of other vessels. Their priests have prophesied a return to their ancestral world, now occupied by another empire.
 
 The fugitives rebuild while fighting only the outer patrols of an overwhelmingly superior army. In the finale the Sarvan box them in against a deadly nebula storm. As the mothership approaches, the storm miraculously parts for it and any ships close enough to it. The pursuing fleet follows into the opening. The storm closes on the Sarvan and destroys the entire pursuing force. The survivors begin Act 2 free of pursuit.
 
@@ -52,7 +52,7 @@ When a scout loses contact, its formation searches the last known position. Disp
 
 ### 1. The Buried Ship
 
-Two harvesters cut into a mineral seam. One cutter exposes a row of fasteners, evenly spaced for hundreds of meters. As the camera pulls back, the miners recognize a hull. Inside, a priest recognizes the opening lines of a prayer inscribed beside a sealed door. The miners have heard those lines at every departure for the pits. The inscription continues with a verse their families have lost. It names the ship. An engineer finds that same name stamped into the keel plates.
+The player directs two harvesters into a mineral seam and spots a row of fasteners. Following the line for hundreds of meters reveals the curve of a buried hull. Inside, a priest recognizes the opening lines of a prayer inscribed beside a sealed door. The miners have heard those lines at every departure for the pits. The inscription continues with a verse their families have lost. It names Amagi. An engineer finds that same name stamped into the keel plates.
 
 Use the harvesters to clear the buried launch doors and bring the power system online. The builders can restore propulsion, one bay and the jump drive before the next Sarvan shift check. Leave the remaining damage for the campaign. Give the player a few workboats or escorts and the two harvesters. The first flight order takes the mothership out of the mine.
 
@@ -82,7 +82,7 @@ A forward yard is preparing Gatekeepers to close the escape route. Launch a limi
 
 **The silence.** Leave the camera with the survivors. Let the sensor display clear one contact at a time. A harvester calls in first, using the same call sign the player heard at the mine. Give the player time to account for survivors, dock all cruiser-sized and smaller vessels, then order the [mission-ending fleet jump](fleet.md#hyperspace-travel). Ships left behind are permanently gone.
 
-No kill quota or scripted friendly sacrifice. The crossing must remain possible with a depleted fleet. The player can save everyone with good timing. Keep the miracle unexplained and unique to this scene.
+No kill quota or scripted friendly sacrifice. The crossing must remain possible with a depleted fleet. The player can save everyone with good timing. Leave the miracle unexplained here. Later interventions remain open for future acts.
 
 ## Playtest questions
 
