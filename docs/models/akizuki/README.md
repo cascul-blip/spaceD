@@ -1,5 +1,9 @@
 # FF-01 · Akizuki
 
+**Turret B material study** · [Packed Blender model](../../../art_source/akizuki_turret_b.blend) · [Before and after](turret-b-finish.md) · [Turrets A and B](paint-pair.png) · [Starboard during recoil](paint-recoil.png)
+
+![Ivory and burnished steel on the raised dorsal mount](paint-turret-b.png)
+
 **UV and normal bake** · [Packed Blender model](../../../art_source/akizuki_uv.blend) · [Comparison and checks](uv-bake.md) · [Krita guide](../../../art_source/akizuki_uv_guide.png) · [Normal map](../../../art_source/akizuki_normal.png)
 
 ![Baked normals on the twin drive assemblies](baked-twin-engines.png)
@@ -519,4 +523,4 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/m
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/bow_armor.py
 ```
 
-**Next review** — Test the paint and roughness treatment on Turret B before extending it across the hull.
+**Next review** — Decide whether to carry the Turret B finish and numbering across A and C.

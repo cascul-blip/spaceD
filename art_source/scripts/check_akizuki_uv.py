@@ -1,10 +1,12 @@
 """Independent UV checks on the triangles exported by unwrap_akizuki.py."""
 
+import sys
 import shapely as sh
 import numpy as np
 
-t = np.load("/tmp/akizuki_uv.npy").astype(float)
-assert len(t) == 154908 and t.min() > 0 and t.max() < 1
+turret = "--turret-b" in sys.argv
+t = np.load("/tmp/turret_b_uv.npy" if turret else "/tmp/akizuki_uv.npy").astype(float)
+assert len(t) == (13916 if turret else 154908) and t.min() > 0 and t.max() < 1
 a, b, c = t.transpose(1, 0, 2)
 area = np.linalg.det(np.stack((b - a, c - a), axis=1)) / 2
 print(
