@@ -4,6 +4,12 @@
 
 These first visual proposals explore how the same builders would approach a city, a mining tool and a fighter. Lengths come from the working roster. The smaller views are concept sketches. Reconcile proportions in a 3D blockout before using them as construction references.
 
+## Factory finish and future weathering
+
+Newly built ships begin with a pristine finish. Keep material variation, panel seams, fasteners, identification markings and safety stencils in the base art.
+
+**Deferred work** — Add operational weathering and battle damage decals separately from the factory finish. Decide timing and implementation when that work begins.
+
 ## MS-01 · Amagi · Pioneer stage · 2,500 m
 
 ![Amagi rises between the broken faces of the mining asteroid. Tiny workboats flank the illuminated shipyards.](../art/amagi-first-launch.png)

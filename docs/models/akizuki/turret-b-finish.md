@@ -2,6 +2,8 @@
 
 [Packed Blender model](../../../art_source/akizuki_turret_b.blend) · [Original painting](turret-b-study.png) · [UV master](../../../art_source/akizuki_uv.blend)
 
+**Weathered reference** — Preserve this study for the later weathering pass. Follow the [factory finish decision](../../design/ship-art.md#factory-finish-and-future-weathering) for production. Keep the ivory panels, red stripes, mechanical detail and amber lights. Leave out edge wear, paint chips, soot and heat staining.
+
 Open the model in Material Preview or Rendered mode. The saved camera frames the raised dorsal turret. Frame 44 shows the port barrel drawn back while the other barrel remains extended.
 
 | Normal bake | Painted assembly |

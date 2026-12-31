@@ -105,6 +105,8 @@ Choose the part that best expresses the ship’s role. Hotaru’s shoulder joine
 
 Build from the inside out. Place the load frame and pivots, fit separate armor plates, then add recesses, fasteners, lines, lights and markings. Check both the close-up and the original ship camera. Mirror shared structure while retaining deliberate asymmetry. Carry the approved treatment to the remaining assemblies.
 
+Review the [factory finish](../design/ship-art.md#factory-finish-and-future-weathering) on the first assembly before repeating it. Keep wear, soot and damage out of production textures. Preserve the [weathered Akizuki turret](akizuki/turret-b-finish.md) as a reference for the later weathering pass.
+
 For a combat ship, see [Kagerō’s assembly passes](kagero/README.md). Its first pass established the recessed cannon bays and flank armor. The next two addressed the bridge and keel, then the four drives and aft machinery. Each pass has a specific viewing angle that reveals errors. The bow shows gun spacing, the underside shows keel depth, and the stern shows whether the engine gaps remain visible.
 
 **The saved Blender file is the working master.** Use scripts for targeted edits, repeated parts, checks and exports. Preserve hand edits and keep source objects separate. Tsubame and Kagerō also have build scripts. Before regenerating either ship, preserve manual edits and compare the result with the last accepted file.

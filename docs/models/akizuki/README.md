@@ -523,4 +523,4 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/m
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/bow_armor.py
 ```
 
-**Next review** — Decide whether to carry the Turret B finish and numbering across A and C.
+**Next review** — Review the proposed B-02 stencil on a pristine Turret B before extending the marking style to A and C. Keep the existing weathered study for later reference.
