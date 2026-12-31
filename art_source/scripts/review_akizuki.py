@@ -76,7 +76,16 @@ rim = min(
     if y > 23
 )
 print("B forward vertical clearance", rim - roof)
-assert rim - roof > 0.5
+assert rim - roof > 2.0
+# Sample the underside of the white prow separately from the ship silhouette.
+# A full-width sight line across the opening catches structure between the guns.
+for station in range(1, 30):
+    y = 90 - station
+    pos, *_ = trees["Beak"].ray_cast(Vector((0, y, -10)), Vector((0, 0, 1)))
+    assert pos is not None and abs(pos.z + 5.6) < 0.02, (station, pos)
+    for z in (-7.5, -9, -10.6):
+        ray = sc.ray_cast(deps, Vector((-20, y, z)), Vector((1, 0, 0)), distance=40)
+        assert not ray[0], (station, z, ray[4])
 # Conservative bound across the complete width ahead of the turret.
 ahead = [z for x, y, z in points if y > 32]
 barrel = [z for n, (vs, _) in faces.items() if n.startswith("C tube") for x, y, z in vs]

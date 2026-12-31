@@ -149,28 +149,56 @@ group("01   Spine and foredeck")
 hull(
     "Spine",
     [
-        (7, 1.6, -5, -3, 0.5),
-        (23, 6, -9, 1, 1.4),
-        (36, 8, -14, 3, 2),
+        (22, 4, -3, 1, 1.4),
+        (32, 6, -3.5, 2, 1.4),
+        (37, 8, -14, 3, 2),
         (45, 10, -17, 5, 3),
         (58, 13, -17, 5, 3),
         (128, 13, -14, 6, 3),
-        (154, 12, -13, 7, 3),
-        (164, 12, -11, 7, 2),
+        (154, 12, -11, 7, 3),
+        (163, 12, -6, 7, 2),
     ],
     dark,
 )
-hull(
+
+
+# A straight lower edge in profile and two rising planes when seen head-on.
+# The central return drops only behind the exposed barrels.
+def prow_section(s, w, top, base, rise, c):
+    return [
+        point(x, s, z)
+        for x, z in [
+            (-w + c, top),
+            (w - c, top),
+            (w, top - c),
+            (w, base + rise),
+            (0.64, base + min(rise * 0.65, 1.35)),
+            (0.64, base),
+            (-0.64, base),
+            (-0.64, base + min(rise * 0.65, 1.35)),
+            (-w, base + rise),
+            (-w, top - c),
+        ]
+    ]
+
+
+loft(
     "Beak",
     [
-        (0, 0.65, -5.5, -4, 0.3),
-        (8, 3, -6, 0, 1),
-        (28, 9, -6, 4, 2),
-        (55, 16, -10, 5.35, 3),
-        (93, 16, -10, 5.35, 3),
-        (100, 14, -7, 5, 2),
+        prow_section(*row)
+        for row in [
+            (0, 0.95, -4, -5.6, 0.4, 0.24),
+            (8, 3, 0, -5.6, 1.6, 1),
+            (28, 9, 4, -5.6, 4.3, 2),
+            (36, 11.6, 4.3, -5.6, 5, 2),
+            (39, 12, 4.5, -8.35, 6.95, 2),
+            (48, 14, 5.35, -10, 6, 3),
+            (93, 16, 5.35, -10, 4, 3),
+            (100, 14, 5, -7, 3, 2),
+        ]
     ],
     ivory,
+    0.09,
 )
 hull(
     "Dorsal trench",
@@ -183,17 +211,18 @@ hull(
     ivory,
 )
 tier("Forward deck", 40, 95, 10.8, 4.4, 6.44, dark, 1)
-raised_seat = 10.6
-tier("Raised deck", 69, 106, 8, 6, raised_seat, dark, 3)
+raised_seat = 12.35
+tier("Raised deck", 69, 106, 8, 6, 10, steel, 3)
+tier("Raised plinth", 77, 97, 7.4, 9.8, raised_seat, dark, 1.5)
 tier("Ventral socket", 65, 93, 8, -20, -16, steel, 1)
 hull(
     "Keel",
     [
-        (32, 6, -16, -8, 2),
+        (36, 6, -16, -8, 2),
         (42, 10, -19.4, -9, 2),
         (85, 10, -19.4, -8, 2),
         (136, 10, -17, -6, 2),
-        (155, 9, -15, -6, 2),
+        (156, 9, -11, -6, 2),
     ],
     steel,
 )
@@ -210,8 +239,9 @@ for sign, side in [(-1, "Port"), (1, "Starboard")]:
     plate(
         "Forward cheek",
         [
-            (25, cheek(8, 3, -6)),
-            (46, cheek(14.8, 6, -9)),
+            (25, cheek(8, 3.8, -1.8)),
+            (39, cheek(12.6, 5.6, -1.6)),
+            (47, cheek(15, 6, -10.8)),
             (55, cheek(17.5, 6, -11)),
             (94, cheek(17.5, 6, -11)),
             (103, cheek(16, 5, -7)),
@@ -252,6 +282,24 @@ for sign, side in [(-1, "Port"), (1, "Starboard")]:
             ]
 
         loft("Fleet star", [star(17.34), star(17.61)], gold, 0.04)
+        # Repeat the insignia along the deck as shown in plan.
+        loft(
+            "Deck star",
+            [
+                [
+                    point(
+                        sign * (12.55 + r * math.cos(i * math.pi / 5)),
+                        s + r * math.sin(i * math.pi / 5),
+                        z,
+                    )
+                    for i in range(10)
+                    for r in [1.53 if i % 2 == 0 else 0.7]
+                ]
+                for z in (5.85, 6.14)
+            ],
+            gold,
+            0.03,
+        )
     hull(
         "Machinery belt",
         [
@@ -281,19 +329,68 @@ for sign, side in [(-1, "Port"), (1, "Starboard")]:
             ],
             grey if a in (64, 118) else ivory,
         )
-    hull(
-        "Chin rail",
-        [(30, 1, -16, -10, 0.8), (39, 2, -19, -8, 1.7), (46, 2, -19, -9, 1.7)],
+    loft(
+        "Breech surround",
+        [
+            [
+                point(sign * x, s, z)
+                for x, s in [
+                    (inner, edge),
+                    (outer, edge + 1),
+                    (outer, edge + 5),
+                    (inner, edge + 5),
+                ]
+            ]
+            for edge, z, inner, outer in [
+                (37, -1, 8, 11.5),
+                (44, -10.5, 11.2, 13.5),
+                (46, -13, 10.7, 13),
+                (40, -19.85, 5.5, 8.5),
+            ]
+        ],
         ivory,
-        sign * 8.25,
     )
-    for a, d in [(94, 116), (117, 143)]:
-        tier("Belly panel", a, d, 3.6, -18.3, -14, grey, 1.3, sign * 6)
+    # Tuck the socket beneath the center ridge, leaving the side gap open.
+    hull(
+        "Socket liner",
+        [
+            (21, 0.65, -5.7, -3.1, 0.45),
+            (24, 1.1, -6.8, -3.1, 0.5),
+            (32, 1.1, -6.8, -3.1, 0.5),
+            (35, 1.6, -7.5, -3.1, 0.5),
+        ],
+        dark,
+        sign * 1.35,
+    )
+    tube("Socket light", sign * 2.4, 23.5, 31, -6.12, 0.23, amber)
+    for a, d in [(94, 116), (117, 135)]:
+        tier("Belly panel", a, d, 3.9, -18.2, -14, ivory, 1.3, sign * 7.3)
     for a, d, w in [(95, 103, 16), (118, 135, 16), (136, 152, 15.9), (153, 162, 14.7)]:
         plate("Aft belt", [(s, cheek(w, 6, -5)) for s in (a, d)])
-    tier("Drive shield", 142, 161, 5, 4, 8.4, grey, 2, sign * 6)
-    for a, d in [(95, 117), (120, 144), (145, 158)]:
-        tier("Shoulder", a, d, 4.2, 4, 10 if a < 140 else 8, ivory, 3, sign * 10.5)
+    hull(
+        "Drive shield",
+        [
+            (141, 4.5, 4, 8, 1.4),
+            (147, 6.5, 3, 10.4, 2.4),
+            (159, 6.5, 3, 10, 2.5),
+            (162, 6.2, 2, 8.6, 2),
+        ],
+        ivory,
+        sign * 7.45,
+    )
+    for lateral in (10.9, 14.5):
+        shaft(
+            "Deck crossmember",
+            point(sign * lateral, 101, 6.25),
+            point(sign * (25.4 - lateral), 118, 6.25),
+            0.38,
+            steel,
+        )
+    tier("Truss bed", 100, 119, 2.55, 4.2, 6, dark, 0.15, sign * 12.7)
+    for a, d in [(94, 102), (118, 144)]:
+        tier(
+            "Shoulder", a, d, 4.3, 4, 10.2 if a < 110 else 12.4, ivory, 2.6, sign * 10.5
+        )
     for z in (-4, 4):
         shaft(
             "X brace",
@@ -302,9 +399,24 @@ for sign, side in [(-1, "Port"), (1, "Starboard")]:
             0.52,
             grey,
         )
-    for s, t, z, x in [(98, 113, -7, 15.6), (126, 134, 6.8, 14.05)]:
+    for s, t, z, x in [(98, 113, -7, 15.6), (126, 134, 7.6, 14.23)]:
         tube("Running lights", sign * x, s, t, z, 0.27, amber)
 
+hull(
+    "Ventral trench",
+    [
+        (91, 3.3, -19.65, -16, 0.45),
+        (112, 3.3, -18.6, -15, 0.45),
+        (134, 3.3, -18.4, -13, 0.45),
+        (143, 3.3, -15, -12, 0.45),
+    ],
+    dark,
+)
+for x in (-2.85, 2.85):
+    shaft("Keel crossmember", point(x, 110, -18.75), point(-x, 123, -18.7), 0.43, grey)
+for s in (95, 99, 103, 126, 129, 132):
+    z = -19.63 + (s - 91) * 0.05 if s < 110 else -18.48
+    shaft("Keel rib", point(-2.6, s, z), point(2.6, s, z), 0.38, steel)
 group("03   Twin drives")
 for x in (-7.5, 7.5):
     for s, t, r, m in [
@@ -323,7 +435,15 @@ for x in (-7.5, 7.5):
         obj.location.y += 0.10 if obj.data.materials[0] == dark else 0.04
 
 group("04   Command tower")
-tier("Citadel", 94, 143, 10, 6, 17, steel, 6)
+tier("Citadel", 94, 143, 10, 6, 17, dark, 6)
+tier("Bridge belt", 98, 139, 8.9, 13.2, 15.5, steel, 1)
+tier("Aft riser", 136, 151, 6.4, 6, 12.4, steel, 2)
+tier("Drive saddle", 148, 162, 5.4, 4, 9.35, grey, 2)
+hull(
+    "Lower transom",
+    [(147, 10, -14, -6, 2.6), (154, 11, -12, -5, 3), (161, 10, -9, -4, 2)],
+    grey,
+)
 tier("Slope", 94, 114, 7.5, 9, 17.4, ivory, 5)
 tier("Lower bridge", 99, 133, 8.4, 15, 18.4, dark, 2)
 tier("Lower glass", 99.6, 131, 8.3, 18.25, 19.65, amber, 0.4)
@@ -366,7 +486,7 @@ for side in (-1, 1):
                 0.47,
                 steel,
             )
-    for s, x, z in [(35, 6, 4), (97, 11, 9), (148, 11, 8)]:
+    for s, x, z in [(35, 6, 4), (97, 11, 9), (150, 10, 10.4)]:
         tier("PD placeholder", s - 2, s + 2, 1.65, z - 0.6, z + 1, steel, 0.7, side * x)
 
 

@@ -9,7 +9,7 @@ For a new ship, copy the [worksheet](ship-template.md) to `docs/models/<ship>/RE
 | Review | What to show | What to decide |
 |---|---|---|
 | Reference pair | Port and overhead paintings beside the original | Which proportions and identifying features to carry into 3D |
-| Blockout | Two outline overlays and a matching three-quarter render | Whether the hull reads correctly from close up and at RTS scale |
+| Blockout | Six paired orthographic comparisons, two outline overlays and a matching three-quarter render | Whether the hull reads correctly from close up and at RTS scale |
 | First assembly | One close-up beside its reference, plus the whole ship | How thick, layered and mechanically dense the rest should be |
 | Motion, if applicable | One complete loop and close-ups of tight clearances | Whether the mechanism works through its whole travel |
 | Engine preview | Same pose at four levels of detail in Godot | Which features must survive at each distance |
@@ -19,6 +19,22 @@ For a new ship, copy the [worksheet](ship-template.md) to `docs/models/<ship>/RE
 > Follow the ship modeling pipeline in `docs/models/README.md` for [ship name]. Use [concept file] and the roster length. Start the ship worksheet. Produce the port and overhead studies first, compare the major landmarks and show me any disagreements before building the blockout. Preserve the approved references and any existing Blender edits.
 
 For a ship already in progress, read its worksheet and resume at the recorded review. Resolve feedback at the earliest affected step. If the hull feels too short, check the reference alignment and blockout before moving individual panels. Keep the last approved comparison available when reviewing changes.
+
+### Adversarial visual review
+
+Run an independent review after the blockout and again after detailed assembly. Use a reviewing subagent when authorized. The modeler makes the final decisions. Limit each review cycle to **three rounds**, stopping as soon as a round finds no substantial issues.
+
+1. **Prepare the evidence.** Render the current Blender master in the reference pose. Pair port, starboard, dorsal, ventral, bow and stern with their original paintings. Label the two columns. Match viewpoint, scale and orientation using the recorded stations or beam. Preserve aspect ratios. Include a three-quarter view and call out any missing reference, mismatch in projection or authorized departure.
+2. **Have the reviewer inspect the actual pictures.** Start with each painting and name the features that should be visible. Then compare its render. Check edge slopes, internal armor boundaries, exposed machinery, openings, cutouts, overlap, markings and weapon spacing. Look along the barrel axes from ahead and check the gaps again in profile. An outline overlay cannot show a buried gun collar or distinguish white plating from gray structure.
+3. **Record the differences.** For each view, give a location, what the painting shows, what changed or disappeared in the render and why that matters at this stage. Record a match when applicable. Quantify large differences using the same datum. Run mechanical tests separately, including full muzzle outlines and clearances over neighboring geometry.
+4. **Decide and revise.** Fix substantial differences in silhouettes, open spaces, proportions and functional layout before detailing. The modeler can reject a suggestion that conflicts with another view or a user decision. Document why, and distinguish deferred detailing from intentional changes. Keep the original paintings unchanged.
+5. **Recheck.** Rebuild, reopen and render the corrected mesh. Supply fresh pairs to the next round, including views outside the edited area. Check for regressions and record the evidence in the worksheet. At the cap, verify the last edits and list unresolved findings without starting another round.
+
+Reviewer prompt
+
+> Inspect all six reference paintings beside their matching current orthographic renders. For each view identify missing, added, displaced or differently shaped features, including negative space and internal boundaries. Cite visual evidence, rank the findings, flag conflicting references and distinguish intentional changes. Check the user's specific observations first, then look for similar errors elsewhere. Return findings to the modeler without editing the files.
+
+See the [Akizuki review](akizuki/README.md#visual-review) for an example of why a clear firing line alone can still leave the turrets looking too close together.
 
 ## 1. Establish the design
 

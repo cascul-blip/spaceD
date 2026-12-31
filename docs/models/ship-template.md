@@ -56,6 +56,22 @@ Link the evidence in each row. Keep approved and proposed choices distinct.
 | Motion | Clip, frame rate, loop endpoints, clearance checks | |
 | Godot | Same pose at four detail levels, test output and viewer controls | |
 
+### Adversarial visual review
+
+Repeat at blockout and detailed assembly. Link the source and current render for each view. Record the round number and stop after a clean round or three rounds total per stage.
+
+| View | Reference and render | Missing or different features | Fix, defer or retain and why | Recheck |
+|---|---|---|---|---|
+| Port | | | | |
+| Starboard | | | | |
+| Dorsal | | | | |
+| Ventral | | | | |
+| Bow | | | | |
+| Stern | | | | |
+
+- **Mechanical checks** — Record separate clearance and motion tests.
+- **Outcome** — Note the stop reason, outstanding issues and next decision.
+
 ## Reproduction and handoff
 
 - **Files** — [Editable master, reference directory, textures and exported GLBs]

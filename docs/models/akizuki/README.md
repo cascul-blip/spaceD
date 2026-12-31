@@ -1,6 +1,6 @@
 # FF-01 · Akizuki
 
-**Current review** — [Editable Blender blockout](../../../art_source/akizuki.blend) · [Silhouette overlays](blockout-fit.pdf) · [Painted references](reference-set.pdf)
+**Current review** — [Six reference and render pairs](orthographic-review.pdf) · [Editable Blender blockout](../../../art_source/akizuki.blend) · [Silhouette overlays](blockout-fit.pdf) · [Painted references](reference-set.pdf)
 
 ![Akizuki from above the port bow](blockout-overview.png)
 
@@ -90,14 +90,31 @@ Use one unit per meter. Set the origin halfway along the hull at the drive axis,
 | Port | 1774 × 887 | 25 / 1747 | 0.10453 | 185.44 m | −300, −0.10, 8.41 |
 | Dorsal | 1774 × 887 | 32 / 1740 | 0.10539 | 186.96 m | 0, −0.11, 300 |
 
-## Adversarial review
+## Visual review
 
-The first review of [the original blockout](https://github.com/cascul-blip/spaceD/tree/74b4d45/docs/models/akizuki) found two clearance problems. The second review independently verified both fixes and closed the blockout review.
+[Compare each original painting and its revised Blender view](orthographic-review.pdf). For the [previous blockout](https://github.com/cascul-blip/spaceD/tree/a86b836/docs/models/akizuki), the mechanical checks passed even though the two dorsal turrets looked crowded from ahead.
+
+| View | Painting and model comparison | Decision |
+|---|---|---|
+| Port | White plating drooped into the opening and a gray wedge filled the gun recess. | Hold the white edge at Z = −5.6 m through the first 36 m, cut back the spine and expose the stepped collars. |
+| Starboard | The old chin rails covered the breech. A short edge protruded beneath the new surround. | Replace the rails with angled jaws that meet the lower skirt. |
+| Bow | The upper barrels nearly touched the lower roof. A flat underside also hid the V between the cheek plates. | Lift B by another 1.75 m at the same station and slope the inner armor toward a narrow center ridge. The level muzzle rim clears A by 2.29 m. |
+| Dorsal | Solid shoulders covered the trusses and the three-star markings were missing from above. | Open both truss bays and carry the stars onto the deck. Keep the paired masts aligned in profile. |
+| Ventral | A broad gray plate replaced the ribbed central channel. | Split the belly armor around a dark channel with ribs and a cross brace. Retain the projecting turret C. |
+| Stern | A deep slab below the nozzles and a narrow cap made the engines appear high. | Taper the underside and widen the saddle. Keep the drive axes from the registered port elevation. They still sit higher than in the stern painting. |
+
+Round one identified the primary differences. Round two caught the flattened V and projecting edges left by the first changes. The independent reviewer compared all six revised views in round three and found no remaining substantial blockout discrepancies. Small service panels, surface markings and nozzle internals remain for detailing.
+
+The reopened mesh is checked at one-meter intervals from station 1 through 29. At each station a vertical ray checks the lower white edge and three transverse rays check the gap above the gun. The turret test requires more than 2 m of separation between the lowest rim of B and the roof of A.
+
+## Earlier mechanical review
+
+The first review of [the original blockout](https://github.com/cascul-blip/spaceD/tree/74b4d45/docs/models/akizuki) found two clearance problems. The second review independently verified both fixes and closed the mechanical review.
 
 | Finding | Change | Verification |
 |---|---|---|
 | The inner light barrels cut into the hull and the aft guns aimed into the forward armor. | Stack the two barrels on each flank mount vertically and angle them outward by 4.7°. | Each of the eight barrels touches only its own mantlet. All 288 rays sampled around the muzzle rims cleared the ship in the second review. |
-| Turret A obscured the bottom 0.16 m of B’s projected muzzle rims even though the centerlines cleared. | Raise B’s deck and mount together by 0.70 m, keeping its station at 86 m. | The lowest muzzle edge now clears A’s roof by 0.54 m when firing straight ahead. |
+| Turret A obscured the bottom 0.16 m of B’s projected muzzle rims even though the centerlines cleared. | Raise B’s deck and mount together by 0.70 m, keeping its station at 86 m. | That pass left 0.54 m of clearance. The subsequent visual review increased it to 2.29 m. |
 
 The regression script checks light barrel contacts, five rays per light barrel and B’s vertical clearance. The denser rim sampling was a separate review check. Bridge and engine surface detailing remain part of the assembly stage.
 
@@ -111,12 +128,13 @@ Run from the repository root with Blender 4.3.2. The first command checks the ex
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py
 ```
 
-The following rebuild overwrites the editable master, renders and comparison PDF. Save manual edits separately first. The final step uses Python with Shapely and ReportLab to project the evaluated faces from the intermediate akizuki-mesh.json file.
+The following rebuild overwrites the editable master, renders and comparison PDF. Save manual edits separately first. The overlay step uses Python with Shapely and ReportLab to project the evaluated faces from the intermediate akizuki-mesh.json file.
 
 ```sh
 blender -b --python-exit-code 1 -P art_source/scripts/build_akizuki.py
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py -- project render
 python art_source/scripts/fit_akizuki.py
+python art_source/scripts/compare_akizuki.py
 ```
 
 **Next review** — Assess the ventral projection, shoulder shape and bridge silhouette. After approval, detail turret B and test its firing arc above A and against the bridge. Animation, Godot exports and fleet testing follow later in the [pipeline](../README.md).
