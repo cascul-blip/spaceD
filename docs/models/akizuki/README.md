@@ -10,13 +10,13 @@ Keep the low chisel bow, exposed lower guns and stepped silhouette from the [fle
 
 [Port profile](port-study.png)
 
-![Port side with heavy twin guns exposed beneath the prow](port-study.png)
+![Port side with one visible barrel masking its twin beneath the prow](port-study.png)
 
 [Dorsal plan](dorsal-study.png)
 
 ![Overhead with twin guns on the centerline and two engines abreast](dorsal-study.png)
 
-Measure aft from the armor tip to the nozzle exit plane with guns trained forward and muzzles flush with the bow. Ignore exhaust. Keep the open gap between the heavy barrels and the underside of the beak. The revised profile separates the barrels vertically for visibility. Follow the master concept for the actual mounting, with two barrels side by side at the same height. Use their midpoint in profile as the common elevation. Verify the spacing in the bow and ventral views.
+Measure aft from the armor tip to the nozzle exit plane with guns trained forward and muzzles flush with the bow. Ignore exhaust. Keep the open gap between the heavy barrels and the underside of the beak. In true profile the near bow gun completely hides its twin. Model two identical barrels side by side, mirrored across X = 0 with matching Y and Z. Use the visible centerline at about row 648 (Z ≈ −13 m) for both, with both muzzles at station 0. Check that toggling the far gun leaves the side silhouette unchanged. Confirm lateral spacing in the bow and ventral views. Apply the same overlap rule to side-by-side deck barrels despite the painted offsets.
 
 | Landmark | Port estimate | Plan estimate | Proposed blockout |
 |---|---:|---:|---|
