@@ -1,12 +1,33 @@
 # FF-01 · Akizuki
 
-**Current review** — [Point-defense animation](point-defense.mp4) · [Blender master](../../../art_source/akizuki.blend) · [Midship close-up](pd-waist.png) · [Aft close-up](pd-aft.png)
+**Current review** — [Command superstructure](tower.png) · [Bridge close-up](bridge.png) · [Sensor masts](masts.png) · [Full ship](tower-overview.png) · [Blender master](../../../art_source/akizuki.blend)
+
+## Command superstructure
+
+![Two stepped bridge decks and paired sensor masts above the waist platforms](tower.png)
+
+Press Numpad 0 for the Command tower camera. To inspect the window frames or the rear assemblies, select Bridge or Sensor masts in the Outliner and press Ctrl + Numpad 0. The tower is stationary. Play frames 1–120 to compare the weapon motion against the bridge.
+
+The lower gallery has 26 amber panes. The upper gallery has 16. Both sit behind dark frames under stepped ivory visors. Side panels carry intake louvers, status lights and service covers. The roof carries two access hatches and the communications module. A vented housing sits between the rear mast supports.
+
+| View | Render | Reference | Review detail |
+|---|---|---|---|
+| Port | [Profile](tower-port.png) | [Painting](port-study.png) | The paired masts share the same aft rake and overlap in profile. |
+| Starboard | [Profile](tower-starboard.png) | [Painting](starboard-study.png) | Both window rows remain distinct below the visors. |
+| Bow | [Forward](tower-bow.png) | [Painting](bow-study.png) | The lower window row clears B’s roof by 0.516 m at rest. |
+| Stern | [Aft](tower-stern.png) | [Painting](stern-study.png) | Two stepped mast sleeves and amber beacons flank the center antenna. |
+| Dorsal | [Plan](tower-plan.png) | [Painting](dorsal-study.png) | The two waist pedestals stay centered on the flat shoulder platforms. |
+| Ventral | [Underside](tower-ventral.png) | [Painting](ventral-study.png) | The underside and ventral turret remain unchanged. |
+
+The first head-on render showed Turret B masking the lower windows. Raising both galleries 1.16 m restored the sight line. The independent reviewer checked all six views and confirmed the revised bow clearance. The original mast tips remain 7.4 m apart at station 154 m. The beacons reach Z = 43.72 m. The tower keeps the ship’s overall dimensions and the existing weapon controls.
+
+**Point-defense review** — [Point-defense animation](point-defense.mp4) · [Blender master](../../../art_source/akizuki.blend) · [Midship close-up](pd-waist.png) · [Aft close-up](pd-aft.png)
 
 ## Rotary point defense
 
 ![Port forward point-defense mount](point-defense.png)
 
-Press Numpad 0 for the forward port mount. Play frames 1–120 at 24 fps. Each of the six mounts tracks two crossing targets and spins its three barrels in two bursts. The targets are implied by the motion. Select the PD Waist or PD Aft camera and press Ctrl + Numpad 0 to inspect the other stations.
+Select PD Fore in the Outliner and press Ctrl + Numpad 0 for the forward port mount. Play frames 1–120 at 24 fps. Each of the six mounts tracks two crossing targets and spins its three barrels in two bursts. The targets are implied by the motion. Select the PD Waist or PD Aft camera and press Ctrl + Numpad 0 to inspect the other stations.
 
 The paintings leave the mechanism open. This pass uses ceramic side shields, an amber optical sight and a short rotary cluster. Each station has a pedestal fitted to its deck height. The port and starboard mounts share geometry and animate independently. The three muzzle attachments follow the rotor. Five full turns bring the cluster back to its original orientation at frame 121.
 
@@ -247,7 +268,7 @@ The first review of [the original blockout](https://github.com/cascul-blip/space
 | The inner light barrels cut into the hull and the aft guns aimed into the forward armor. | Stack the two barrels on each flank mount vertically and angle them outward by 4.7°. | Each of the eight barrels touches only its own mantlet. All 288 rays sampled around the muzzle rims cleared the ship in the second review. |
 | Turret A obscured the bottom 0.16 m of B’s projected muzzle rims even though the centerlines cleared. | Raise B’s deck and mount together by 0.70 m, keeping its station at 86 m. | That pass left 0.54 m of clearance. The subsequent visual review increased it to 2.29 m. |
 
-The regression script checks light barrel contacts, five rays per light barrel and B’s vertical clearance. The denser rim sampling was a separate review check. Bridge and engine surface detailing remain part of the assembly stage.
+The regression script checks light barrel contacts, five rays per light barrel and B’s vertical clearance. The denser rim sampling was a separate review check. The command tower pass follows this earlier review. Engine detailing is pending.
 
 ## Verification and reproduction
 
@@ -256,7 +277,7 @@ The reopened master passed the length and beam checks, bow gun profile compariso
 Run from the repository root with Blender 4.3.2. This checks the existing file without saving changes.
 
 ```sh
-blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py -P art_source/scripts/check_turret_b.py -P art_source/scripts/check_bow_cannons.py -P art_source/scripts/check_autocannons.py -P art_source/scripts/check_pd.py
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py -P art_source/scripts/check_turret_b.py -P art_source/scripts/check_bow_cannons.py -P art_source/scripts/check_autocannons.py -P art_source/scripts/check_pd.py -P art_source/scripts/check_bridge.py
 ```
 
 The heavy battery check samples 121 frames including loop closure. It checks recoil peaks, muzzle positions, five rays through each bore and moving barrels against the forward hull and fixed housings.
@@ -265,7 +286,15 @@ The autocannon check verifies eight muzzle positions, 24 recoil peaks, loop clos
 
 The waist check requires all four corners of each pedestal plus a 0.25 m margin to sit on the flat shoulder. The point-defense check also covers deck contact, five sight lines per muzzle, moving parts against the surrounding ship, tracking speed and loop closure. It samples 121 frames, 252 additional aiming poses and 1,300 combinations of Turret A headings and forward mount elevations at the broadside stops. The axle intentionally seats in the fork. The final check reproduces the known sight-line conflict.
 
-To refresh the point-defense close-ups, six ship views and animation, run these commands from the repository root.
+The bridge check follows mesh contacts from hull surfaces through the tower so a floating assembly cannot pass by touching only its own fittings. It also checks both mast axes and tip heights, the lit pane count, B’s roof clearance and the waist mounts at rest. The weapon checks above cover their sampled motion.
+
+To refresh the bridge views from the current master, run this command from the repository root.
+
+```sh
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/render_bridge.py
+```
+
+To reproduce the earlier point-defense views and clip, use the archived master at 1d520a9.
 
 ```sh
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/render_pd.py -- stills clip
@@ -300,7 +329,7 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/r
 ffmpeg -y -framerate 24 -start_number 1 -i /tmp/ak-pair-%03d.png -frames:v 120 -vf 'hqdn3d=4:3:5:4' -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart docs/models/akizuki/dorsal-pair.mp4
 ```
 
-**Full rebuild only.** The following rebuild overwrites the editable master, blockout renders and comparison PDFs. Install B, A, C, the heavy cannons, autocannons and point defense in that order. Each installation expects its original placeholder. Save manual edits separately first. The overlay step uses Python with Shapely and ReportLab to project the evaluated faces from the intermediate akizuki-mesh.json file.
+**Full rebuild only.** The following rebuild overwrites the editable master, blockout renders and comparison PDFs. Install B, A, C, the heavy cannons, autocannons, point defense and the command tower in that order. Each installation expects its original placeholder. Save manual edits separately first. The overlay step uses Python with Shapely and ReportLab to project the evaluated faces from the intermediate akizuki-mesh.json file.
 
 ```sh
 blender -b --python-exit-code 1 -P art_source/scripts/build_akizuki.py
@@ -313,6 +342,7 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/t
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/bow_cannons.py
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/autocannons.py
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/point_defense.py
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/command_tower.py
 ```
 
-**Next review** — Review the combined weapon motion before detailing the bridge and drives. Godot export and fleet testing follow later in the [pipeline](../README.md).
+**Next review** — Inspect the bridge proportions and mast bases before detailing the twin drives. Godot export and fleet testing follow later in the [pipeline](../README.md).
