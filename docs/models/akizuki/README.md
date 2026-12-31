@@ -1,6 +1,35 @@
 # FF-01 · Akizuki
 
-**Factory finish** · [Pristine Blender model](../../../art_source/akizuki_turret_b_factory.blend) · [Turrets A and B](factory-pair.png) · [Recoil](factory-recoil.png) · [Factory textures](../../../art_source/turret_b_factory)
+**Factory finish for A-01, B-02 and C-03** · [Packed Blender model](../../../art_source/akizuki_battery_factory.blend) · [Shared paint maps](../../../art_source/battery_factory)
+
+![A-01 on the foredeck with B-02 raised behind it](battery-pair.png)
+
+| Mount | Port at rest | Starboard during recoil |
+|---|---|---|
+| A-01 | ![Forward dorsal mount](battery-a.png) | ![Starboard barrel at frame 36](battery-a-recoil.png) |
+| C-03 | ![Ventral mount](battery-c.png) | ![Port barrel at frame 40](battery-c-recoil.png) |
+
+The three mounts share one material and a 4K set of [albedo](../../../art_source/battery_factory/albedo.png), [height, roughness and metallic](../../../art_source/battery_factory/height_roughness_metallic.png) and [amber emission mask](../../../art_source/battery_factory/amber.png) textures. The original UVs still sample the ship’s baked normal map. Each mount has its own space in the second UV layer, **Battery Finish**. C sits upside down beneath the hull, so its stencil rotates half a turn on both cheeks to read upright from the side.
+
+The 15 meshes retain 41,108 triangles. The paint layout has 7,883 islands with seven pixels of padding per side. All three mounts use the pristine treatment. The original Turret B studies remain available below.
+
+<details>
+<summary>Rebuild and check the three mounts</summary>
+
+Run from the project root using the [material study dependencies](turret-b-finish.md#rebuild-and-review). This overwrites only the combined battery outputs and renders. The review checks the saved model against the UV master and exports the paint UV triangles for the last command.
+
+```bash
+scripts=art_source/scripts
+model=art_source/akizuki_battery_factory.blend
+OPENBLAS_NUM_THREADS=1 blender -b art_source/akizuki_uv.blend --python-exit-code 1 -P "$scripts/paint_turret_b.py" -- battery
+blender -b "$model" --python-exit-code 1 -P "$scripts/check_akizuki_game.py"
+blender -b "$model" --python-exit-code 1 -P "$scripts/review_turret_paint.py"
+python "$scripts/check_akizuki_uv.py" --battery
+```
+
+</details>
+
+**Original Turret B factory study** · [Pristine Blender model](../../../art_source/akizuki_turret_b_factory.blend) · [Turrets A and B](factory-pair.png) · [Recoil](factory-recoil.png) · [Factory textures](../../../art_source/turret_b_factory)
 
 ![Clean ivory armor with the B-02 stencil](factory-turret-b.png)
 
@@ -539,4 +568,4 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/m
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/bow_armor.py
 ```
 
-**Next review** — Compare the factory finish and bilingual name placement before carrying the clean materials to A-01 and C-03.
+**Next review** — Compare the heavy bow cannons with the finished twin mounts before extending the material treatment to the secondary batteries.

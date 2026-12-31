@@ -1,4 +1,4 @@
-"""Paint only Akizuki's B assembly. Run on the UV master in Blender 4.3."""
+"""Paint B or pass -- battery for all three twin mounts. Run on the UV master in Blender 4.3."""
 
 import sys
 from pathlib import Path
@@ -16,11 +16,25 @@ sys.path.pop(0)
 assert Path(bpy.data.filepath).resolve() == root / "akizuki_uv.blend"
 scene = bpy.context.scene
 scene.frame_set(1)
-meshes = [o.data for o in scene.objects if o.name.startswith("Geometry | B ")]
-assert len(meshes) == 5
-size = 2048
+battery = "battery" in sys.argv
+mounts = "ABC" if battery else "B"
+labels = {
+    o.data: (letter, f"{letter}-0{number}")
+    for number, letter in enumerate("ABC", 1)
+    if letter in mounts
+    for o in scene.objects
+    if o.name.startswith(f"Geometry | {letter} ")
+}
+meshes = list(labels)
+assert len(meshes) == 5 * len(mounts)
+size = 4096 if battery else 2048
+padding = 7 if battery else 5
+finish = "Battery Finish" if battery else "B Finish"
 weathered = "weathered" in sys.argv
 variant = "turret_b" if weathered else "turret_b_factory"
+if battery:
+    assert not weathered
+    variant = "battery_factory"
 folder = root / variant
 folder.mkdir(exist_ok=True)
 # Repack the existing charts without introducing new seams or changing UV0.
@@ -61,7 +75,10 @@ def pack(scale):
     rows = []
     y = 0
     for w, h, m, ids, xy in charts:
-        a, b = int(np.ceil(w * scale)) + 10, int(np.ceil(h * scale)) + 10
+        a, b = (
+            int(np.ceil(w * scale)) + 2 * padding,
+            int(np.ceil(h * scale)) + 2 * padding,
+        )
         if a > size:
             return False
         for row in rows:
@@ -73,7 +90,7 @@ def pack(scale):
             y += b
             if y > size:
                 return False
-        maps[m][ids] = xy * scale + np.array(row) + 5
+        maps[m][ids] = xy * scale + np.array(row) + padding
         row[0] += a
     return True
 
@@ -118,7 +135,11 @@ cloud = noise(29)
 # Each face is shaded in its own moving part's local space.
 for m in meshes:
     uv = maps[m]
-    layer = m.uv_layers.new(name="B Finish")
+    letter, stencil = labels[m]
+    # C is rolled 180 degrees around the forward axis. Rotate the lettering
+    # within each cheek so both flanks read upright from the ship's broadside.
+    upright = -1 if letter == "C" else 1
+    layer = m.uv_layers.new(name=finish)
     layer.data.foreach_set("uv", (uv / size).astype(np.float32).ravel())
     m.uv_layers.active_index = 0
     m.uv_layers["Akizuki"].active_render = True
@@ -188,12 +209,16 @@ for m in meshes:
                 font = ImageFont.truetype(
                     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 95
                 )
-                draw.text((160, 60), "B-02", font=font, fill=255, anchor="mm")
+                draw.text((160, 60), stencil, font=font, fill=255, anchor="mm")
                 draw.rectangle((29, 111, 191, 120), fill=255)
                 for i in range(4):
                     draw.rectangle((215 + i * 20, 111, 225 + i * 20, 120), fill=255)
-                a = (160 + (y + 3.215) * np.sign(x) * 146).astype(int).clip(0, 319)
-                b = (72 - (z - 4.58) * 146).astype(int).clip(0, 143)
+                a = (
+                    (160 + (y + 3.215) * np.sign(x) * upright * 146)
+                    .astype(int)
+                    .clip(0, 319)
+                )
+                b = (72 - (z - 4.58) * upright * 146).astype(int).clip(0, 143)
                 ink = np.asarray(label)[b, a] / 255 * side
                 rgb[:] = rgb * (1 - ink[:, None]) + ink[:, None] * [68, 62, 58]
             # Local maintenance marks on forward side plates.
@@ -201,7 +226,7 @@ for m in meshes:
             rgb[tiny & (abs(z - 4.48) < 0.07)] = [169, 62, 32]
             rgb[tiny & (abs(z - 4.28) < 0.09) & ((y * 9) % 1 < 0.6)] = [70, 65, 57]
         paint[key] = np.column_stack((rgb, rough, metal, height, ismat("Glazing")))
-np.save("/tmp/turret_b_uv.npy", triangles)
+np.save("/tmp/battery_uv.npy" if battery else "/tmp/turret_b_uv.npy", triangles)
 # Recesses and fasteners follow the individual armor plates, including the sloped nose.
 bolts = Image.new("L", shape)
 draw = ImageDraw.Draw(bolts)
@@ -267,14 +292,14 @@ for i, c, h in [
     metal[mask] = 0.54
 height += 0.005 * grain + 0.006 * fleck
 paint[~filled] = 0
-# Dilate into the five-pixel gutters for bilinear filtering.
+# Dilate into the atlas gutters for bilinear filtering.
 d, idx = distance_transform_edt(~filled, return_indices=True)
-edge = (d <= 5) & ~filled
+edge = (d <= padding) & ~filled
 paint[edge] = paint[idx[0][edge], idx[1][edge]]
 print("painted", filled.sum(), flush=True)
 
 mat = bpy.data.materials["Ceramic"].copy()
-mat.name = "Akizuki | B • ivory and steel"
+mat.name = f"Akizuki | {mounts} • ivory and steel"
 tree = mat.node_tree
 shader = next(n for n in tree.nodes if n.type == "BSDF_PRINCIPLED")
 normal = shader.inputs["Normal"].links[0].from_node
@@ -293,7 +318,7 @@ def node(kind, x, y):
 
 link = tree.links.new
 uv = node("UVMap", -1430, 330)
-uv.uv_map = "B Finish"
+uv.uv_map = finish
 
 
 def texture(name, values, y):
@@ -333,7 +358,7 @@ for m in meshes:
     m.materials.clear()
     m.materials.append(mat)
     m.update()
-scene.camera = scene.objects["Turret B"]
+scene.camera = scene.objects["Dorsal pair" if battery else "Turret B"]
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(
     filepath=str(root / f"akizuki_{variant}.blend"), compress=True

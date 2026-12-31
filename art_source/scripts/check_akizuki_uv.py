@@ -4,9 +4,13 @@ import sys
 import shapely as sh
 import numpy as np
 
-turret = "--turret-b" in sys.argv
-t = np.load("/tmp/turret_b_uv.npy" if turret else "/tmp/akizuki_uv.npy").astype(float)
-assert len(t) == (13916 if turret else 154908) and t.min() > 0 and t.max() < 1
+file, count = "/tmp/akizuki_uv.npy", 154908
+if "--turret-b" in sys.argv:
+    file, count = "/tmp/turret_b_uv.npy", 13916
+elif "--battery" in sys.argv:
+    file, count = "/tmp/battery_uv.npy", 41108
+t = np.load(file).astype(float)
+assert len(t) == count and t.min() > 0 and t.max() < 1
 a, b, c = t.transpose(1, 0, 2)
 area = np.linalg.det(np.stack((b - a, c - a), axis=1)) / 2
 print(
