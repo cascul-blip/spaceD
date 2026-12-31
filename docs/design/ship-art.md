@@ -1,6 +1,6 @@
 # Hoshi no Tami vessels · Concept study 01
 
-[Continue to the full fleet gallery](fleet-gallery.md) · [Design index](../../README.md) · [Fleet roster](fleet.md) · [Act 1](act-1.md)
+[Continue to the full fleet gallery](fleet-gallery.md) · [Design index](../../README.md) · [Fleet roster](fleet.md) · [Ship modeling pipeline](../models/README.md) · [Act 1](act-1.md)
 
 These first visual proposals explore how the same builders would approach a city, a mining tool and a fighter. Lengths come from the working roster. The smaller views are concept sketches. Reconcile proportions in a 3D blockout before using them as construction references.
 
