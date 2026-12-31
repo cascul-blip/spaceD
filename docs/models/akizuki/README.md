@@ -37,7 +37,7 @@ Select the named camera in the Outliner and use Ctrl + Numpad 0. Port and Plan c
 
 ![Akizuki with a wedge bow, stepped guns and twin drives](../../art/akizuki.png)
 
-Keep the low chisel bow, exposed lower guns and stepped silhouette from the [fleet painting](../../art/frigates.png). At tactical distance the two deck guns should read separately against the bridge. At close range preserve the black truss, amber windows, three gold stars and paired vermilion stripes.
+Keep the low chisel bow, exposed lower guns and stepped silhouette from the [fleet painting](../../art/frigates.png). At tactical distance the two deck guns should read separately against the bridge. At close range preserve the dark recessed panels, amber windows, three gold stars and paired vermilion stripes.
 
 ## Additional views
 
@@ -92,6 +92,8 @@ Use one unit per meter. Set the origin halfway along the hull at the drive axis,
 
 ## Visual review
 
+**Approved departure from the paintings** — Leave the side, deck and keel recesses free of raised X braces. Keep the straight keel ribs. A painted or normal-map treatment is an option for the texture pass.
+
 [Compare each original painting and its revised Blender view](orthographic-review.pdf). For the [previous blockout](https://github.com/cascul-blip/spaceD/tree/a86b836/docs/models/akizuki), the mechanical checks passed even though the two dorsal turrets looked crowded from ahead.
 
 | View | Painting and model comparison | Decision |
@@ -99,8 +101,8 @@ Use one unit per meter. Set the origin halfway along the hull at the drive axis,
 | Port | White plating drooped into the opening and a gray wedge filled the gun recess. | Hold the white edge at Z = −5.6 m through the first 36 m, cut back the spine and expose the stepped collars. |
 | Starboard | The old chin rails covered the breech. A short edge protruded beneath the new surround. | Replace the rails with angled jaws that meet the lower skirt. |
 | Bow | The upper barrels nearly touched the lower roof. A flat underside also hid the V between the cheek plates. | Lift B by another 1.75 m at the same station and slope the inner armor toward a narrow center ridge. The level muzzle rim clears A by 2.29 m. |
-| Dorsal | Solid shoulders covered the trusses and the three-star markings were missing from above. | Open both truss bays and carry the stars onto the deck. Keep the paired masts aligned in profile. |
-| Ventral | A broad gray plate replaced the ribbed central channel. | Split the belly armor around a dark channel with ribs and a cross brace. Retain the projecting turret C. |
+| Dorsal | Solid shoulders covered the trusses and the three-star markings were missing from above. | Keep both bays open and carry the stars onto the deck. Keep the paired masts aligned in profile. |
+| Ventral | A broad gray plate replaced the ribbed central channel. | Split the belly armor around a dark channel with straight ribs. Retain the projecting turret C. |
 | Stern | A deep slab below the nozzles and a narrow cap made the engines appear high. | Taper the underside and widen the saddle. Keep the drive axes from the registered port elevation. They still sit higher than in the stern painting. |
 
 Round one identified the primary differences. Round two caught the flattened V and projecting edges left by the first changes. The independent reviewer compared all six revised views in round three and found no remaining substantial blockout discrepancies. Small service panels, surface markings and nozzle internals remain for detailing.

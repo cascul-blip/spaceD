@@ -378,26 +378,10 @@ for sign, side in [(-1, "Port"), (1, "Starboard")]:
         ivory,
         sign * 7.45,
     )
-    for lateral in (10.9, 14.5):
-        shaft(
-            "Deck crossmember",
-            point(sign * lateral, 101, 6.25),
-            point(sign * (25.4 - lateral), 118, 6.25),
-            0.38,
-            steel,
-        )
-    tier("Truss bed", 100, 119, 2.55, 4.2, 6, dark, 0.15, sign * 12.7)
+    tier("Deck recess", 100, 119, 2.55, 4.2, 6, dark, 0.15, sign * 12.7)
     for a, d in [(94, 102), (118, 144)]:
         tier(
             "Shoulder", a, d, 4.3, 4, 10.2 if a < 110 else 12.4, ivory, 2.6, sign * 10.5
-        )
-    for z in (-4, 4):
-        shaft(
-            "X brace",
-            point(sign * 15.85, 102, z),
-            point(sign * 15.85, 118, -z),
-            0.52,
-            grey,
         )
     for s, t, z, x in [(98, 113, -7, 15.6), (126, 134, 7.6, 14.23)]:
         tube("Running lights", sign * x, s, t, z, 0.27, amber)
@@ -412,8 +396,6 @@ hull(
     ],
     dark,
 )
-for x in (-2.85, 2.85):
-    shaft("Keel crossmember", point(x, 110, -18.75), point(-x, 123, -18.7), 0.43, grey)
 for s in (95, 99, 103, 126, 129, 132):
     z = -19.63 + (s - 91) * 0.05 if s < 110 else -18.48
     shaft("Keel rib", point(-2.6, s, z), point(2.6, s, z), 0.38, steel)

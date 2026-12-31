@@ -34,11 +34,11 @@ for index, (view, note) in enumerate(
         ),
         (
             "Dorsal",
-            "The bridge sits between two trusses. The gun spacing exposes both barrels beside the narrow nose.",
+            "Plain recessed panels flank the bridge. The gun spacing exposes both barrels beside the narrow nose.",
         ),
         (
             "Ventral",
-            "The keel truss sits between split armor panels. The forward gun spacing follows this view.",
+            "The keel channel sits between split armor panels. The forward gun spacing follows this view.",
         ),
         (
             "Stern",
