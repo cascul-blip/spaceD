@@ -47,7 +47,7 @@ Kagerō points its stacked guns forward. Inazuma separates its missile pods to e
 
 ![Akizuki, Fubuki, Shiratsuyu and Yūdachi](../art/frigates.png)
 
-Akizuki carries guns above and below the bow. Fubuki gives its flak mounts room to traverse. Shiratsuyu’s opening hatches signal a salvo. Yūdachi’s split prow frames the beam emitter. The fifth frigate, Hatsuyuki, appears on the support plate.
+[Akizuki](../models/akizuki/README.md) carries guns above and below the bow. Fubuki gives its flak mounts room to traverse. Shiratsuyu’s opening hatches signal a salvo. Yūdachi’s split prow frames the beam emitter. The fifth frigate, Hatsuyuki, appears on the support plate.
 
 ### Destroyers
 
