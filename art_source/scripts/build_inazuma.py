@@ -595,15 +595,26 @@ def build_missile_pod_side(side: str, sgn: float, col: bpy.types.Collection, mat
     back_rings = [oct_ring(px, 18.6, pz, hw * 0.82, hh * 0.82, ch * 0.82), oct_ring(px, 19.5, pz, hw * 0.82, hh * 0.82, ch * 0.82)]
     make_loft(f"Pod_LauncherBack_{side}", back_rings, col, mats["graphite"], bevel=0.04)
 
-    # 3. 19-TUBE HONEYCOMB MISSILE LAUNCHER CLUSTER with deeper bores & visible conical warhead tips
-    pitch = 1.32
+    # 3. 35-TUBE OCTAGONAL HONEYCOMB MISSILE LAUNCHER CLUSTER (4-5-6-5-6-5-4, 70 tubes total)
+    #    Close-packed to fill the 8-sided chamfered octagonal aperture wall-to-wall while leaving pockets for flanking side sensors.
+    pitch = 1.11
+    r_outer = 0.515
+    iw, ih, ich = hw * 0.80, hh * 0.80, ch * 0.80
+    margin = 0.06
     tube_coords = []
-    for q in range(-2, 3):
-        for r in range(-2, 3):
-            if abs(q + r) <= 2:
-                dx = pitch * (q + 0.5 * r)
-                dz = pitch * (math.sqrt(3.0) * 0.5 * r)
-                tube_coords.append((dx, dz))
+    for row in range(-4, 5):
+        dz = row * pitch * math.sqrt(3.0) * 0.5
+        for col_i in range(-4, 5):
+            dx = (col_i + (0.5 if (row % 2) else 0.0)) * pitch
+            if abs(dx) + r_outer > iw - margin:
+                continue
+            if abs(dz) + r_outer > ih - margin:
+                continue
+            if abs(dx) + abs(dz) + r_outer * math.sqrt(2.0) > (iw + ih - ich) - margin * math.sqrt(2.0):
+                continue
+            if abs(dx) + r_outer > 3.36 and abs(dz) - r_outer < 0.70:
+                continue
+            tube_coords.append((dx, dz))
     for idx, (dx, dz) in enumerate(tube_coords):
         tx, tz = px + dx, pz + dz
         make_cylinder_y(
@@ -612,12 +623,12 @@ def build_missile_pod_side(side: str, sgn: float, col: bpy.types.Collection, mat
             tz,
             18.9,
             21.38,
-            0.58,
-            0.56,
+            r_outer,
+            r_outer - 0.02,
             12,
             col,
             mats["slate"],
-            hollow=0.42,
+            hollow=0.37,
         )
         make_cylinder_y(
             f"Missile_Tip_{side}_{idx:02d}",
@@ -625,18 +636,18 @@ def build_missile_pod_side(side: str, sgn: float, col: bpy.types.Collection, mat
             tz,
             19.8,
             20.95,
-            0.25,
-            0.09,
+            0.22,
+            0.08,
             8,
             col,
             mats["amber"],
         )
 
-    # Flanking vertical dark sensor/status strips inside left/right edges of octagonal bezel (bow-study detail)
+    # Flanking vertical dark sensor/status strips tucked into the mid-row side pockets of the octagonal bezel
     for isgn in (-1.0, 1.0):
-        make_box(f"Pod_FrontSensor_{side}_{isgn:+.0f}", (px + isgn * 3.45, 20.95, pz), (0.36, 0.70, 2.20), col, mats["slate"], bevel=0.03)
-        for lz in (-0.55, 0.55):
-            make_box(f"Pod_FrontSensorLamp_{side}_{isgn:+.0f}_{lz:+.1f}", (px + isgn * 3.45, 21.32, pz + lz), (0.18, 0.14, 0.36), col, mats["amber"], bevel=0.02)
+        make_box(f"Pod_FrontSensor_{side}_{isgn:+.0f}", (px + isgn * 3.46, 20.95, pz), (0.32, 0.70, 1.35), col, mats["slate"], bevel=0.03)
+        for lz in (-0.34, 0.34):
+            make_box(f"Pod_FrontSensorLamp_{side}_{isgn:+.0f}_{lz:+.1f}", (px + isgn * 3.46, 21.32, pz + lz), (0.16, 0.14, 0.28), col, mats["amber"], bevel=0.02)
 
     # 4. Continuous flush-inset mechanical side trench along the flat vertical outer sidewall (zero floating ears!)
     x_out_wall = px + sgn * hw

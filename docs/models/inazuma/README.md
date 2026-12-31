@@ -20,7 +20,7 @@ Set 1 unit to 1 m. Forward is `+Y`, port is `−X`, starboard is `+X`, and up is
 |---|---|
 | `01   Central hull and keel` | Segmented needle-nosed central hull carapace (`Nose`, `Fwd`, `Mid`, `Aft`), amber nose sensor slit, overhanging brow and cheek visor recesses, framed mechanical flank galleries, tapered dorsal centerline fairing, and a forward-tapering 5-bay X-braced ventral keel trench with aft equipment bay |
 | `02   Cross pylons  /  Port & Starboard` | Forward and rear lower triangular gull-wing trusses with internal V-web support beams and inner bay conduits connecting the pod bottoms to the hull keel/lower-center, plus a wide middle upper truss rising from the hull center to the upper-middle of the missile pods |
-| `03   Missile pod  /  Port & Starboard` | Twin outboard 8-sided chamfered octagonal armored launcher pods (`X = ±15.2`, `Z = 7.0`, flush with central hull deck), each housing a 19-tube honeycomb missile cluster (38 tubes total) with conical warheads and flanking sensor strips, continuous recessed outer mechanical trenches, dorsal/ventral hatches, and chamfered white shroud collars framing dark ribbed cyan-louvered thrusters |
+| `03   Missile pod  /  Port & Starboard` | Twin outboard 8-sided chamfered octagonal armored launcher pods (`X = ±15.2`, `Z = 7.0`, flush with central hull deck), each housing a close-packed 35-tube honeycomb missile cluster (4-5-6-5-6-5-4, 70 tubes total) with conical warheads and flanking sensor strips, continuous recessed outer mechanical trenches, dorsal/ventral hatches, and chamfered white shroud collars framing dark ribbed cyan-louvered thrusters |
 | `04   Propulsion` | Raised cantilevered central aft drive pod (`Z = 13.7`) equalized with the pod drives, pinched aft engineering neck manifolds, chamfered white octagonal shroud collar, projecting dark ribbed nozzle with deeply recessed cyan louvers, dorsal aft radiator bay, and framed recessed stern transom with symmetrical routed pipe bundles |
 | `05   Bridge and masts` | Tiered mid-aft bridge tower with compressed armored mullioned windows under a cantilevered brow visor, roof sensor cupola, secondary forward mast, and shortened twin raked whip antennas |
 | `06   Markings` | Flush-wrapped paired diagonal vermilion stripes (`Oxide`) and three surface-aligned gold stars (`Insignia`) on both tapered bow flanks |
@@ -38,10 +38,10 @@ Exported to `game/assets/inazuma/corvette_{0..3}.glb` via [export_inazuma.py](..
 
 | LOD | File | Triangles | Size |
 |---|---|---:|---:|
-| LOD 0 | `game/assets/inazuma/corvette_0.glb` | 22,892 | 1,209 KB |
-| LOD 1 | `game/assets/inazuma/corvette_1.glb` | 11,446 | 750 KB |
-| LOD 2 | `game/assets/inazuma/corvette_2.glb` | 5,036 | 389 KB |
-| LOD 3 | `game/assets/inazuma/corvette_3.glb` | 2,288 | 182 KB |
+| LOD 0 | `game/assets/inazuma/corvette_0.glb` | 26,732 | 1,376 KB |
+| LOD 1 | `game/assets/inazuma/corvette_1.glb` | 13,366 | 907 KB |
+| LOD 2 | `game/assets/inazuma/corvette_2.glb` | 5,880 | 452 KB |
+| LOD 3 | `game/assets/inazuma/corvette_3.glb` | 2,672 | 211 KB |
 
 To re-export all four Godot LODs from `art_source/inazuma.blend`:
 
