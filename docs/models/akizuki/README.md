@@ -1,6 +1,27 @@
 # FF-01 · Akizuki
 
-**Current review** — [Bridge pylon](pylon.png) · [Stern armor](stern-armor.png) · [Direct aft](transom.png) · [Underside](under-armor.png) · [Full ship](armor-overview.png) · [Blender master](../../../art_source/akizuki.blend)
+**Current review** — [Aft machinery](aft-hull.png) · [Side profile](belt.png) · [Keel bays](keel-bays.png) · [Full ship](hull-overview.png) · [Blender master](../../../art_source/akizuki.blend)
+
+## Aft hull beneath the bridge
+
+![Ivory armor stepping around the port machinery bays and the aft autocannon](aft-hull.png)
+
+The long amber strip sits between two rails under the waist radiators. A second row of equipment sits under the sloping upper armor. The radiators have horizontal louvers, keeping the raised X-braces out of the model. The lower housings leave room for the existing aft autocannons. The upper plates and equipment lean inward together to match the end views and clear the aft point-defense mounts.
+
+![Four inspection covers and paired banks of vents on the underside](keel-bays.png)
+
+Press Numpad 0 for Aft machinery. Select Belt profile or Keel bays and press Ctrl + Numpad 0 to inspect the other views. The port and starboard panel meshes share data. Edit either side in Edit Mode to keep the pair matched.
+
+| View | Model | Reference |
+|---|---|---|
+| Port | [Profile](hull-port.png) | [Painting](port-study.png) |
+| Starboard | [Profile](hull-starboard.png) | [Painting](starboard-study.png) |
+| Stern | [Aft](hull-stern.png) | [Painting](stern-study.png) |
+| Bow | [Forward](hull-bow.png) | [Painting](bow-study.png) |
+| Dorsal | [Plan](hull-plan.png) | [Painting](dorsal-study.png) |
+| Ventral | [Underside](hull-ventral.png) | [Painting](ventral-study.png) |
+
+**Stern review** — [Bridge pylon](pylon.png) · [Stern armor](stern-armor.png) · [Direct aft](transom.png) · [Underside](under-armor.png) · [Full ship](armor-overview.png) · [Blender master](../../../art_source/akizuki.blend)
 
 ## Bridge pylon and stern armor
 
@@ -12,7 +33,7 @@ The short communications antenna has a straight 0.88 m diameter shaft and a flat
 
 The paired upper plates carry clamped access covers and amber markers. Dark side panels frame the engine roots. The lower armor wraps under the sockets and carries two louvered service doors. The first version obstructed a level shot from the port aft point-defense mount. Lowering the forward edge of each upper plate by 0.79 m cleared the firing path without moving the guns.
 
-Press Numpad 0 for the Stern armor camera. Select Pylon, Transom or Under armor in the Outliner and press Ctrl + Numpad 0 to switch views. Earlier renders below record the ship at each previous stage.
+Select Stern armor and press Ctrl + Numpad 0 for the previous camera angle. Select Pylon, Transom or Under armor in the Outliner and press Ctrl + Numpad 0 to switch views. Earlier renders below record the ship at each previous stage.
 
 | View | Model | Reference |
 |---|---|---|
@@ -327,7 +348,7 @@ The reopened master passed the length and beam checks, bow gun profile compariso
 Run from the repository root with Blender 4.3.2. This checks the existing file without saving changes.
 
 ```sh
-blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py -P art_source/scripts/check_turret_b.py -P art_source/scripts/check_bow_cannons.py -P art_source/scripts/check_autocannons.py -P art_source/scripts/check_pd.py -P art_source/scripts/check_bridge.py -P art_source/scripts/check_drives.py -P art_source/scripts/check_stern.py
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py -P art_source/scripts/check_turret_b.py -P art_source/scripts/check_bow_cannons.py -P art_source/scripts/check_autocannons.py -P art_source/scripts/check_pd.py -P art_source/scripts/check_bridge.py -P art_source/scripts/check_drives.py -P art_source/scripts/check_stern.py -P art_source/scripts/check_aft_hull.py
 ```
 
 The heavy battery check samples 121 frames including loop closure. It checks recoil peaks, muzzle positions, five rays through each bore and moving barrels against the forward hull and fixed housings.
@@ -342,7 +363,15 @@ The drive check follows mesh contacts from the shields to each engine component,
 
 The stern check verifies the antenna height, cap width and contact with the communications module. It follows surface contacts from the hull through the stern plates and fittings and checks that the new armor clears the engine meshes.
 
-To render the pylon, stern and current ship views, run this command from the repository root.
+The aft hull check traces surface contacts back to the hull for all 390 components. It verifies linked port meshes and casts rays from outside the ship to check visibility of the 52 belt lamps, 12 keel markers and four inspection lids.
+
+To render the current aft hull and ship views, run this command from the repository root.
+
+```sh
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/render_aft_hull.py
+```
+
+To reproduce the pylon and stern review, use the archived master at 25dd2df.
 
 ```sh
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/render_stern.py
@@ -395,7 +424,7 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/r
 ffmpeg -y -framerate 24 -start_number 1 -i /tmp/ak-pair-%03d.png -frames:v 120 -vf 'hqdn3d=4:3:5:4' -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart docs/models/akizuki/dorsal-pair.mp4
 ```
 
-**Full rebuild only.** The following rebuild overwrites the editable master, blockout renders and comparison PDFs. Install B, A, C, the heavy cannons, autocannons, point defense, the command tower, the twin drives and the stern in that order. The stern script replaces the original short antenna. Save manual edits separately first. The overlay step uses Python with Shapely and ReportLab to project the evaluated faces from the intermediate akizuki-mesh.json file.
+**Full rebuild only.** The following rebuild overwrites the editable master, blockout renders and comparison PDFs. Install B, A, C, the heavy cannons, autocannons, point defense, the command tower, the twin drives, the stern and the aft hull in that order. The stern script replaces the original short antenna. Save manual edits separately first. The overlay step uses Python with Shapely and ReportLab to project the evaluated faces from the intermediate akizuki-mesh.json file.
 
 ```sh
 blender -b --python-exit-code 1 -P art_source/scripts/build_akizuki.py
@@ -411,6 +440,7 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/p
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/command_tower.py
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/drives.py
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/stern.py
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/aft_hull.py
 ```
 
-**Next review** — Review the pylon and stern plates before continuing forward along the aft hull. Godot export and fleet testing follow later in the [pipeline](../README.md).
+**Next review** — Review the machinery and armor transitions before continuing forward to the striped hull and fleet insignia. Godot export and fleet testing follow later in the [pipeline](../README.md).
