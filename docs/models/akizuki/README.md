@@ -2,6 +2,42 @@
 
 **New chat** · [Current file, protected decisions and next task](handoff.md) · [Reusable production guide](../ship-production.md)
 
+## Flank autocannon finish
+
+[Packed Blender model](../../../art_source/akizuki_autocannon_factory.blend) · [Aft mount at rest](autocannons-aft-factory.png) · [Editable maps](../../../art_source/autocannon_factory/)
+
+| Before | Factory finish |
+|---|---|
+| ![Original forward autocannon shading](autocannons-fore-before.png) | ![Finished forward autocannon at rest](autocannons-fore-factory.png) |
+| [Port forward recoil before (frame 31)](autocannons-recoil-before.png) | [Port forward recoil after (frame 31)](autocannons-recoil-factory.png) |
+| ![Original forward autocannon during upper recoil](autocannons-recoil-before.png) | ![Finished forward autocannon during upper recoil](autocannons-recoil-factory.png) |
+| [Port aft mount at rest](autocannons-aft-factory.png) | [Starboard forward lower recoil (frame 39)](autocannons-starboard-recoil.png) |
+| ![Finished aft autocannon at rest](autocannons-aft-factory.png) | ![Finished starboard autocannon during lower recoil](autocannons-starboard-recoil.png) |
+
+All four twin flank mounts (port and starboard, fore and aft) share a pristine factory finish matching the heavy bow cannons and main turrets. Each sliding barrel carries paired vermilion recognition bands on a dark muzzle shroud, a machined muzzle crown with rim fasteners, recessed mid-barrel cooling flutes, amber recoil witness ticks and a bright machined sliding piston that retracts cleanly into its sleeve. The fixed armored drums carry machined warm-steel bands and pristine ivory ceramic service hatches with recessed dark indicator bezels, corner latches, lift markings and glowing amber lamps. Geometry, motion and earlier weapon materials are unchanged, with no weathering.
+
+All 16 autocannon meshes share one material (`Akizuki | Autocannons • twin flank mounts`). The **Autocannon Finish** UV layer uses 1,280 islands with six pixels of padding on a 2K atlas. The [albedo](../../../art_source/autocannon_factory/albedo.png), [surface channels](../../../art_source/autocannon_factory/height_roughness_metallic.png) and [amber mask](../../../art_source/autocannon_factory/amber.png) follow the same channel layout as the turrets and heavy cannons. The original **Akizuki** UV0 layer and packed 8K normal remain in use.
+
+<details>
+<summary>Rebuild and check the flank autocannon finish</summary>
+
+Run from the repository root with the [material study dependencies](turret-b-finish.md#rebuild-and-review). The first command writes the autocannon derivative and its maps on top of `akizuki_heavy_factory.blend`. The review commands render the comparison stills above, verify geometry, UVs, unrelated materials and packed battery/heavy texture hashes, and export the UV triangles for the overlap check.
+
+```bash
+scripts=art_source/scripts
+source_model=art_source/akizuki_heavy_factory.blend
+model=art_source/akizuki_autocannon_factory.blend
+blender -b "$source_model" --python-exit-code 1 -P "$scripts/paint_autocannons.py"
+blender -b "$source_model" --python-exit-code 1 -P "$scripts/review_autocannons.py" -- before
+blender -b "$model" --python-exit-code 1 -P "$scripts/check_akizuki_game.py"
+blender -b "$model" --python-exit-code 1 -P "$scripts/review_autocannons.py"
+python3 "$scripts/check_akizuki_uv.py" --autocannons
+```
+
+The reopened derivative matched the heavy factory source on geometry, parents, transforms, original UVs, other material assignments and both battery and heavy texture hashes. All 101 controls matched the editable master across all 121 frames. All 10,368 autocannon triangles passed the paint UV checks with zero overlaps or flipped faces.
+
+</details>
+
 ## Heavy bow cannon finish
 
 [Packed Blender model](../../../art_source/akizuki_heavy_factory.blend) · [Receiver close-up](bow-guns-receivers.png) · [Editable maps](../../../art_source/heavy_factory/)
