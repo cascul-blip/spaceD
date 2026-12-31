@@ -1,6 +1,29 @@
 # FF-01 · Akizuki
 
-**Current review** — [Main armor](main-armor.png) · [Broadside](broadside.png) · [Lower battery](lower-battery.png) · [Full ship](main-overview.png) · [Blender master](../../../art_source/akizuki.blend)
+**Current review** — [Bow armor](bow-armor.png) · [Profile](prow-profile.png) · [Gun surrounds](gun-surrounds.png) · [Foredeck](foredeck.png) · [Full ship](prow-overview.png) · [Blender master](../../../art_source/akizuki.blend)
+
+## Bow armor
+
+![The segmented ivory nose above the two recessed heavy cannons](bow-armor.png)
+
+Four ivory plates run down the center of the foredeck. Dark channels on either side carry inset amber lights and ribbed equipment covers. The outer plates follow the wedge of the nose, with flush latches along their seams.
+
+![Side view showing the flat lower edge and the gap above the barrels](prow-profile.png)
+
+The lower edge stays at Z = −5.6 m along the forward centerline. The barrels line up in profile and separate in the bow view. Angled frames wrap around the fixed receivers and join the underside plates. Both guns retain their original recoil travel of 2.45 m.
+
+Press Numpad 0 for Bow armor. Select Bow profile, Gun surrounds or Foredeck in the Outliner and press Ctrl + Numpad 0 to change views. The matching port and starboard pieces in collection 13 share mesh data.
+
+| View | Model | Reference |
+|---|---|---|
+| Port | [Profile](prow-port.png) | [Painting](port-study.png) |
+| Starboard | [Profile](prow-starboard.png) | [Painting](starboard-study.png) |
+| Bow | [Forward](prow-bow.png) | [Painting](bow-study.png) |
+| Stern | [Aft](prow-stern.png) | [Painting](stern-study.png) |
+| Dorsal | [Plan](prow-plan.png) | [Painting](dorsal-study.png) |
+| Ventral | [Underside](prow-ventral.png) | [Painting](ventral-study.png) |
+
+**Main armor review** — [Main armor](main-armor.png) · [Broadside](broadside.png) · [Lower battery](lower-battery.png) · [Full ship](main-overview.png) · [Blender master](../../../art_source/akizuki.blend)
 
 ## Main hull armor
 
@@ -12,7 +35,7 @@ Both flanks carry two vermilion stripes and three gold stars with dark borders. 
 
 The first profile review showed that the forward autocannons blended into the ivory armor. A graphite recess and angled rim now frame each mount. The backing moved 0.15 m inward to clear the pivot at 30° traverse and −12° elevation. The ventral service lights bring the measured vertical clearance ahead of level Turret C to 2.55 m. The weapon mounts and animations retain their original positions and timing.
 
-Press Numpad 0 for Main armor. Select Broadside or Lower battery and press Ctrl + Numpad 0 to change views. The paired meshes in collection 12 share their geometry across the hull.
+Select Main armor and press Ctrl + Numpad 0 for the main hull view. Select Broadside or Lower battery and press Ctrl + Numpad 0 to change views. The paired meshes in collection 12 share their geometry across the hull.
 
 | View | Model | Reference |
 |---|---|---|
@@ -371,7 +394,7 @@ The reopened master passed the length and beam checks, bow gun profile compariso
 Run from the repository root with Blender 4.3.2. This checks the existing file without saving changes.
 
 ```sh
-blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py -P art_source/scripts/check_turret_b.py -P art_source/scripts/check_bow_cannons.py -P art_source/scripts/check_autocannons.py -P art_source/scripts/check_pd.py -P art_source/scripts/check_bridge.py -P art_source/scripts/check_drives.py -P art_source/scripts/check_stern.py -P art_source/scripts/check_aft_hull.py -P art_source/scripts/check_main_hull.py
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py -P art_source/scripts/check_turret_b.py -P art_source/scripts/check_bow_cannons.py -P art_source/scripts/check_autocannons.py -P art_source/scripts/check_pd.py -P art_source/scripts/check_bridge.py -P art_source/scripts/check_drives.py -P art_source/scripts/check_stern.py -P art_source/scripts/check_aft_hull.py -P art_source/scripts/check_main_hull.py -P art_source/scripts/check_bow_armor.py
 ```
 
 The heavy battery check samples 121 frames including loop closure. It checks recoil peaks, muzzle positions, five rays through each bore and moving barrels against the forward hull and fixed housings.
@@ -390,7 +413,15 @@ The aft hull check traces surface contacts back to the hull for all 390 componen
 
 The main armor check verifies linked pairs and traces contacts from the hull to the new components. It also casts rays toward the ten corners and center of each of the 18 gold stars to catch covered points. A second set of rays checks that the armor supports the entire outline of each star.
 
-To render the current armor and ship views, run this command from the repository root.
+The bow armor check traces surface contacts from the hull and fixed gun housings through all 130 pieces. It checks the paired meshes and casts rays toward lights, fasteners and receiver trim. The ship review samples the lower nose edge and open gap at 29 stations. The heavy cannon check covers both moving barrels over 121 frames.
+
+To render the current bow and ship views, run this command from the repository root.
+
+```sh
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/render_bow_armor.py
+```
+
+To reproduce the main hull review, use the archived master at 07fe69d.
 
 ```sh
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/render_main_hull.py
@@ -455,7 +486,7 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/r
 ffmpeg -y -framerate 24 -start_number 1 -i /tmp/ak-pair-%03d.png -frames:v 120 -vf 'hqdn3d=4:3:5:4' -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart docs/models/akizuki/dorsal-pair.mp4
 ```
 
-**Full rebuild only.** The following rebuild overwrites the editable master, blockout renders and comparison PDFs. Install B, A, C, the heavy cannons, autocannons, point defense, the command tower, the twin drives, the stern, the aft hull and the main armor in that order. The stern script replaces the original short antenna. Save manual edits separately first. The overlay step uses Python with Shapely and ReportLab to project the evaluated faces from the intermediate akizuki-mesh.json file.
+**Full rebuild only.** The following rebuild overwrites the editable master, blockout renders and comparison PDFs. Install B, A, C, the heavy cannons, autocannons, point defense, the command tower, the twin drives, the stern, the aft hull, the main armor and the bow armor in that order. The stern script replaces the original short antenna. Save manual edits separately first. The overlay step uses Python with Shapely and ReportLab to project the evaluated faces from the intermediate akizuki-mesh.json file.
 
 ```sh
 blender -b --python-exit-code 1 -P art_source/scripts/build_akizuki.py
@@ -473,6 +504,7 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/d
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/stern.py
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/aft_hull.py
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/main_hull.py
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/bow_armor.py
 ```
 
-**Next review** — Review the main markings and gun recesses before detailing the bow armor around the heavy cannons. Godot export and fleet testing follow later in the [pipeline](../README.md).
+**Next review** — Review the complete exterior at close range and at fleet camera distance before preparing game assets. Godot export and fleet testing follow later in the [pipeline](../README.md).
