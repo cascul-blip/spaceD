@@ -8,7 +8,7 @@ In this single-player 3D space RTS, you command the Hoshi no Tami fleet as it es
 
 For a new vessel, follow the [ship modeling pipeline](docs/models/README.md) and copy the [ship worksheet](docs/models/ship-template.md).
 
-[Hotaru harvester](docs/models/hotaru/README.md) · [Tsubame fighter](docs/models/tsubame/README.md) · [Kagerō corvette](docs/models/kagero/README.md) · [Inazuma corvette](docs/models/inazuma/README.md) · [Akizuki frigate, heavy bow cannons and medium turrets](docs/models/akizuki/README.md)
+[Hotaru harvester](docs/models/hotaru/README.md) · [Tsubame fighter](docs/models/tsubame/README.md) · [Kagerō corvette](docs/models/kagero/README.md) · [Inazuma corvette](docs/models/inazuma/README.md) · [Akizuki frigate and animated autocannons, turrets and bow guns](docs/models/akizuki/README.md)
 
 Import [game/project.godot](game/project.godot) in Godot 4 and press F5. The viewer opens on Hotaru. Press T for Tsubame, H for Hotaru, K for Kagerō or I for Inazuma. Drag to orbit, scroll to zoom and press 1–4 for detail levels. Press A to pause or resume harvesting independently of camera spin.
 

@@ -64,7 +64,18 @@ for n, tree in trees.items():
             deps, origin + direction * 0.01 + offset * 0.47, direction, distance=180
         )
         assert not hit[0], (n, hit[4])
-assert light_count == 8
+if "AC Port Fore socket" in sc.objects:
+    assert light_count == 0
+    tips = [o for o in sc.objects if o.name.startswith("AC ") and " muzzle " in o.name]
+    assert len(tips) == 8
+    for tip in tips:
+        for x, z in [(0, 0), (0.47, 0), (-0.47, 0), (0, 0.47), (0, -0.47)]:
+            origin = tip.matrix_world @ Vector((x, 0.01, z))
+            direction = tip.matrix_world.to_3x3() @ Vector((0, 1, 0))
+            hit = sc.ray_cast(deps, origin, direction, distance=180)
+            assert not hit[0], (tip.name, hit[4])
+else:
+    assert light_count == 8
 
 # Compare the bottom of B's muzzle rims with the whole roof of A.
 if "A socket" in sc.objects:

@@ -1,12 +1,35 @@
 # FF-01 · Akizuki
 
-**Current review** — [Heavy cannon recoil](heavy-cannons.mp4) · [Blender master](../../../art_source/akizuki.blend) · [Bow](heavy-bow.png) · [Profile](heavy-port.png)
+**Current review** — [Autocannon animation](autocannons.mp4) · [Blender master](../../../art_source/akizuki.blend) · [Aft close-up](ac-aft.png)
+
+## Twin flank autocannons
+
+![Port forward autocannon at rest](autocannons.png)
+
+Press Numpad 0 to view the forward port mount. Select the Aft autocannon camera and press Ctrl + Numpad 0 to inspect the rear mount. Play frames 1–120 at 24 fps. The forward pairs rise 8° and the aft pairs depress 9°. Each pair fires six alternating shots. The upper barrel leads, with six frames between shots. Each barrel retracts 0.245 m and returns to rest in eight frames. The timing and travel are provisional.
+
+The four mounts retain the approved vertically stacked layout. The forward and aft muzzles sit 47 m and 127 m aft of the bow at rest. The 1.12 m vertical spacing and 4.74° outward angle keep the aft pair clear of the forward cheeks. Each fixed receiver has a dark pivot, twin guide sleeves and an amber indicator panel. Both barrels aim together. Each has its own recoil slide.
+
+| Control after the mount prefix | Blender axis | Motion |
+|---|---|---|
+| traverse | Local Z | 4.74° to 30° outboard, positive on port and negative on starboard |
+| elevation | Local X | 12° below to 12° above level |
+| recoil Upper / Lower | Local Y | Negative travel along the barrel |
+| muzzle Upper / Lower | Local +Y | Attachment for future effects |
+
+The prefixes are `AC Port Fore`, `AC Port Aft`, `AC Starboard Fore` and `AC Starboard Aft`. Each has its own controls. The pivot boot seats inside the fixed receiver. The chosen ranges are mechanical limits for this preview.
+
+The first independent review of the six views caught the ivory lower armor covering the rear receiver bands. Both aft skirts now have a recessed shoulder. The fixed receivers and their bands are checked against the plates for mesh intersections. The second review confirmed that the rear bands are visible and all six views retain the approved placement and silhouette.
+
+[Port](ac-port.png) · [Starboard](ac-starboard.png) · [Bow](ac-bow.png) · [Stern](ac-stern.png) · [Dorsal](ac-plan.png) · [Ventral](ac-ventral.png) · [Paintings](reference-set.pdf)
+
+**Heavy battery review** — [Heavy cannon recoil](heavy-cannons.mp4) · [Blender master](../../../art_source/akizuki.blend) · [Bow](heavy-bow.png) · [Profile](heavy-port.png)
 
 ## Fixed heavy bow cannons
 
 ![The heavy battery under the white prow](heavy-cannons.png)
 
-Press Numpad 0 to look through the Heavy battery camera. Play frames 1–120 at 24 fps. The port gun starts retracting at frame 22 and the starboard gun at 68. Each reaches 2.45 m of recoil in three frames and returns to rest by the 36th frame after firing. The stagger, travel and timing are provisional for this mechanical preview.
+Select the Heavy battery camera and press Ctrl + Numpad 0. Play frames 1–120 at 24 fps. The port gun starts retracting at frame 22 and the starboard gun at 68. Each reaches 2.45 m of recoil in three frames and returns to rest by the 36th frame after firing. The stagger, travel and timing are provisional for this mechanical preview.
 
 The ship aims the guns. Each `Heavy socket` holds its stepped collar and armored receiver stationary. The `Heavy recoil Port` and `Heavy recoil Starboard` controls move their own hollow barrels along local −Y. Each `Heavy muzzle` follows the lip for future effects. The amber lights on the housings stay fixed.
 
@@ -65,7 +88,7 @@ Select the Turret B camera for the mounted close-up. Play frames 1–120 at 24 f
 | B recoil Port / Starboard | Y | Slides each tube independently, negative for recoil |
 | B muzzle Port / Starboard | +Y | Follows the corresponding moving muzzle |
 
-The heavy pair is fixed forward and aims with the ship. Each medium turret tracks independently within its structural limits. C depresses below the hull. The light autocannons have limited traverse and point defense tracks independently at high speed. **The heavy pair and turrets A, B and C are detailed and animated**. The other weapons retain their blockout geometry and their final tracking behavior is pending.
+The heavy pair is fixed forward and aims with the ship. Each medium turret tracks independently within its structural limits. C depresses below the hull. The light autocannons have limited traverse. **The heavy guns, three medium turrets and four light twins are detailed and animated**. The six point-defense mounts remain in blockout, with independent high-speed tracking planned.
 
 ### Earlier B review with placeholder A
 
@@ -110,7 +133,7 @@ These renders supersede the paintings for the lower gun placement. Turret C hang
 Select the named camera in the Outliner and use Ctrl + Numpad 0. Port and Plan carry the approved paintings at 42% opacity. Starboard and Ventral carry supplementary references. Use a 2:1 render frame for these four views and 2:3 for Bow and Stern. The original artwork stays intact for comparison.
 
 - The heavy bow pair sits 9 m apart. The approved overhead omits the exposed barrels. Their spacing follows the ventral view.
-- A and B sit 55 and 86 m aft of the bow. Each medium turret has a traverse parent (local Z) and elevation child (local X). Select them in the Outliner, for example `C traverse` and `C elevation`. The four light twin mounts and six point-defense positions are placeholders.
+- A and B sit 55 and 86 m aft of the bow. Each medium turret has a traverse parent (local Z) and elevation child (local X). Select them in the Outliner, for example `C traverse` and `C elevation`. The six point-defense positions are placeholders.
 - Drive centers sit 15 m apart. The port and starboard masts share a rake and overlap in profile.
 
 ## Original concept
@@ -209,12 +232,21 @@ The reopened master passed the length and beam checks, bow gun profile compariso
 Run from the repository root with Blender 4.3.2. This checks the existing file without saving changes.
 
 ```sh
-blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py -P art_source/scripts/check_turret_b.py -P art_source/scripts/check_bow_cannons.py
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py -P art_source/scripts/check_turret_b.py -P art_source/scripts/check_bow_cannons.py -P art_source/scripts/check_autocannons.py
 ```
 
 The heavy battery check samples 121 frames including loop closure. It checks recoil peaks, muzzle positions, five rays through each bore and moving barrels against the forward hull and fixed housings.
 
-To refresh the heavy cannon renders and five-second animation, run the following from the repository root.
+The autocannon check verifies eight muzzle positions, 24 recoil peaks, loop closure, five sight lines per barrel and mesh contacts over 121 frames. It also checks each pair at four traverse angles and five elevations with barrels extended and fully retracted, for 160 additional combinations. The only intended moving contact with the receiver is the pivot boot.
+
+To refresh the two autocannon close-ups, six ship views and animation, run the following from the repository root.
+
+```sh
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/render_autocannons.py -- stills clip
+ffmpeg -y -framerate 24 -start_number 1 -i /tmp/ak-ac-%03d.png -frames:v 120 -vf 'hqdn3d=4:3:5:4' -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart docs/models/akizuki/autocannons.mp4
+```
+
+To reproduce the earlier heavy battery views and clip, use the archived master at 1e14057.
 
 ```sh
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/render_heavy.py -- stills clip
@@ -235,7 +267,7 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/r
 ffmpeg -y -framerate 24 -start_number 1 -i /tmp/ak-pair-%03d.png -frames:v 120 -vf 'hqdn3d=4:3:5:4' -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart docs/models/akizuki/dorsal-pair.mp4
 ```
 
-**Full rebuild only.** The following rebuild overwrites the editable master, blockout renders and comparison PDFs. Install B, A, C and the heavy cannons in that order. Each installation expects its original placeholder. Save manual edits separately first. The overlay step uses Python with Shapely and ReportLab to project the evaluated faces from the intermediate akizuki-mesh.json file.
+**Full rebuild only.** The following rebuild overwrites the editable master, blockout renders and comparison PDFs. Install B, A, C, the heavy cannons and the autocannons in that order. Each installation expects its original placeholder. Save manual edits separately first. The overlay step uses Python with Shapely and ReportLab to project the evaluated faces from the intermediate akizuki-mesh.json file.
 
 ```sh
 blender -b --python-exit-code 1 -P art_source/scripts/build_akizuki.py
@@ -246,6 +278,7 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/t
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/turret_a.py
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/turret_c.py
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/bow_cannons.py
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/autocannons.py
 ```
 
-**Next review** — Inspect the heavy gun proportions and recoil timing before detailing the light twin mounts. Godot export and fleet testing follow later in the [pipeline](../README.md).
+**Next review** — Inspect the forward and aft tracking arcs and alternating bursts before detailing the six point-defense mounts. Godot export and fleet testing follow later in the [pipeline](../README.md).
