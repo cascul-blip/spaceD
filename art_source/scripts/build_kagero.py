@@ -307,14 +307,14 @@ def make_star_mesh(
 # ---------------------------------------------------------------------------
 
 def build_keel_and_machinery(col: bpy.types.Collection, mats: dict[str, bpy.types.Material]) -> None:
-    # Central structural inner hull core (dark Slate)
-    # Octagonal lofted core from stern waist to forward gun bay bulkhead
+    # 1. Central structural inner hull core (recessed dark Slate core)
+    # Recessed upward on the underside (z0 = 2.4) so the lower armor skirts and keel braces create real 3D depth!
     core_sections = []
     stations = [
-        (-28.0, 9.2, 1.8, 14.8, 2.2),
-        (-16.0, 10.6, 1.4, 15.6, 2.4),
-        (16.0, 11.4, 1.2, 15.8, 2.6),
-        (25.0, 9.6, 2.2, 14.8, 2.2),
+        (-24.0, 7.6,  2.8, 14.6, 2.0),
+        (-16.0, 9.6,  2.4, 15.2, 2.2),
+        (16.0,  10.4, 2.4, 15.4, 2.4),
+        (24.0,  8.8,  2.8, 14.6, 2.0),
     ]
     for y, hw, z0, z1, ch in stations:
         ring = [
@@ -330,45 +330,154 @@ def build_keel_and_machinery(col: bpy.types.Collection, mats: dict[str, bpy.type
         core_sections.append(ring)
     make_loft("Hull_Core", core_sections, col, mats["slate"], bevel=0.18)
 
-    # Ventral recessed keel spine & cross-braces
-    make_box("Ventral_Keel_Plate", (0.0, 2.0, 0.7), (12.0, 42.0, 1.4), col, mats["slate"], bevel=0.15)
-    for y_brace in (-14.0, -4.0, 6.0, 16.0):
-        make_box(f"Ventral_Rib_{y_brace:+.0f}", (0.0, y_brace, 0.45), (14.5, 1.6, 0.9), col, mats["warm_grey"], bevel=0.1)
-    # Central ventral service hatches
-    for y_hatch in (-9.0, 1.0, 11.0):
-        make_box(f"Ventral_Hatch_{y_hatch:+.0f}", (0.0, y_hatch, 0.35), (5.5, 6.0, 0.7), col, mats["graphite"], bevel=0.08)
+    # 2. SCULPTED VENTRAL (BOTTOM) KEEL TRENCH — height variation, stepped spine, diagonal braces, hatches
+    # Tapered recessed keel trench floor (sits higher at Z=2.15 so outer armor skirts frame it cleanly)
+    trench_secs = [
+        [(-5.4, -18.5, 2.0), (5.4, -18.5, 2.0), (6.2, -18.5, 3.0), (-6.2, -18.5, 3.0)],
+        [(-6.6, -8.0,  2.0), (6.6, -8.0,  2.0), (7.4, -8.0,  3.0), (-7.4, -8.0,  3.0)],
+        [(-6.6, 12.0,  2.0), (6.6, 12.0,  2.0), (7.4, 12.0,  3.0), (-7.4, 12.0,  3.0)],
+        [(-5.0, 21.0,  2.1), (5.0, 21.0,  2.1), (5.8, 21.0,  3.0), (-5.8, 21.0,  3.0)],
+    ]
+    make_loft("Ventral_Trench_Floor", trench_secs, col, mats["graphite"], bevel=0.10)
 
-    # Aft mechanical waist connecting hull to quad engine pods
-    make_box("Aft_Engine_Spine", (0.0, -25.5, 8.8), (11.0, 16.0, 13.4), col, mats["slate"], bevel=0.2)
-    make_box("Stern_Central_Bulkhead", (0.0, -33.2, 8.8), (7.6, 4.5, 13.8), col, mats["graphite"], bevel=0.15)
-    # Horizontal & vertical mechanical ribs on stern spine
-    make_box("Stern_Cross_Bar", (0.0, -35.2, 8.8), (16.5, 1.4, 2.4), col, mats["slate"], bevel=0.1)
-    make_box("Stern_Vert_Pillar", (0.0, -35.2, 8.8), (2.6, 1.6, 14.2), col, mats["warm_grey"], bevel=0.1)
+    # Raised central longitudinal armored keel spine (steps down to Z=1.35)
+    make_box("Ventral_Central_Spine", (0.0, 1.5, 1.75), (4.6, 36.0, 0.9), col, mats["slate"], bevel=0.12)
+    # Segmented armored ventral service hatches along the central spine (proud at Z=1.15)
+    for idx, (yc, yl) in enumerate(((13.5, 6.2), (4.5, 7.6), (-4.5, 7.2), (-12.5, 5.2))):
+        make_box(f"Ventral_Hatch_{idx+1}", (0.0, yc, 1.40), (3.4, yl, 0.55), col, mats["warm_grey"], bevel=0.08)
+
+    # Transverse structural bulkhead ribs across the keel trench
+    for yb in (-16.5, -8.5, 9.5, 18.0):
+        make_box(f"Ventral_Bulkhead_{yb:+.0f}", (0.0, yb, 1.65), (12.8, 1.35, 0.95), col, mats["slate"], bevel=0.08)
+
+    # Heavy diagonal structural cross-braces angling from central spine to outer lower skirts (from ventral-study.png)
+    for side, sgn in (("Port", -1.0), ("Starboard", 1.0)):
+        # Forward & aft V-braces
+        make_rod(
+            f"Ventral_DiagBrace_Fwd_{side}",
+            (sgn * 2.2, 5.5, 1.55),
+            (sgn * 7.2, 9.5, 1.55),
+            0.55, 0.55, col, mats["warm_grey"], sides=6,
+        )
+        make_rod(
+            f"Ventral_DiagBrace_Aft_{side}",
+            (sgn * 2.2, -4.5, 1.55),
+            (sgn * 7.2, -8.5, 1.55),
+            0.55, 0.55, col, mats["warm_grey"], sides=6,
+        )
+        # Longitudinal side stringers inside the keel trench
+        make_box(f"Ventral_Stringer_{side}", (sgn * 5.2, 1.0, 1.75), (1.1, 32.0, 0.7), col, mats["slate"], bevel=0.06)
+        # Recessed mechanical radiator vent grilles & maintenance boxes in the outer pockets
+        for yv in (13.8, 0.5, -12.5):
+            make_box(f"Ventral_VentBox_{side}_{yv:+.0f}", (sgn * 5.2, yv, 1.55), (2.4, 3.6, 0.65), col, mats["graphite"], bevel=0.06)
+            for k in range(-2, 3):
+                make_box(
+                    f"Ventral_VentFin_{side}_{yv:+.0f}_{k+2}",
+                    (sgn * 5.2, yv + k * 0.55, 1.25),
+                    (1.9, 0.22, 0.25),
+                    col,
+                    mats["warm_grey"],
+                    bevel=0.02,
+                )
+        # Recessed warm amber ventral marker lights tucked along inner edge of lower armor skirt
+        for yl in (15.0, 0.5, -14.0):
+            make_box(
+                f"Ventral_Lamp_{side}_{yl:+.0f}",
+                (sgn * 7.0, yl, 1.55),
+                (0.75, 1.8, 0.35),
+                col,
+                mats["amber"],
+                bevel=0.03,
+            )
+
+    # 3. DETAILED AFT ENGINE CORE & STERN MECHANICAL SPINE (narrower for closer engines!)
+    make_box("Aft_Engine_Core", (0.0, -25.0, 8.8), (7.4, 17.5, 11.8), col, mats["slate"], bevel=0.18)
+    make_box("Stern_Central_Bulkhead", (0.0, -33.0, 8.8), (5.8, 4.2, 12.6), col, mats["graphite"], bevel=0.14)
+
+    # Raised aft armored tail cap peeking between the rear engine pods (matches dorsal & ventral studies)
+    tail_secs = [
+        [(-2.6, -30.5, 4.2), (2.6, -30.5, 4.2), (3.0, -30.5, 13.4), (-3.0, -30.5, 13.4)],
+        [(-2.0, -34.8, 4.8), (2.0, -34.8, 4.8), (2.3, -34.8, 12.8), (-2.3, -34.8, 12.8)],
+    ]
+    make_loft("Stern_Tail_Housing", tail_secs, col, mats["slate"], bevel=0.14)
+    make_box("Stern_Tail_Cap", (0.0, -35.2, 8.8), (2.8, 1.4, 4.8), col, mats["warm_grey"], bevel=0.12)
+
+    # Dorsal & ventral recessed radiator heat-sink bays between the engines (Y = -20 to -26)
+    for face, z_bay, z_fin in (("Dorsal", 14.5, 15.0), ("Ventral", 3.1, 2.6)):
+        make_box(f"Aft_Radiator_Well_{face}", (0.0, -23.0, z_bay), (5.2, 6.2, 0.9), col, mats["graphite"], bevel=0.06)
+        for i in range(-4, 5):
+            make_box(
+                f"Aft_Radiator_Fin_{face}_{i+4}",
+                (0.0, -23.0 + i * 0.62, z_fin),
+                (4.4, 0.28, 0.45),
+                col,
+                mats["warm_grey"],
+                bevel=0.02,
+            )
+
+    # Stern central structural cross-frame, vertical recessed vent ladder, and service hatch
+    make_box("Stern_Cross_Bar", (0.0, -34.8, 8.8), (11.4, 1.3, 2.1), col, mats["slate"], bevel=0.10)
+    make_box("Stern_Center_Hub", (0.0, -35.55, 8.8), (2.4, 1.1, 2.5), col, mats["warm_grey"], bevel=0.08)
+    make_box("Stern_Vert_Pillar", (0.0, -34.9, 8.8), (2.2, 1.2, 13.0), col, mats["graphite"], bevel=0.08)
+    for i in range(-6, 7):
+        if abs(i) <= 1:
+            continue
+        make_box(f"Stern_Ladder_Rung_{i+6}", (0.0, -35.55, 8.8 + i * 0.85), (1.5, 0.28, 0.30), col, mats["warm_grey"], bevel=0.02)
+    make_box("Stern_Lower_Hatch", (0.0, -35.55, 4.3), (2.2, 0.55, 2.2), col, mats["chalk"], bevel=0.08)
+
+    # Paired heavy coolant/fuel conduits curving from central spine into each of the 4 engine nacelles (from stern-study.png)
+    for side, sgn in (("Port", -1.0), ("Starboard", 1.0)):
+        for tier, tz, dz in (("Upper", 12.6, 1.0), ("Lower", 5.0, -1.0)):
+            # Vertical manifold pipe along stern spine
+            make_rod(
+                f"Stern_Pipe_Vert_{side}_{tier}",
+                (sgn * 2.1, -34.8, 8.8 + dz * 1.1),
+                (sgn * 2.1, -34.8, tz),
+                0.38, 0.38, col, mats["warm_grey"], sides=8,
+            )
+            # Horizontal feed pipe entering nacelle housing
+            make_rod(
+                f"Stern_Pipe_Horiz_{side}_{tier}",
+                (sgn * 2.1, -34.8, tz),
+                (sgn * 4.4, -34.2, tz),
+                0.38, 0.38, col, mats["warm_grey"], sides=8,
+            )
+        # Dorsal & ventral fore-aft engine feed pipes running from mid-hull to engine core
+        for face, pz in (("Dorsal", 14.9), ("Ventral", 2.7)):
+            make_rod(
+                f"Aft_Conduit_{face}_{side}",
+                (sgn * 2.2, -17.5, pz),
+                (sgn * 2.2, -31.5, pz),
+                0.36, 0.36, col, mats["warm_grey"], sides=8,
+            )
+
     # Stern amber service lights
-    for x_l, z_l in ((0.0, 15.1), (-2.2, 8.8), (2.2, 8.8), (0.0, 2.3)):
-        make_box(f"Stern_Lamp_{x_l:+.1f}_{z_l:.1f}", (x_l, -35.9, z_l), (1.3, 0.3, 0.45), col, mats["amber"], bevel=0.04)
+    for x_l, z_l in ((0.0, 14.8), (-2.1, 8.8), (2.1, 8.8), (0.0, 2.4)):
+        make_box(f"Stern_Lamp_{x_l:+.1f}_{z_l:.1f}", (x_l, -35.65, z_l), (1.1, 0.3, 0.42), col, mats["amber"], bevel=0.04)
 
-    # Recessed lower flank structural galleries & amber deck strips (both sides)
+    # 4. Recessed lower flank structural galleries & amber deck strips (both sides)
     for side, sgn in (("Port", -1.0), ("Starboard", 1.0)):
         make_box(
             f"Lower_Truss_{side}",
-            (sgn * 11.8, -6.5, 4.8),
-            (3.4, 25.0, 5.2),
+            (sgn * 10.6, -7.5, 4.9),
+            (3.4, 21.0, 4.6),
             col,
             mats["slate"],
             bevel=0.12,
         )
+        # Exposed structural diagonal truss ribs along lower recessed flank
+        for y_rib in (-15.5, -11.0, -6.5):
+            make_box(f"Lower_Truss_Rib_{side}_{y_rib:+.0f}", (sgn * 12.2, y_rib, 4.9), (0.6, 0.9, 4.4), col, mats["graphite"], bevel=0.05)
         # Amber viewport strips along lower recessed flank
         for y_l, z_l, w_l, x_l in (
-            (-13.5, 6.4, 3.2, 13.45),
-            (-13.5, 3.0, 2.4, 13.45),
-            (-1.5,  2.4, 3.0, 12.8),
-            (6.5,   2.2, 2.4, 11.4),
+            (-13.5, 6.2, 2.8, 12.25),
+            (-13.5, 3.2, 2.2, 12.25),
+            (-1.5,  2.5, 2.6, 11.4),
         ):
             make_box(
                 f"Flank_Lights_{side}_{y_l:+.0f}_{z_l:.1f}",
                 (sgn * x_l, y_l, z_l),
-                (0.45, w_l, 0.55),
+                (0.45, w_l, 0.50),
                 col,
                 mats["amber"],
                 bevel=0.03,
@@ -570,14 +679,54 @@ def build_hull_armor_side(
         div_sections = [list(reversed(r)) for r in div_sections]
     make_loft(f"Bow_Cheek_Divider_{side}", div_sections, col, mats["chalk"], bevel=0.14)
 
-    # 3. Single angled mid-hull lower armor shield (matches port-study.png; no protruding forward rectangle!)
-    skirt_pts = [(-6.5, 0.9), (3.0, 0.9), (5.8, 6.2), (-3.8, 6.2)]
-    x_in, x_out = (sgn * 11.6, sgn * 13.6) if sgn > 0 else (sgn * 13.6, sgn * 11.6)
+    # 3. Sculpted beveled ventral lower hull armor belt (frames the recessed keel trench, tapering cleanly fore & aft!)
+    # Matches ventral-study.png: broad ivory armor cheeks flanking the recessed dark keel, NOT a flat box!
+    v_skirt_stations = [
+        (-16.5, 6.4,  10.8, 12.2, 1.3, 4.6),
+        (-9.0,  7.4,  12.6, 14.0, 1.1, 5.2),
+        (3.0,   7.4,  12.8, 14.4, 1.0, 5.2),
+        (15.5,  6.8,  11.6, 13.2, 1.1, 4.2),
+        (22.5,  5.6,  9.6,  10.8, 1.6, 3.8),
+    ]
+    v_rings = []
+    for y, xin, xmid, xout, zb, zt in v_skirt_stations:
+        pts = [
+            (sgn * xin,  y, zb + 0.35),
+            (sgn * xmid, y, zb),
+            (sgn * xout, y, zt),
+            (sgn * xin,  y, zt + 0.2),
+        ]
+        if sgn < 0:
+            pts = list(reversed(pts))
+        v_rings.append(pts)
+    make_loft(f"Ventral_Armor_Skirt_{side}", v_rings, col, mats["chalk"], bevel=0.22)
+
+    # Recessed inspection hatch pocket on the aft ventral armor skirt (matches ventral-study.png)
+    make_box(f"Ventral_Skirt_Hatch_{side}", (sgn * 9.8, -10.0, 1.12), (2.2, 4.4, 0.35), col, mats["slate"], bevel=0.05)
+
+    # Single angled mid-hull lower side shield framing the recessed lower truss (matches port-study.png)
+    skirt_pts = [(-6.5, 1.1), (3.0, 1.1), (5.8, 6.2), (-3.8, 6.2)]
+    x_in, x_out = (sgn * 11.4, sgn * 13.4) if sgn > 0 else (sgn * 13.4, sgn * 11.4)
     make_extruded_poly_x(f"Lower_Skirt_Mid_{side}", skirt_pts, x_in, x_out, col, mats["chalk"], bevel=0.18)
 
-    # 4. Dorsal forward sensor/vent recessed blocks flanking centerline
-    make_box(f"Dorsal_Sensor_Fwd_{side}", (sgn * 6.2, 12.5, 16.4), (2.4, 9.5, 1.3), col, mats["slate"], bevel=0.12)
-    make_box(f"Dorsal_Deck_Plate_{side}", (sgn * 5.2, 4.5, 16.1), (4.8, 22.0, 0.9), col, mats["warm_grey"], bevel=0.14)
+    # 4. Stepped dorsal deck armoring & recessed mechanical channels (matches dorsal-study.png height variation!)
+    # Recessed dark conduit trench running alongside the central dorsal armor spine
+    make_box(f"Dorsal_Trench_Pipe_{side}", (sgn * 6.5, 9.5, 15.6), (0.8, 18.0, 0.8), col, mats["graphite"], bevel=0.06)
+    make_box(f"Dorsal_Sensor_Fwd_{side}", (sgn * 6.6, 11.5, 16.3), (2.2, 8.8, 1.25), col, mats["slate"], bevel=0.12)
+    make_box(f"Dorsal_Deck_Lamp_{side}", (sgn * 7.2, 16.5, 15.8), (0.9, 1.4, 0.35), col, mats["amber"], bevel=0.03)
+    # Aft dorsal shoulder armor plate & recessed maintenance bay behind the bridge
+    make_box(f"Dorsal_Aft_Deck_{side}", (sgn * 5.8, -14.2, 15.5), (3.4, 6.8, 0.85), col, mats["slate"], bevel=0.10)
+    make_box(f"Dorsal_Aft_Lamp_{side}", (sgn * 5.6, -15.5, 16.0), (1.2, 1.0, 0.30), col, mats["amber"], bevel=0.03)
+    # Central forward dorsal ivory armor spine (built once on Port pass to avoid duplicates)
+    if sgn < 0:
+        dorsal_spine_secs = [
+            [(-4.6, 1.5, 15.4),  (4.6, 1.5, 15.4),  (4.0, 1.5, 16.8),  (-4.0, 1.5, 16.8)],
+            [(-4.8, 10.5, 15.4), (4.8, 10.5, 15.4), (4.2, 10.5, 16.9), (-4.2, 10.5, 16.9)],
+            [(-4.4, 20.5, 15.4), (4.4, 20.5, 15.4), (3.8, 20.5, 16.6), (-3.8, 20.5, 16.6)],
+        ]
+        make_loft("Dorsal_Armor_Spine", dorsal_spine_secs, col, mats["chalk"], bevel=0.18)
+        make_box("Dorsal_Center_Hatch", (0.0, 6.2, 16.85), (2.8, 2.4, 0.55), col, mats["slate"], bevel=0.08)
+        make_box("Dorsal_Aft_Bridge_Deck", (0.0, -14.2, 16.5), (6.4, 6.5, 1.1), col, mats["chalk"], bevel=0.14)
 
 
 def build_propulsion_side(
@@ -586,13 +735,17 @@ def build_propulsion_side(
     col: bpy.types.Collection,
     mats: dict[str, bpy.types.Material],
 ) -> None:
-    """Build upper & lower stacked armored thruster nacelles for one side (2x2 quad-drive)."""
-    nx = sgn * 8.2
-    for tier, nz in (("Upper", 13.0), ("Lower", 4.6)):
-        # Armored ivory cowling sleeve (beveled octagonal box)
-        hw, hh, ch = 4.6, 3.6, 1.1
+    """Build tighter, detailed 2x2 quad-drive thruster nacelles matching stern, dorsal, and ventral orthographics."""
+    # Pulled closer together horizontally (X = ±6.7 vs previous ±8.2) so mid-hull armor shoulders overhang cleanly!
+    nx = sgn * 6.7
+    for tier, nz in (("Upper", 12.8), ("Lower", 4.8)):
+        # 1. Forward dark-navy nacelle mounting collar connecting into mid-hull waist
+        make_box(f"Nacelle_Mount_{side}_{tier}", (nx, -19.2, nz), (6.4, 3.8, 5.8), col, mats["slate"], bevel=0.18)
+
+        # 2. Main beveled ivory armor cowling sleeve (stepped octagonal shell)
+        hw, hh, ch = 3.85, 3.25, 0.95
         cowl_rings = []
-        for y, scale in ((-18.8, 0.92), (-21.0, 1.0), (-31.0, 1.0), (-32.4, 0.92)):
+        for y, scale in ((-19.6, 0.92), (-21.4, 1.0), (-30.6, 1.0), (-32.0, 0.93)):
             w, h, c = hw * scale, hh * scale, ch * scale
             ring = [
                 (nx - w + c, y, nz - h),
@@ -605,14 +758,30 @@ def build_propulsion_side(
                 (nx - w, y, nz - h + c),
             ]
             cowl_rings.append(ring)
-        make_loft(f"Nacelle_Cowl_{side}_{tier}", cowl_rings, col, mats["chalk"], bevel=0.20)
+        make_loft(f"Nacelle_Cowl_{side}_{tier}", cowl_rings, col, mats["chalk"], bevel=0.18)
 
-        # Dark Slate/Graphite octagonal thruster nozzle housing extending aft to Y = -37.5
+        # 3. Raised outboard side armor cheek fairing (matches the stepped outer nacelle shoulder in dorsal & ventral studies!)
+        cheek_secs = [
+            [(nx + sgn * 3.2, -20.5, nz - 1.9), (nx + sgn * 4.5, -20.5, nz - 1.5), (nx + sgn * 4.5, -20.5, nz + 1.5), (nx + sgn * 3.2, -20.5, nz + 1.9)],
+            [(nx + sgn * 3.2, -29.8, nz - 1.9), (nx + sgn * 4.5, -29.8, nz - 1.5), (nx + sgn * 4.5, -29.8, nz + 1.5), (nx + sgn * 3.2, -29.8, nz + 1.9)],
+        ]
+        if sgn < 0:
+            cheek_secs = [list(reversed(r)) for r in cheek_secs]
+        make_loft(f"Nacelle_OuterCheek_{side}_{tier}", cheek_secs, col, mats["chalk"], bevel=0.14)
+
+        # 4. Stepped top/bottom armored hatch clamp on each nacelle (visible on dorsal & ventral studies)
+        hz = nz + (3.25 if tier == "Upper" else -3.25)
+        make_box(f"Nacelle_Clamp_{side}_{tier}", (nx, -22.2, hz), (3.4, 3.2, 0.55), col, mats["warm_grey"], bevel=0.08)
+        make_box(f"Nacelle_StatusLamp_{side}_{tier}", (nx - sgn * 2.1, -29.5, hz), (1.2, 0.7, 0.30), col, mats["amber"], bevel=0.03)
+
+        # 5. Stepped octagonal thruster nozzle housing with recessed collar & radial cooling ribs
         noz_rings = []
         for y, w, h, c in (
-            (-31.8, 4.1, 3.2, 1.0),
-            (-36.4, 3.8, 2.9, 0.95),
-            (-37.5, 3.3, 2.5, 0.85),
+            (-31.5, 3.65, 3.05, 0.90),
+            (-33.4, 3.55, 2.95, 0.88),
+            (-33.8, 3.30, 2.75, 0.82),
+            (-36.6, 3.20, 2.65, 0.80),
+            (-37.5, 2.85, 2.35, 0.72),
         ):
             ring = [
                 (nx - w + c, y, nz - h),
@@ -625,15 +794,20 @@ def build_propulsion_side(
                 (nx - w, y, nz - h + c),
             ]
             noz_rings.append(ring)
-        make_loft(f"Nacelle_Nozzle_{side}_{tier}", noz_rings, col, mats["graphite"], bevel=0.14)
+        make_loft(f"Nacelle_Nozzle_{side}_{tier}", noz_rings, col, mats["graphite"], bevel=0.12)
 
-        # Glowing cyan horizontal exhaust louvers inside the nozzle
+        # Outer nozzle stiffening ribs (top, bottom, outer side)
+        make_box(f"Nozzle_Rib_Top_{side}_{tier}", (nx, -34.6, nz + 2.85), (1.1, 4.4, 0.45), col, mats["slate"], bevel=0.05)
+        make_box(f"Nozzle_Rib_Bot_{side}_{tier}", (nx, -34.6, nz - 2.85), (1.1, 4.4, 0.45), col, mats["slate"], bevel=0.05)
+        make_box(f"Nozzle_Rib_Out_{side}_{tier}", (nx + sgn * 3.35, -34.6, nz), (0.45, 4.4, 1.1), col, mats["slate"], bevel=0.05)
+
+        # 6. Glowing cyan horizontal exhaust louvers inside the recessed nozzle
         for i in range(-2, 3):
-            lz = nz + i * 0.72
+            lz = nz + i * 0.64
             make_box(
                 f"Exhaust_Louver_{side}_{tier}_{i+2}",
-                (nx, -37.45, lz),
-                (3.8, 0.35, 0.42),
+                (nx, -37.42, lz),
+                (3.2, 0.35, 0.36),
                 col,
                 mats["cyan"],
                 bevel=0.03,
@@ -828,11 +1002,12 @@ def setup_cameras_and_lighting(col: bpy.types.Collection) -> dict[str, tuple[bpy
         aim_at(lobj, (0.0, 0.0, 9.0))
         link_obj(lobj, col)
 
-    # Review cameras (matching Hotaru's camera suite)
+    # Review cameras (matching Hotaru's camera suite + Ventral underside view)
     cam_specs = {
         "Overview": ((-95.0, 105.0, 68.0), (0.0, 0.0, 9.0), 78.0, 1600, 1080, None),
         "Port":     ((-140.0, 0.0, 12.5),  (0.0, 0.0, 12.5), 86.0, 1774, 887,  "port-study.png"),
         "Plan":     ((0.0, 0.0, 140.0),    (0.0, 0.0, 0.0),  86.0, 1774, 887,  "dorsal-study.png"),
+        "Ventral":  ((0.0, 0.0, -140.0),   (0.0, 0.0, 0.0),  86.0, 1774, 887,  "ventral-study.png"),
         "Bow":      ((0.0, 140.0, 13.0),   (0.0, 0.0, 13.0), 42.0, 1400, 1050, "bow-study.png"),
         "Stern":    ((0.0, -140.0, 13.0),  (0.0, 0.0, 13.0), 42.0, 1400, 1050, "stern-study.png"),
         "Drives":   ((-88.0, -102.0, 64.0),(0.0, -2.0, 9.0), 78.0, 1600, 1080, None),
@@ -848,6 +1023,9 @@ def setup_cameras_and_lighting(col: bpy.types.Collection) -> dict[str, tuple[bpy
         if name == "Plan":
             # Bow to left (-X in screen), stern to right (+X in screen)
             cobj.rotation_euler = (0.0, 0.0, -math.pi / 2.0)
+        elif name == "Ventral":
+            # Looking straight up (+Z) with bow to left, stern to right (matching ventral-study.png)
+            cobj.rotation_euler = (math.pi, 0.0, -math.pi / 2.0)
         else:
             aim_at(cobj, target)
         if bg_file:
@@ -922,12 +1100,19 @@ def main() -> None:
         "Overview": "blockout-overview.png",
         "Port": "blockout-port.png",
         "Plan": "blockout-plan.png",
+        "Ventral": "blockout-ventral.png",
         "Bow": "blockout-bow.png",
         "Stern": "blockout-stern.png",
         "Drives": "blockout-drives.png",
     }
+    only = None
+    for arg in sys.argv:
+        if arg.startswith("--only="):
+            only = {x.strip() for x in arg.split("=", 1)[1].split(",") if x.strip()}
     scene = bpy.context.scene
     for cam_name, filename in render_map.items():
+        if only is not None and cam_name not in only:
+            continue
         cobj, w, h = cameras[cam_name]
         scene.camera = cobj
         scene.render.resolution_x = w
