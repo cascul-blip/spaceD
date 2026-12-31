@@ -1,5 +1,7 @@
 # Ship modeling pipeline
 
+**New chat** · [Ship production guide and prompts](ship-production.md) · [Resume Akizuki](akizuki/handoff.md)
+
 [Design index](../../README.md) · [Fleet gallery](../design/fleet-gallery.md) · [Ship roster](../design/fleet.md) · [New ship worksheet](ship-template.md) · [Hotaru example](hotaru/README.md)
 
 **Start with the approved painting. Resolve the silhouette in two views. Prove one assembly in detail before repeating it across the ship.** This is the workflow we used to take Hotaru from concept art to an animated Godot preview.
@@ -12,6 +14,9 @@ For a new ship, copy the [worksheet](ship-template.md) to `docs/models/<ship>/RE
 | Blockout | Six paired orthographic comparisons, two outline overlays and a matching three-quarter render | Whether the hull reads correctly from close up and at RTS scale |
 | First assembly | One close-up beside its reference, plus the whole ship | How thick, layered and mechanically dense the rest should be |
 | Motion, if applicable | One complete loop and close-ups of tight clearances | Whether the mechanism works through its whole travel |
+| Whole ship and optimization | Final six views, distance comparison, mesh audit and simplified copy | Which shapes, controls and clearances must survive |
+| UVs and normal bake | Layout checks, baked close-ups and reopened model | Whether coverage, tangent direction and isolation are sound |
+| Factory materials | One pilot, then related assemblies from both sides | Which clean finish and markings to repeat |
 | Engine preview | Same pose at four levels of detail in Godot | Which features must survive at each distance |
 
 ### Starting a new ship with Codex
@@ -118,6 +123,10 @@ For moving parts, establish pivot locations and clearance before finishing nearb
 Hotaru’s [harvesting preview](hotaru/harvest.mp4) uses 24 fps. Frame 193 repeats frame 1, so render frames 1–192 for eight seconds. The grille rotates aft and up under a fixed roof. The three hydraulic stages overlap throughout travel. The ore fragments and beam paths demonstrate timing. Gameplay still controls actual targeting and resource accounting.
 
 A useful regression came from two port hoses accidentally following the starboard controls. The original mesh-only check missed the moving curves. The [Blender check](../../art_source/scripts/check_harvest.py) now checks hose and fitting bounds against the intake width throughout the cycle. The [Godot viewer](../../game/inspect.gd) checks the exported harnesses too. Give each ship equivalent checks for its own risks, such as doors crossing launch lanes or turrets fouling nearby armor.
+
+### Prepare the production mesh and materials
+
+After the motion and exterior reviews, follow the [Akizuki production guide from step 6](ship-production.md#6-game-geometry). Preserve the master, simplify a separate copy, verify the UV layout, bake isolated parts and prove the clean materials on one assembly before repeating them. Record the current derivative in the worksheet before moving to export.
 
 ## 7. Export, verify and hand off
 

@@ -6,7 +6,7 @@ In this single-player 3D space RTS, you command the Hoshi no Tami fleet as it es
 
 ## Fleet models
 
-For a new vessel, follow the [ship modeling pipeline](docs/models/README.md) and copy the [ship worksheet](docs/models/ship-template.md).
+**Starting a new chat?** Use the [ship production guide and starter prompts](docs/models/ship-production.md) or [resume Akizuki](docs/models/akizuki/handoff.md). For another ship, copy the [worksheet](docs/models/ship-template.md). The [modeling pipeline](docs/models/README.md) includes the Hotaru and Godot examples.
 
 [Hotaru harvester](docs/models/hotaru/README.md) · [Tsubame fighter](docs/models/tsubame/README.md) · [Kagerō corvette](docs/models/kagero/README.md) · [Inazuma corvette](docs/models/inazuma/README.md) · [Akizuki frigate, twin drives and animated weapons](docs/models/akizuki/README.md) · [Akizuki geometry comparison](docs/models/akizuki/geometry.md) · [UV and normal bake](docs/models/akizuki/uv-bake.md) · [Turret B materials](docs/models/akizuki/turret-b-finish.md) · [Akizuki dorsal turrets](docs/models/akizuki/battery-pair.png)
 

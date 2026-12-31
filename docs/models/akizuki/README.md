@@ -1,5 +1,7 @@
 # FF-01 · Akizuki
 
+**New chat** · [Current file, protected decisions and next task](handoff.md) · [Reusable production guide](../ship-production.md)
+
 **Factory finish for A-01, B-02 and C-03** · [Packed Blender model](../../../art_source/akizuki_battery_factory.blend) · [Shared paint maps](../../../art_source/battery_factory)
 
 ![A-01 on the foredeck with B-02 raised behind it](battery-pair.png)

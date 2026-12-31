@@ -4,10 +4,16 @@ Copy this worksheet into the ship’s folder as `README.md`. Replace the prompts
 
 ## Start here
 
+- **Resume from** — [Exact input path and revision, latest painted derivative if different, next output path]
 - **Current review** — [Stage and link to the latest render]
 - **Last approved** — [Decision, date and commit or comparison]
 - **Preserve** — [Features that should stay fixed during the next edit]
+- **Known issues** — [Unresolved risks, explicitly deferred tasks and untested stages]
 - **Next step** — [One action and the evidence needed to review it]
+
+**Paste into a new chat**
+
+> Resume [ship] from [file] in this repository. Read this worksheet at [path] and section [number] of docs/models/ship-production.md. Work on [one task]. Preserve [decisions and files]. Save [new output], verify [checks], show [views] and refresh this handoff.
 
 ## Design brief
 
@@ -54,6 +60,10 @@ Link the evidence in each row. Keep approved and proposed choices distinct.
 | First assembly | Reference close-up, modeled close-up, whole ship | |
 | Remaining assemblies | Updated renders and measured length, beam and height | |
 | Motion | Clip, frame rate, loop endpoints, clearance checks | |
+| Whole ship | Final paired views, fleet-distance thumbnails, outstanding differences | |
+| Optimization | Source and game mesh counts, restored clearances, control comparison | |
+| UV and bake | Atlas, overlap checks, normal direction, close-ups before and after | |
+| Factory finish | Pilot, recognition marks, mirrored or inverted lettering, family rollout | |
 | Godot | Same pose at four detail levels, test output and viewer controls | |
 
 ### Adversarial visual review
@@ -71,6 +81,24 @@ Repeat at blockout and detailed assembly. Link the source and current render for
 
 - **Mechanical checks** — Record separate clearance and motion tests.
 - **Outcome** — Note the stop reason, outstanding issues and next decision.
+
+## Asset lineage
+
+Keep this table current so the next pass preserves earlier work. Link the commands in the last column. Specify whether the script edits its input or writes another file.
+
+| Stage | Source → saved output | Evidence, script and dependencies |
+|---|---|---|
+| Editable master | | |
+| Optimized copy | | |
+| UVs and baked normal | | |
+| Material pilot | | |
+| Latest painted assembly | | |
+
+- **Assembly controls** — [Parent chain, local axes, limits, attachment directions, recoil and critical frames]
+- **UVs** — [Layer names, atlas sizes, density, padding, overlap results and seam guide]
+- **Bake** — [Source pairing method, neutral fallback, tangent convention and packed file check]
+- **Paint** — [Texture paths, channel meanings, color spaces, material assignments and deferred wear]
+- **Changes to protect** — [Manual edits, approved departures from paintings and outputs a rebuild would replace]
 
 ## Reproduction and handoff
 
