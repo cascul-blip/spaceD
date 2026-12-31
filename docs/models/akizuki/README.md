@@ -1,10 +1,30 @@
 # FF-01 · Akizuki
 
-**Current review** — [Compare the first two views at 180 m](alignment.pdf). The [roster](../../design/fleet.md) establishes the Hoshi no Tami assault frigate’s length. The new paintings and proposed dimensions await review.
+**Current review** — [All eight paintings in one PDF](reference-set.pdf) · [Approved profile and plan at 180 m](alignment.pdf). The [roster](../../design/fleet.md) establishes the Hoshi no Tami assault frigate’s length. The five additional views await review before the Blender blockout.
 
 ![Akizuki with a wedge bow, stepped guns and twin drives](../../art/akizuki.png)
 
 Keep the low chisel bow, exposed lower guns and stepped silhouette from the [fleet painting](../../art/frigates.png). At tactical distance the two deck guns should read separately against the bridge. At close range preserve the black truss, amber windows, three gold stars and paired vermilion stripes.
+
+## Additional views
+
+| Bow | Stern |
+|---|---|
+| ![Two heavy gun bores below the beak](bow-study.png) | ![Two circular drives with cyan throats](stern-study.png) |
+
+**Bow gun spacing.** The bow shows 218 pixels between centers across an 800 pixel beam, about 9.5 m at 35 m wide. The underside shows about 85 pixels across a 1,706 pixel hull length, or 9.0 m. Start with X = ±4.5 m. Keep barrel diameter near 4 m using the approved profile. The larger rings in the bow view include the collars.
+
+![Ventral view of the paired bow guns, recessed second mount and keel](ventral-study.png)
+
+**Underside.** The second lower twin mount sits roughly 79 m aft of the tip. Check its forward line of fire past the heavy gun housing. The exposed bow barrels extend beyond the tapered armor in plan. Include their outlines in the overhead blockout even where the approved dorsal painting omits them.
+
+![Starboard profile with the bow facing right](starboard-study.png)
+
+**Starboard.** Mirror the port armor and markings. The bow faces right here. Keep both barrels at the same height and length. Use the port view for longitudinal placement.
+
+![Rear three-quarter view showing the bridge and drive transitions](aft-study.png)
+
+**Drive housings.** The aft painting brings the armor almost flush with the exhausts. Keep the approved 18 m exposed drive section and use this painting for the stepped armor, amber lights and concentric nozzle details. The stern suggests about 15.5 m between centers, close to the 15 m plan target.
 
 ## Reference alignment
 
@@ -39,7 +59,7 @@ Use one unit per meter. Set the origin halfway along the hull at the drive axis,
 
 ## Next review
 
-1. Confirm the silhouette and turret positions. Carry the agreed stations into starboard, ventral, bow and stern studies. Check the underside especially. The small flank gun visible in profile leaves the second ventral mount unresolved.
+1. Review the proposed gun spacing, recessed lower turret and drive housings. Use the approved port and dorsal pair for registration.
 2. Test the proposed battery of four twin medium mounts (two dorsal and two ventral), four twin light flank mounts and six point-defense mounts with simple placeholders. Confirm the count and firing arcs before detailing.
 3. Compare a gray blockout against both paintings and the three-quarter concept. Reopen the packed Blender file and check both endpoints.
 4. Detail turret B first. Test forward fire over A, elevation and recoil, then sweep the housing past the bridge. Record limits before duplicating the mechanism.
