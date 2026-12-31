@@ -2,6 +2,42 @@
 
 **New chat** · [Current file, protected decisions and next task](handoff.md) · [Reusable production guide](../ship-production.md)
 
+## Point-defense finish
+
+[Packed Blender model](../../../art_source/akizuki_pd_factory.blend) · [Starboard waist burst](pd-starboard-burst.png) · [Editable maps](../../../art_source/pd_factory/)
+
+| Before | Factory finish |
+|---|---|
+| ![Original forward PD shading](pd-fore-before.png) | ![Finished forward PD at rest](pd-fore-factory.png) |
+| [Port forward mid-burst before (frame 28)](pd-burst-before.png) | [Port forward mid-burst after (frame 28)](pd-burst-factory.png) |
+| ![Original forward PD during rotary burst](pd-burst-before.png) | ![Finished forward PD during rotary burst](pd-burst-factory.png) |
+| [Port aft mount at rest](pd-aft-factory.png) | [Starboard waist mid-burst (frame 31)](pd-starboard-burst.png) |
+| ![Finished aft PD at rest](pd-aft-factory.png) | ![Finished starboard waist PD during rotary burst](pd-starboard-burst.png) |
+
+All six rotary point-defense mounts (port and starboard: fore, waist and aft) share a pristine factory finish matching the main turrets, heavy bow cannons and flank autocannons. The paired ivory ceramic cheek shields carry subtle lower shading, recessed borders, corner fasteners, dark louvered vents and twin vermilion recognition slashes over the forward-top shoulder. The elevating cradle adds a pristine ivory sight hood with lift markings, dark optic bezel, machined lens rings and glowing amber optics. Each 3-barrel rotary cluster uses dark burnished steel barrels with machined muzzle crowns, notched clamp rings and a vermilion band around the forward clamp. Geometry, motion and all earlier weapon materials remain unchanged, with no weathering.
+
+All 24 point-defense meshes share one material (`Akizuki | Point defense • rotary mounts`). The **PD Finish** UV layer uses 4,152 islands with seven pixels of padding on a 4K atlas. The [albedo](../../../art_source/pd_factory/albedo.png), [surface channels](../../../art_source/pd_factory/height_roughness_metallic.png) and [amber mask](../../../art_source/pd_factory/amber.png) follow the same channel layout as the earlier weapon passes. The original **Akizuki** UV0 layer and packed 8K normal remain in use.
+
+<details>
+<summary>Rebuild and check the point-defense finish</summary>
+
+Run from the repository root with the [material study dependencies](turret-b-finish.md#rebuild-and-review). The first command writes the point-defense derivative and its maps on top of `akizuki_autocannon_factory.blend`. The review commands render the comparison stills above, verify geometry, UVs, unrelated materials and packed battery/heavy/autocannon texture hashes, and export the UV triangles for the overlap check.
+
+```bash
+scripts=art_source/scripts
+source_model=art_source/akizuki_autocannon_factory.blend
+model=art_source/akizuki_pd_factory.blend
+OPENBLAS_NUM_THREADS=1 blender -b "$source_model" --python-exit-code 1 -P "$scripts/paint_pd.py"
+blender -b "$source_model" --python-exit-code 1 -P "$scripts/review_pd.py" -- before
+blender -b "$model" --python-exit-code 1 -P "$scripts/check_akizuki_game.py"
+blender -b "$model" --python-exit-code 1 -P "$scripts/review_pd.py"
+python3 "$scripts/check_akizuki_uv.py" --pd
+```
+
+The reopened derivative matched the autocannon factory source on geometry, parents, transforms, original UVs, other material assignments and all battery, heavy and autocannon texture hashes. All 101 controls matched the editable master across all 121 frames. All 21,840 point-defense triangles passed the paint UV checks with zero overlaps or flipped faces.
+
+</details>
+
 ## Flank autocannon finish
 
 [Packed Blender model](../../../art_source/akizuki_autocannon_factory.blend) · [Aft mount at rest](autocannons-aft-factory.png) · [Editable maps](../../../art_source/autocannon_factory/)

@@ -13,6 +13,8 @@ elif "--heavy" in sys.argv:
     file, count = "/tmp/heavy_uv.npy", 10328
 elif "--autocannons" in sys.argv:
     file, count = "/tmp/autocannons_uv.npy", 10368
+elif "--pd" in sys.argv:
+    file, count = "/tmp/pd_uv.npy", 21840
 t = np.load(file).astype(float)
 assert len(t) == count and t.min() > 0 and t.max() < 1
 a, b, c = t.transpose(1, 0, 2)
