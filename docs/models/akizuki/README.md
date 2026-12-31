@@ -1,6 +1,6 @@
 # FF-01 · Akizuki
 
-**Current review** — [Command superstructure](tower.png) · [Bridge close-up](bridge.png) · [Sensor masts](masts.png) · [Full ship](tower-overview.png) · [Blender master](../../../art_source/akizuki.blend)
+**Current review** — [Mast light close-up](beacon.png) · [Command superstructure](tower.png) · [Bridge close-up](bridge.png) · [Sensor masts](masts.png) · [Full ship](tower-overview.png) · [Blender master](../../../art_source/akizuki.blend)
 
 ## Command superstructure
 
@@ -19,7 +19,13 @@ The lower gallery has 26 amber panes. The upper gallery has 16. Both sit behind 
 | Dorsal | [Plan](tower-plan.png) | [Painting](dorsal-study.png) | The two waist pedestals stay centered on the flat shoulder platforms. |
 | Ventral | [Underside](tower-ventral.png) | [Painting](ventral-study.png) | The underside and ventral turret remain unchanged. |
 
-The first head-on render showed Turret B masking the lower windows. Raising both galleries 1.16 m restored the sight line. The independent reviewer checked all six views and confirmed the revised bow clearance. The original mast tips remain 7.4 m apart at station 154 m. The beacons reach Z = 43.72 m. The tower keeps the ship’s overall dimensions and the existing weapon controls.
+The first head-on render showed Turret B masking the lower windows. Raising both galleries 1.16 m restored the sight line. The independent reviewer checked all six views and confirmed the revised bow clearance. The mast axes remain 7.4 m apart at station 154 m. The caps reach Z = 43.72 m. The tower keeps the ship’s overall dimensions and the existing weapon controls.
+
+### Sensor mast lights
+
+![Caged amber beacon with four ribs, two hoops and a stepped cap](beacon.png)
+
+Each mast tapers into a metal socket around a steady amber diffuser. Four slim ribs connect the socket to the end cap. Two guard rings wrap the ribs and leave the light visible from the sides. The beacons use a separate emissive material so their brightness can be adjusted independently of the bridge windows. Select the Beacon detail camera and press Ctrl + Numpad 0 for a close-up.
 
 **Point-defense review** — [Point-defense animation](point-defense.mp4) · [Blender master](../../../art_source/akizuki.blend) · [Midship close-up](pd-waist.png) · [Aft close-up](pd-aft.png)
 
@@ -286,7 +292,7 @@ The autocannon check verifies eight muzzle positions, 24 recoil peaks, loop clos
 
 The waist check requires all four corners of each pedestal plus a 0.25 m margin to sit on the flat shoulder. The point-defense check also covers deck contact, five sight lines per muzzle, moving parts against the surrounding ship, tracking speed and loop closure. It samples 121 frames, 252 additional aiming poses and 1,300 combinations of Turret A headings and forward mount elevations at the broadside stops. The axle intentionally seats in the fork. The final check reproduces the known sight-line conflict.
 
-The bridge check follows mesh contacts from hull surfaces through the tower so a floating assembly cannot pass by touching only its own fittings. It also checks both mast axes and tip heights, the lit pane count, B’s roof clearance and the waist mounts at rest. The weapon checks above cover their sampled motion.
+The bridge check follows mesh contacts from hull surfaces through the tower so a floating assembly cannot pass by touching only its own fittings. It also checks both mast axes and cap heights, rib connections and lens clearance, the lit pane count, B’s roof clearance and the waist mounts at rest. The weapon checks above cover their sampled motion.
 
 To refresh the bridge views from the current master, run this command from the repository root.
 

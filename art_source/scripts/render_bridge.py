@@ -19,6 +19,7 @@ def render(camera, file, w, h, samples):
 
 preview = "preview" in sys.argv
 for camera, file in [
+    ("Beacon detail", "beacon"),
     ("Command tower", "tower"),
     ("Bridge", "bridge"),
     ("Sensor masts", "masts"),

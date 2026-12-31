@@ -104,6 +104,101 @@ def shaft(name, a, b, profile, n=32):
         obj.data.materials.append(materials[c])
     for face in obj.data.polygons:
         face.material_index = min(face.vertices) // n
+    return obj
+
+
+# The diffuser has its own material so beacon brightness never changes the bridge windows.
+lens = materials[amber].copy()
+lens.name = "Amber beacon glass"
+shader = lens.node_tree.nodes.get("Principled BSDF")
+shader.inputs["Emission Strength"].default_value = 4.2
+facing = lens.node_tree.nodes.new("ShaderNodeLayerWeight")
+tint = lens.node_tree.nodes.new("ShaderNodeValToRGB")
+tint.color_ramp.elements[0].color = (1, 0.52, 0.105, 1)
+tint.color_ramp.elements[1].color = (1, 0.132, 0.009, 1)
+lens.node_tree.links.new(facing.outputs["Facing"], tint.inputs["Fac"])
+lens.node_tree.links.new(tint.outputs["Color"], shader.inputs["Emission Color"])
+
+
+def lantern(end, axis):
+    # Axial distances measured from the former spherical tip center.
+    def along(distance):
+        return end + axis * distance
+
+    shaft(
+        "Lamp socket",
+        end,
+        end + axis,
+        [
+            (-1.66, 0.342, steel),
+            (-1.51, 0.342, blued),
+            (-1.46, 0.377, steel),
+            (-1.29, 0.48, dark),
+            (-1.17, 0.48, edge),
+            (-1.134, 0.45, blued),
+            (-1.08, 0.45, dark),
+        ],
+        48,
+    )
+    glass = shaft(
+        "Beacon",
+        end,
+        end + axis,
+        [
+            (-1.102, 0.306, amber),
+            (-1.056, 0.327, amber),
+            (0.224, 0.327, amber),
+            (0.264, 0.306, amber),
+        ],
+        64,
+    )
+    for slot in glass.material_slots:
+        slot.material = lens
+    for face in glass.data.polygons:
+        face.use_smooth = True
+    shaft(
+        "Lamp cap",
+        end,
+        end + axis,
+        [
+            (0.24, 0.455, blued),
+            (0.295, 0.485, dark),
+            (0.526, 0.485, steel),
+            (0.575, 0.44, blued),
+            (0.575, 0.345, steel),
+            (0.563, 0.318, dark),
+        ],
+        64,
+    )
+    across = Vector((1, 0, 0))
+    other = axis.cross(across)
+    for i in range(4):
+        ang = pi / 4 + i * pi / 2
+        offset = 0.409 * (across * cos(ang) + other * sin(ang))
+        shaft(
+            "Guard rib",
+            along(-1.11) + offset,
+            along(0.268) + offset,
+            [(0, 0.041, steel), (1, 0.041, steel)],
+            16,
+        )
+    # Hollow bands encircle the ribs without cutting through the diffuser.
+    for position in (-0.849, 0.011):
+        hoop = turn(
+            "Guard hoop",
+            None,
+            [
+                (0.034, 0.377, dark),
+                (0.034, 0.459, steel),
+                (0.024, 0.466, blued),
+                (-0.024, 0.466, steel),
+                (-0.034, 0.459, dark),
+                (-0.034, 0.377, dark),
+            ],
+            48,
+        )
+        hoop.location = along(position)
+        hoop.rotation_euler = Vector((0, 1, 0)).rotation_difference(axis).to_euler()
 
 
 # Taper the foot of the bridge away from the two side platforms.
@@ -411,21 +506,11 @@ for side in (-1, 1):
             (0.33, 0.91, dark),
             (0.342, 0.66, blued),
             (0.359, 0.54, steel),
-            (0.982, 0.29, dark),
-            (1, 0.35, edge),
+            (0.944, 0.302, dark),
+            (0.95, 0.35, edge),
         ],
     )
-    bpy.ops.mesh.primitive_uv_sphere_add(
-        segments=24, ring_count=12, radius=0.72, location=end
-    )
-    o = bpy.context.object
-    for c in list(o.users_collection):
-        c.objects.unlink(o)
-    group.objects.link(o)
-    o.name = "Beacon"
-    o.data.materials.append(materials[amber])
-    for f in o.data.polygons:
-        f.use_smooth = True
+    lantern(end, (end - a).normalized())
 
 deck(
     "Signal hatch",
@@ -455,6 +540,7 @@ for side in [-1, 1]:
         )
     box("Aft marker", side * 1.25, 143.05, 13.92, 1.91, 0.19, 0.37, amber)
 for title, target, offset, scale in [
+    ("Beacon detail", p(3.7, 153.64, 42.61), (12, 2, 8), 4.6),
     ("Bridge", p(0, 118, 21.8), (-63, 53, 25), 62),
     ("Command tower", p(0, 122, 25.3), (-62, 42, 19), 86),
     ("Sensor masts", p(0, 137, 25), (39, -62, 23), 64),

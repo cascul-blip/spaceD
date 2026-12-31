@@ -27,12 +27,36 @@ def pair(label):
     return parts
 
 
-for sign, (shaft, tip) in zip((-1, 1), zip(pair("Sensor mast"), pair("Beacon"))):
-    assert (tip.location - Vector((sign * 3.7, -64, 43))).length < 0.001
-    assert (shaft.location - tip.location).cross(Vector((0, -21, 23))).length < 0.002
+axis = Vector((0, -21, 23)).normalized()
+lamps = zip(pair("Sensor mast"), pair("Beacon"), pair("Lamp socket"), pair("Lamp cap"))
+for sign, (shaft, glass, socket, cap) in zip((-1, 1), lamps):
+    center = Vector((sign * 3.7, -64, 43))
+    for part in (shaft, glass, cap, socket):
+        assert (part.location - center).cross(axis).length < 0.001, part.name
     assert (
-        abs(max((tip.matrix_world @ v.co).z for v in tip.data.vertices) - 43.72) < 0.001
+        abs(
+            max(
+                (cap.matrix_world @ v.co).z for v in cap.evaluated_get(dg).data.vertices
+            )
+            - 43.72
+        )
+        < 0.001
     )
+    assert glass.data.materials[0].name == "Amber beacon glass"
+    ribs = [
+        o for o in tower if o.name.startswith("Guard rib") and o.location.x * sign > 0
+    ]
+    hoops = [
+        o for o in tower if o.name.startswith("Guard hoop") and o.location.x * sign > 0
+    ]
+    assert len(ribs) == 4 and len(hoops) == 2
+    assert surface(socket).overlap(surface(shaft))
+    for rib in ribs:
+        for support in (socket, cap, *hoops):
+            assert surface(rib).overlap(surface(support)), (rib.name, support.name)
+    for part in ribs + hoops:
+        assert not surface(part).overlap(surface(glass)), part.name
+print("Both mast cages seated, eight ribs secured and lenses clear")
 for level, count in [("Lower", 26), ("Upper", 16)]:
     lit = [
         o
