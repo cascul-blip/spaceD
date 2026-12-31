@@ -1,12 +1,33 @@
 # FF-01 · Akizuki
 
-**Current review** — [Mast light close-up](beacon.png) · [Command superstructure](tower.png) · [Bridge close-up](bridge.png) · [Sensor masts](masts.png) · [Full ship](tower-overview.png) · [Blender master](../../../art_source/akizuki.blend)
+**Current review** — [Twin engines](drives.png) · [Nozzle detail](nozzle.png) · [Engine profile](jackets.png) · [Full ship](drive-overview.png) · [Blender master](../../../art_source/akizuki.blend)
+
+## Twin engines and exhausts
+
+![The two stepped engine housings and recessed cyan exhaust rings](drives.png)
+
+Press Numpad 0 for the Twin engines camera. Select Nozzle or Engine profile in the Outliner and press Ctrl + Numpad 0 for a closer inspection. In the Twin drives collection, each port mesh shares its data with its starboard counterpart. Edit Mode changes both meshes together.
+
+The engine axes remain 15 m apart. The side paintings set the exposed length of 18 m from the stern armor to the exit plane. The [aft painting](aft-study.png) guides the stepped housings and amber markers. Each nozzle has 24 heat tiles around the lip, 32 radial vanes and a ring of 24 cyan cells recessed 4.39 m from the rim. The center opens into a dark chamber.
+
+The lights are steady. Port exhaust and Starboard exhaust are attachment points for future thrust effects at X = ±7.5 m, Y = −90 m, Z = 0 m. Local −Y points aft.
+
+| View | Model | Reference |
+|---|---|---|
+| Port | [Profile](drive-port.png) | [Painting](port-study.png) |
+| Starboard | [Profile](drive-starboard.png) | [Painting](starboard-study.png) |
+| Stern | [Exhausts](drive-stern.png) | [Painting](stern-study.png) |
+| Bow | [Forward](drive-bow.png) | [Painting](bow-study.png) |
+| Dorsal | [Plan](drive-plan.png) | [Painting](dorsal-study.png) |
+| Ventral | [Underside](drive-ventral.png) | [Painting](ventral-study.png) |
 
 ## Command superstructure
 
+[Mast light close-up](beacon.png) · [Bridge close-up](bridge.png) · [Sensor masts](masts.png) · [Full ship](tower-overview.png)
+
 ![Two stepped bridge decks and paired sensor masts above the waist platforms](tower.png)
 
-Press Numpad 0 for the Command tower camera. To inspect the window frames or the rear assemblies, select Bridge or Sensor masts in the Outliner and press Ctrl + Numpad 0. The tower is stationary. Play frames 1–120 to compare the weapon motion against the bridge.
+Select Command tower and press Ctrl + Numpad 0 for the tower view. To inspect the window frames or the rear assemblies, select Bridge or Sensor masts in the Outliner and press Ctrl + Numpad 0. The tower is stationary. Play frames 1–120 to compare the weapon motion against the bridge.
 
 The lower gallery has 26 amber panes. The upper gallery has 16. Both sit behind dark frames under stepped ivory visors. Side panels carry intake louvers, status lights and service covers. The roof carries two access hatches and the communications module. A vented housing sits between the rear mast supports.
 
@@ -283,7 +304,7 @@ The reopened master passed the length and beam checks, bow gun profile compariso
 Run from the repository root with Blender 4.3.2. This checks the existing file without saving changes.
 
 ```sh
-blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py -P art_source/scripts/check_turret_b.py -P art_source/scripts/check_bow_cannons.py -P art_source/scripts/check_autocannons.py -P art_source/scripts/check_pd.py -P art_source/scripts/check_bridge.py
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py -P art_source/scripts/check_turret_b.py -P art_source/scripts/check_bow_cannons.py -P art_source/scripts/check_autocannons.py -P art_source/scripts/check_pd.py -P art_source/scripts/check_bridge.py -P art_source/scripts/check_drives.py
 ```
 
 The heavy battery check samples 121 frames including loop closure. It checks recoil peaks, muzzle positions, five rays through each bore and moving barrels against the forward hull and fixed housings.
@@ -294,7 +315,15 @@ The waist check requires all four corners of each pedestal plus a 0.25 m margin 
 
 The bridge check follows mesh contacts from hull surfaces through the tower so a floating assembly cannot pass by touching only its own fittings. It also checks both mast axes and cap heights, rib connections and lens clearance, the lit pane count, B’s roof clearance and the waist mounts at rest. The weapon checks above cover their sampled motion.
 
-To refresh the bridge views from the current master, run this command from the repository root.
+The drive check follows mesh contacts from the shields to each engine component, verifies separation and exit planes, then casts 24 rays into each chamber and 24 onto each cyan ring.
+
+To render the current engines and ship views, run this command from the repository root.
+
+```sh
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/render_drives.py
+```
+
+To reproduce the bridge views, use the archived tower master at 62330c1.
 
 ```sh
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/render_bridge.py
@@ -335,7 +364,7 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/r
 ffmpeg -y -framerate 24 -start_number 1 -i /tmp/ak-pair-%03d.png -frames:v 120 -vf 'hqdn3d=4:3:5:4' -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart docs/models/akizuki/dorsal-pair.mp4
 ```
 
-**Full rebuild only.** The following rebuild overwrites the editable master, blockout renders and comparison PDFs. Install B, A, C, the heavy cannons, autocannons, point defense and the command tower in that order. Each installation expects its original placeholder. Save manual edits separately first. The overlay step uses Python with Shapely and ReportLab to project the evaluated faces from the intermediate akizuki-mesh.json file.
+**Full rebuild only.** The following rebuild overwrites the editable master, blockout renders and comparison PDFs. Install B, A, C, the heavy cannons, autocannons, point defense, the command tower and the twin drives in that order. Each installation expects its original placeholder. Save manual edits separately first. The overlay step uses Python with Shapely and ReportLab to project the evaluated faces from the intermediate akizuki-mesh.json file.
 
 ```sh
 blender -b --python-exit-code 1 -P art_source/scripts/build_akizuki.py
@@ -349,6 +378,7 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/b
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/autocannons.py
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/point_defense.py
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/command_tower.py
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/drives.py
 ```
 
-**Next review** — Inspect the bridge proportions and mast bases before detailing the twin drives. Godot export and fleet testing follow later in the [pipeline](../README.md).
+**Next review** — Review the engine jackets and exhaust depth before detailing the surrounding stern armor. Godot export and fleet testing follow later in the [pipeline](../README.md).
