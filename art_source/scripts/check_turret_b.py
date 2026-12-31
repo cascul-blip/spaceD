@@ -1,4 +1,4 @@
-"""Check detailed dorsal mounts and their fire paths on the reopened master."""
+"""Check detailed medium mounts and their fire paths on the reopened master."""
 
 from math import radians, sin, cos
 import bpy
@@ -24,7 +24,8 @@ def tree(o):
     return BVHTree.FromPolygons([mat @ p for p in v], f)
 
 
-mounts = ["B"] if "A socket" not in sc.objects else ["A", "B"]
+mounts = [name for name in "ABC" if name + " socket" in sc.objects]
+assert "B" in mounts, "Expected at least the detailed B assembly"
 
 
 def controls(name):
@@ -58,12 +59,14 @@ def require_clear(muzzle, pose):
 def test_mount(name):
     sc.frame_set(1)
     yaw, pitch, left, right, port, starboard = controls(name)
+    sign = -1 if name == "C" else 1
+    assert port.matrix_world.translation.x < 0 < starboard.matrix_world.translation.x
     slides = [left, right]
     muzzles = [port, starboard]
     moving = set(yaw.children_recursive) & parts.keys()
     adjacent = set()
     for other in mounts:
-        if other != name:
+        if other != name and (other == "C") == (name == "C"):
             adjacent.update(set(controls(other)[0].children_recursive) & parts.keys())
     # Use current transforms for the other moving turret, even during recoil.
     fixed = {
@@ -71,7 +74,8 @@ def test_mount(name):
         for o in parts.keys() - moving - adjacent
         if o.parent != sc.objects[name + " socket"]
         and any(
-            (o.matrix_world @ Vector(v)).z > yaw.matrix_world.translation.z + 0.65
+            sign * ((o.matrix_world @ Vector(v)).z - yaw.matrix_world.translation.z)
+            > 0.65
             for v in o.bound_box
         )
     }
@@ -96,7 +100,7 @@ def test_mount(name):
         return [o.matrix_world.copy() for o in (yaw, pitch, *muzzles)]
 
     start = matrices()
-    peaks = {44: 0, 60: 1} if name == "B" else {36: 1, 52: 0}
+    peaks = {"A": {36: 1, 52: 0}, "B": {44: 0, 60: 1}, "C": {40: 0, 56: 1}}[name]
     for f in range(1, 122):
         sc.frame_set(f)
         check(f)
@@ -114,15 +118,23 @@ def test_mount(name):
             bpy.context.view_layer.update()
             expected = Vector(
                 (
-                    -sin(radians(a)) * cos(radians(e)),
+                    -sign * sin(radians(a)) * cos(radians(e)),
                     cos(radians(a)) * cos(radians(e)),
-                    sin(radians(e)),
+                    sign * sin(radians(e)),
                 )
             )
             assert (
                 port.matrix_world.to_3x3() @ Vector((0, 1, 0)) - expected
             ).length < 0.0001, (a, e)
             check((a, e))
+            if name == "C":
+                # C retracts toward the keel when depressed. Test both slides at maximum travel.
+                for slide in slides:
+                    slide.location.y = -1.27
+                    bpy.context.view_layer.update()
+                    check((a, e, slide.name))
+                    slide.location.y = 0
+                    bpy.context.view_layer.update()
     sc.frame_set(1)
     print(
         name, "passed 121 frames, loop closure, alternating recoil and 84 aiming poses"

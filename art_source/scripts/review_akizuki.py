@@ -96,8 +96,20 @@ for station in range(1, 30):
         ray = sc.ray_cast(deps, Vector((-20, y, z)), Vector((1, 0, 0)), distance=40)
         assert not ray[0], (station, z, ray[4])
 # Conservative bound across the complete width ahead of the turret.
+if "C socket" in sc.objects:
+    socket = sc.objects["C socket"].matrix_world.translation
+    assert (socket - Vector((0, 11, -20))).length < 0.001
+    assert abs(min(z for x, y, z in faces["Ventral socket"][0]) - socket.z) < 0.001
+    for side, x in [("Port", -1.75), ("Starboard", 1.75)]:
+        tip = sc.objects["C muzzle " + side].matrix_world.translation
+        assert (tip - Vector((x, 31.4, -23.9))).length < 0.001
 ahead = [z for x, y, z in points if y > 32]
-barrel = [z for n, (vs, _) in faces.items() if n.startswith("C tube") for x, y, z in vs]
+barrel = [
+    z
+    for n, (vs, _) in faces.items()
+    if n.startswith(("C tube", "C Barrel collar"))
+    for x, y, z in vs
+]
 gap = min(ahead) - max(barrel)
 print("C forward vertical clearance", gap)
 assert gap > 2
