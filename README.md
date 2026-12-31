@@ -10,7 +10,7 @@ For a new vessel, follow the [ship modeling pipeline](docs/models/README.md) and
 
 [Hotaru harvester](docs/models/hotaru/README.md) · [Tsubame fighter](docs/models/tsubame/README.md) · [Kagerō corvette](docs/models/kagero/README.md)
 
-Import [game/project.godot](game/project.godot) in Godot 4 and press F5. The viewer opens on Hotaru. Press T for Tsubame or H for Hotaru. Drag to orbit, scroll to zoom and press 1–4 for detail levels. Press A to pause or resume harvesting independently of camera spin.
+Import [game/project.godot](game/project.godot) in Godot 4 and press F5. The viewer opens on Hotaru. Press T for Tsubame, H for Hotaru or K for Kagerō. Drag to orbit, scroll to zoom and press 1–4 for detail levels. Press A to pause or resume harvesting independently of camera spin.
 
 ## Game design document v0.24
 

@@ -12,7 +12,14 @@ const HARVESTERS = [
     preload("res://assets/hotaru/harvester_2.glb"),
     preload("res://assets/hotaru/harvester_3.glb")
 ]
-var hotaru := true
+const CORVETTES = [
+    preload("res://assets/kagero/corvette_0.glb"),
+    preload("res://assets/kagero/corvette_1.glb"),
+    preload("res://assets/kagero/corvette_2.glb"),
+    preload("res://assets/kagero/corvette_3.glb")
+]
+enum ShipKind { HOTARU, TSUBAME, KAGERO }
+var current_ship := ShipKind.HOTARU
 var player: AnimationPlayer
 var paused := false
 var camera := Camera3D.new()
@@ -21,6 +28,16 @@ var ship: Node3D
 var yaw := -0.86
 var pitch := 0.56
 var spin := true
+
+
+func _default_camera_size() -> float:
+    match current_ship:
+        ShipKind.HOTARU:
+            return 57.0
+        ShipKind.KAGERO:
+            return 68.0
+        _:
+            return 19.0
 
 
 func _ready() -> void:
@@ -32,7 +49,7 @@ func _ready() -> void:
     env.ambient_light_energy = 0.48
     camera.environment = env
     camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-    camera.size = 57 if hotaru else 19
+    camera.size = _default_camera_size()
     add_child(camera)
     add_sun(Vector3(-48, -40, 0), Color("fff3dd"), 1.45)
     add_sun(Vector3(-20, 145, 0), Color("91cfff"), 1.1)
@@ -44,7 +61,7 @@ func _ready() -> void:
     add_child(controls)
     controls.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
     controls.position = Vector2(32, 750)
-    controls.text = "H  Hotaru     T  Tsubame     /     Drag  Orbit     Wheel  Zoom     /     Space  Spin     A  Harvest     1–4  Detail     R  Reset"
+    controls.text = "H  Hotaru     T  Tsubame     K  Kagerō     /     Drag  Orbit     Wheel  Zoom     /     Space  Spin     A  Harvest     1–4  Detail     R  Reset"
     controls.modulate = Color("96cddd")
     show_model(0)
     if "--verify" in OS.get_cmdline_user_args():
@@ -68,9 +85,21 @@ func show_model(level: int, restart := false) -> void:
     player = null
     if ship:
         ship.free()
-    ship = (HARVESTERS if hotaru else MODELS)[level].instantiate()
+    var roster: Array
+    var title: String
+    match current_ship:
+        ShipKind.HOTARU:
+            roster = HARVESTERS
+            title = "HAR-01    /    HOTARU"
+        ShipKind.KAGERO:
+            roster = CORVETTES
+            title = "CV-01    /    KAGERŌ"
+        _:
+            roster = MODELS
+            title = "FTR-01    /    TSUBAME"
+    ship = roster[level].instantiate()
     add_child(ship)
-    if hotaru:
+    if current_ship == ShipKind.HOTARU:
         player = ship.find_child("AnimationPlayer") as AnimationPlayer
         if not player or not player.has_animation("Scene"):
             push_error("Missing Hotaru harvesting animation")
@@ -80,7 +109,6 @@ func show_model(level: int, restart := false) -> void:
         player.play("Scene")
         player.seek(time, true)
         player.speed_scale = 0.0 if paused else 1.0
-    var title := "HAR-01    /    HOTARU" if hotaru else "FTR-01    /    TSUBAME"
     caption.text = title + "      •      LOD %d" % level
 
 
@@ -100,7 +128,7 @@ func _unhandled_input(event: InputEvent) -> void:
         if event.button_index == MOUSE_BUTTON_WHEEL_UP:
             camera.size = maxf(3, camera.size / 1.1)
         if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-            camera.size = minf(120, camera.size * 1.1)
+            camera.size = minf(140, camera.size * 1.1)
     if event is InputEventKey and event.pressed and not event.echo:
         match event.keycode:
             KEY_A:
@@ -111,17 +139,21 @@ func _unhandled_input(event: InputEvent) -> void:
                 spin = not spin
             KEY_1, KEY_2, KEY_3, KEY_4:
                 show_model(event.keycode - KEY_1)
-            KEY_H, KEY_T, KEY_R:
-                if event.keycode != KEY_R:
-                    hotaru = event.keycode == KEY_H
+            KEY_H, KEY_T, KEY_K, KEY_R:
+                if event.keycode == KEY_H:
+                    current_ship = ShipKind.HOTARU
+                elif event.keycode == KEY_T:
+                    current_ship = ShipKind.TSUBAME
+                elif event.keycode == KEY_K:
+                    current_ship = ShipKind.KAGERO
                 yaw = -0.86
                 pitch = 0.56
-                camera.size = 57 if hotaru else 19
+                camera.size = _default_camera_size()
                 show_model(0, true)
 
 
 func verify_models() -> void:
-    hotaru = false
+    current_ship = ShipKind.TSUBAME
     var previous := 6001
     for level in MODELS.size():
         show_model(level)
@@ -150,13 +182,42 @@ func verify_models() -> void:
                     get_tree().quit(1)
                     return
     print("Verified four models and all attachment points")
-    hotaru = true
+    current_ship = ShipKind.HOTARU
     if not verify_harvesters():
         push_error("Hotaru geometry or detail check failed")
         get_tree().quit(1)
         return
     print("Verified four Hotaru models and harvesting cycles")
+    current_ship = ShipKind.KAGERO
+    if not verify_corvettes():
+        push_error("Kagero geometry or detail check failed")
+        get_tree().quit(1)
+        return
+    print("Verified four Kagero models and all attachment points")
     get_tree().quit()
+
+
+func verify_corvettes() -> bool:
+    var previous := 40001
+    for level in CORVETTES.size():
+        show_model(level)
+        var body := ship.find_child("Kagero") as MeshInstance3D
+        if not body or not body.mesh:
+            return false
+        var count := body.mesh.get_faces().size() / 3
+        var bounds := body.get_aabb()
+        print("Kagero LOD ", level, " triangles ", count, " size ", bounds.size)
+        if count < 1 or count >= previous:
+            return false
+        if absf(bounds.size.z - 75.0) > 0.6 or absf(bounds.size.x - 30.7) > 0.6:
+            return false
+        previous = count
+        for prefix in ["Gun", "Engine"]:
+            for side in ["Port", "Starboard"]:
+                for tier in ["Upper", "Lower"]:
+                    if not ship.find_child(prefix + "_" + side + "_" + tier):
+                        return false
+    return true
 
 
 func verify_harvesters() -> bool:

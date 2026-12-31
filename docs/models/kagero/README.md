@@ -2,7 +2,7 @@
 
 ## Phase 3 · Assembly detailing
 
-[Editable Blender master](../../../art_source/kagero.blend) · [Build script](../../../art_source/scripts/build_kagero.py) · [Full ship](assembly-overview.png) · [Bow detail](assembly-bow.png)
+[Editable Blender master](../../../art_source/kagero.blend) · [Godot preview GLB](../../../game/assets/kagero/corvette_0.glb) · [Build script](../../../art_source/scripts/build_kagero.py) · [LOD exporter](../../../art_source/scripts/export_kagero.py) · [Full ship](assembly-overview.png) · [Bow detail](assembly-bow.png)
 
 ![Close-up of Kagerō forward assault cannons, recessed bays and layered flank armor](assembly-bow.png)
 
@@ -12,6 +12,16 @@ Three iterative detailing passes aligned the model against all five Phase 1 orth
 3. **Quad drives & aft machinery**: Segmented each nacelle cowling into `Fwd`/`Aft` plates with side vents, latches, and top/bottom clamp frames; added collared stern coolant conduits, ribbed octagonal nozzles with recessed exhaust throats, and exposed the aft lower-flank machinery gallery with framed amber window grilles.
 
 Evaluated dimensions after bevels: **75.03 m** length (`Y = −37.62` to `+37.40`), **30.76 m** beam (`X = ±15.38`), and **26.14 m** height including the twin raked whip antennas (`Z = 0.93` to `27.07`).
+
+### Godot LOD exports
+
+Open [game/project.godot](../../../game/project.godot) in Godot 4, press **F5**, and press **K** to view Kagerō (keys **1–4** switch detail levels). The four preview GLBs (`corvette_0.glb`–`corvette_3.glb`) contain **21,556**, **10,778**, **4,742**, and **2,154** triangles, plus eight attachment empties (`Gun_{Port,Starboard}_{Upper,Lower}` and `Engine_{Port,Starboard}_{Upper,Lower}`):
+
+```sh
+blender -b art_source/kagero.blend --python-exit-code 1 -P art_source/scripts/export_kagero.py
+godot --headless --path game --import
+godot --headless --path game --quit-after 5 -- --verify
+```
 
 ## Phase 2 · Orthographic & quarter views
 
