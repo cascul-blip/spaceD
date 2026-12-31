@@ -10,13 +10,13 @@ Keep the low chisel bow, exposed lower guns and stepped silhouette from the [fle
 
 [Port profile](port-study.png)
 
-![Port side with nose guns tucked under the prow](port-study.png)
+![Port side with heavy twin guns exposed beneath the prow](port-study.png)
 
 [Dorsal plan](dorsal-study.png)
 
 ![Overhead with twin guns on the centerline and two engines abreast](dorsal-study.png)
 
-Measure aft from the armor tip to the nozzle exit plane with guns trained forward and muzzles flush with the bow. Ignore exhaust. The concept shows more exposed nose barrels. Keep the recess open enough to see both barrels from ahead.
+Measure aft from the armor tip to the nozzle exit plane with guns trained forward and muzzles flush with the bow. Ignore exhaust. Keep the open gap between the heavy barrels and the underside of the beak. The revised profile separates the barrels vertically for visibility. Follow the master concept for the actual mounting, with two barrels side by side at the same height. Use their midpoint in profile as the common elevation. Verify the spacing in the bow and ventral views.
 
 | Landmark | Port estimate | Plan estimate | Proposed blockout |
 |---|---:|---:|---|
