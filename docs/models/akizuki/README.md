@@ -1,6 +1,29 @@
 # FF-01 · Akizuki
 
-**Current review** — [Aft machinery](aft-hull.png) · [Side profile](belt.png) · [Keel bays](keel-bays.png) · [Full ship](hull-overview.png) · [Blender master](../../../art_source/akizuki.blend)
+**Current review** — [Main armor](main-armor.png) · [Broadside](broadside.png) · [Lower battery](lower-battery.png) · [Full ship](main-overview.png) · [Blender master](../../../art_source/akizuki.blend)
+
+## Main hull armor
+
+![Twin red stripes and three faceted gold stars below the forward batteries](main-armor.png)
+
+Both flanks carry two vermilion stripes and three gold stars with dark borders. The markings follow the angled armor onto the deck and lower skirts. The lower panel breaks sit between markings. The deck galleries carry segmented amber lamps, service doors and grates beneath the two forward turrets.
+
+![The ventral markings flanking Turret C and the forward intakes](lower-battery.png)
+
+The first profile review showed that the forward autocannons blended into the ivory armor. A graphite recess and angled rim now frame each mount. The backing moved 0.15 m inward to clear the pivot at 30° traverse and −12° elevation. The ventral service lights bring the measured vertical clearance ahead of level Turret C to 2.55 m. The weapon mounts and animations retain their original positions and timing.
+
+Press Numpad 0 for Main armor. Select Broadside or Lower battery and press Ctrl + Numpad 0 to change views. The paired meshes in collection 12 share their geometry across the hull.
+
+| View | Model | Reference |
+|---|---|---|
+| Port | [Profile](main-port.png) | [Painting](port-study.png) |
+| Starboard | [Profile](main-starboard.png) | [Painting](starboard-study.png) |
+| Stern | [Aft](main-stern.png) | [Painting](stern-study.png) |
+| Bow | [Forward](main-bow.png) | [Painting](bow-study.png) |
+| Dorsal | [Plan](main-plan.png) | [Painting](dorsal-study.png) |
+| Ventral | [Underside](main-ventral.png) | [Painting](ventral-study.png) |
+
+**Aft hull review** — [Aft machinery](aft-hull.png) · [Side profile](belt.png) · [Keel bays](keel-bays.png) · [Full ship](hull-overview.png) · [Blender master](../../../art_source/akizuki.blend)
 
 ## Aft hull beneath the bridge
 
@@ -10,7 +33,7 @@ The long amber strip sits between two rails under the waist radiators. A second 
 
 ![Four inspection covers and paired banks of vents on the underside](keel-bays.png)
 
-Press Numpad 0 for Aft machinery. Select Belt profile or Keel bays and press Ctrl + Numpad 0 to inspect the other views. The port and starboard panel meshes share data. Edit either side in Edit Mode to keep the pair matched.
+Select Aft machinery and press Ctrl + Numpad 0 for the earlier camera angle. Select Belt profile or Keel bays and press Ctrl + Numpad 0 to inspect the other views. The port and starboard panel meshes share data. Edit either side in Edit Mode to keep the pair matched.
 
 | View | Model | Reference |
 |---|---|---|
@@ -167,7 +190,7 @@ The independent review checked the six views against the [painted references](re
 
 [Port](c-port.png) · [Starboard](c-starboard.png) · [Bow](c-bow.png) · [Stern](c-stern.png) · [Dorsal](c-plan.png) · [Ventral](c-ventral.png)
 
-The level barrel axes remain at Z = −23.9 m. The upper muzzle rims clear the lowest forward armor by **2.94 m**. The detailed housing extends 0.555 m below the original blockout. The ship now measures **70.275 m from turret C to mast tips at rest**.
+The level barrel axes remain at Z = −23.9 m. The upper muzzle rims cleared the forward armor by 2.94 m at the turret stage. The current clearance is 2.55 m. The detailed housing extends 0.555 m below the original blockout. The ship now measures **70.275 m from turret C to mast tips at rest**.
 
 **Dorsal review** — [Paired animation](dorsal-pair.mp4) · [Blender master](../../../art_source/akizuki.blend) · [A close-up](turret-a.png) · [Full ship](pair-overview.png)
 
@@ -348,7 +371,7 @@ The reopened master passed the length and beam checks, bow gun profile compariso
 Run from the repository root with Blender 4.3.2. This checks the existing file without saving changes.
 
 ```sh
-blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py -P art_source/scripts/check_turret_b.py -P art_source/scripts/check_bow_cannons.py -P art_source/scripts/check_autocannons.py -P art_source/scripts/check_pd.py -P art_source/scripts/check_bridge.py -P art_source/scripts/check_drives.py -P art_source/scripts/check_stern.py -P art_source/scripts/check_aft_hull.py
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py -P art_source/scripts/check_turret_b.py -P art_source/scripts/check_bow_cannons.py -P art_source/scripts/check_autocannons.py -P art_source/scripts/check_pd.py -P art_source/scripts/check_bridge.py -P art_source/scripts/check_drives.py -P art_source/scripts/check_stern.py -P art_source/scripts/check_aft_hull.py -P art_source/scripts/check_main_hull.py
 ```
 
 The heavy battery check samples 121 frames including loop closure. It checks recoil peaks, muzzle positions, five rays through each bore and moving barrels against the forward hull and fixed housings.
@@ -365,7 +388,15 @@ The stern check verifies the antenna height, cap width and contact with the comm
 
 The aft hull check traces surface contacts back to the hull for all 390 components. It verifies linked port meshes and casts rays from outside the ship to check visibility of the 52 belt lamps, 12 keel markers and four inspection lids.
 
-To render the current aft hull and ship views, run this command from the repository root.
+The main armor check verifies linked pairs and traces contacts from the hull to the new components. It also casts rays toward the ten corners and center of each of the 18 gold stars to catch covered points. A second set of rays checks that the armor supports the entire outline of each star.
+
+To render the current armor and ship views, run this command from the repository root.
+
+```sh
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/render_main_hull.py
+```
+
+To reproduce the aft hull review, use the archived master at 3374c94.
 
 ```sh
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/render_aft_hull.py
@@ -424,7 +455,7 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/r
 ffmpeg -y -framerate 24 -start_number 1 -i /tmp/ak-pair-%03d.png -frames:v 120 -vf 'hqdn3d=4:3:5:4' -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart docs/models/akizuki/dorsal-pair.mp4
 ```
 
-**Full rebuild only.** The following rebuild overwrites the editable master, blockout renders and comparison PDFs. Install B, A, C, the heavy cannons, autocannons, point defense, the command tower, the twin drives, the stern and the aft hull in that order. The stern script replaces the original short antenna. Save manual edits separately first. The overlay step uses Python with Shapely and ReportLab to project the evaluated faces from the intermediate akizuki-mesh.json file.
+**Full rebuild only.** The following rebuild overwrites the editable master, blockout renders and comparison PDFs. Install B, A, C, the heavy cannons, autocannons, point defense, the command tower, the twin drives, the stern, the aft hull and the main armor in that order. The stern script replaces the original short antenna. Save manual edits separately first. The overlay step uses Python with Shapely and ReportLab to project the evaluated faces from the intermediate akizuki-mesh.json file.
 
 ```sh
 blender -b --python-exit-code 1 -P art_source/scripts/build_akizuki.py
@@ -441,6 +472,7 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/c
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/drives.py
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/stern.py
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/aft_hull.py
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/main_hull.py
 ```
 
-**Next review** — Review the machinery and armor transitions before continuing forward to the striped hull and fleet insignia. Godot export and fleet testing follow later in the [pipeline](../README.md).
+**Next review** — Review the main markings and gun recesses before detailing the bow armor around the heavy cannons. Godot export and fleet testing follow later in the [pipeline](../README.md).
