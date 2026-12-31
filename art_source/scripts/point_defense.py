@@ -227,7 +227,7 @@ names = {o: o.name for o in prototype}
 for i, (station, d, x, height, depth, home) in enumerate(
     [
         ("Fore", 35, 6, 6.44, 1.64, 25),
-        ("Waist", 97, 11, 10.32, 0.62, 60),
+        ("Waist", 98.52, 11, 10.32, 0.62, 60),
         ("Aft", 150, 10, 10.49, 0.6, 148),
     ]
 ):

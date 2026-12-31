@@ -17,10 +17,23 @@ def render(camera, file, w, h, samples):
     bpy.ops.render.render(write_still=True)
 
 
-if "stills" in sys.argv:
+if "stills" in sys.argv or "waist" in sys.argv:
     s.frame_set(1)
+if "stills" in sys.argv:
     render("PD Fore", "point-defense.png", 1440, 810, 12)
     render("PD Aft", "pd-aft.png", 1200, 675, 10)
+if {"stills", "waist", "platforms"}.intersection(sys.argv):
+    # Show both bases and the edges of the bridge platforms in plan.
+    plan = s.objects["Plan"]
+    center, scale = plan.location.copy(), plan.data.ortho_scale
+    rotation = plan.rotation_euler.copy()
+    plan.rotation_euler = (0, 0, 0)
+    plan.location.y = -6
+    plan.data.ortho_scale = 34
+    render("Plan", "pd-platforms.png", 1440, 720, 8)
+    plan.location, plan.data.ortho_scale = center, scale
+    plan.rotation_euler = rotation
+if "stills" in sys.argv or "waist" in sys.argv:
     render("PD Waist", "pd-waist.png", 1200, 675, 10)
     for view in ["Port", "Starboard", "Bow", "Stern", "Plan", "Ventral"]:
         w, h = (600, 900) if view in ("Bow", "Stern") else (1200, 600)

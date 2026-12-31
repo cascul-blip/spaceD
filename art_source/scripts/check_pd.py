@@ -47,6 +47,26 @@ def rig(side, station):
         ):
             fixed[o] = tree(o)
     assert any(tree(pad).overlap(t) for t in fixed.values()), tag + " unsupported"
+    if station == "Waist":
+        # Contact alone misses a pedestal overhanging the sloped leading edge.
+        # The flat shoulder top is convex. Require the full bounding rectangle
+        # plus 25 cm on every side to land on the same horizontal face.
+        decks = [t for o, t in fixed.items() if o.name.startswith("Shoulder")]
+        assert len(decks) == 1, tag
+        for corner in pad.bound_box:
+            if corner[2] > 0:
+                continue
+            x, y, z = pad.matrix_world @ Vector(corner)
+            x += 0.25 if x > origin.x else -0.25
+            y += 0.25 if y > origin.y else -0.25
+            point, normal, _, _ = decks[0].ray_cast(
+                Vector((x, y, origin.z)), Vector((0, 0, -1))
+            )
+            assert (
+                point is not None
+                and abs(normal.z) > 0.9999
+                and z <= point.z <= origin.z
+            ), (tag, x, y, point)
 
     def check(pose):
         for tip in tips:

@@ -13,12 +13,12 @@ The paintings leave the mechanism open. This pass uses ceramic side shields, an 
 | Station | Distance aft of bow | Offset from centerline | Traverse from forward | Parked heading |
 |---|---:|---:|---:|---:|
 | Fore | 35 m | 6 m | 18–90° | 25° |
-| Waist | 97 m | 11 m | 25–150° | 60° |
+| Waist | 98.52 m | 11 m | 25–150° | 60° |
 | Aft | 150 m | 10 m | 38–170° | 148° |
 
 Select controls by prefix, for example `PD Port Fore` or `PD Starboard Waist`. Traverse uses local Z, positive to port and negative to starboard. Elevation uses local X from level to 75° above the deck. The rotor turns about local Y. The angles and timing are provisional. The animation uses the [combat design](../../design/combat.md) target of 240°/s as a ceiling on traverse. Automatic interception belongs to the later Godot implementation.
 
-**Clearance review.** Independent review of the six paintings and renders confirmed the compact silhouette and seating. Separate motion tests caught Turret A touching the fore barrel clamp when the forward mounts turned aft. Both now stop at broadside. The preview already stayed within that limit.
+**Clearance review.** The first review missed a 1.03 m overhang on both bridge platforms. Moving the two waist mounts 1.52 m aft centered their pedestals on the flat deck, leaving 0.49 m fore and aft. See [both platforms from above](pd-platforms.png). Separate motion tests caught Turret A touching the fore barrel clamp when the forward mounts turned aft. Both now stop at broadside. The preview already stayed within that limit.
 
 **Firing visuals.** A level Turret A turned 16° to port can aim through the forward port cluster when it is at 90° traverse and 55° elevation. The meshes remain separate. Coordinate visible shots in Godot as for the A/B case below. Gameplay obstruction and friendly fire remain disabled.
 
@@ -263,7 +263,7 @@ The heavy battery check samples 121 frames including loop closure. It checks rec
 
 The autocannon check verifies eight muzzle positions, 24 recoil peaks, loop closure, five sight lines per barrel and mesh contacts over 121 frames. It also checks each pair at four traverse angles and five elevations with barrels extended and fully retracted, for 160 additional combinations. The only intended moving contact with the receiver is the pivot boot.
 
-The point-defense check covers deck support, five sight lines per muzzle, moving parts against the surrounding ship, tracking speed and loop closure. It samples 121 frames, 252 additional aiming poses and 1,300 combinations of Turret A headings and forward mount elevations at the broadside stops. The axle intentionally seats in the fork. The final check reproduces the known sight-line conflict.
+The waist check requires all four corners of each pedestal plus a 0.25 m margin to sit on the flat shoulder. The point-defense check also covers deck contact, five sight lines per muzzle, moving parts against the surrounding ship, tracking speed and loop closure. It samples 121 frames, 252 additional aiming poses and 1,300 combinations of Turret A headings and forward mount elevations at the broadside stops. The axle intentionally seats in the fork. The final check reproduces the known sight-line conflict.
 
 To refresh the point-defense close-ups, six ship views and animation, run these commands from the repository root.
 
