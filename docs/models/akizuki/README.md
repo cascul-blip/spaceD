@@ -1,12 +1,36 @@
 # FF-01 · Akizuki
 
-**Current review** — [Autocannon animation](autocannons.mp4) · [Blender master](../../../art_source/akizuki.blend) · [Aft close-up](ac-aft.png)
+**Current review** — [Point-defense animation](point-defense.mp4) · [Blender master](../../../art_source/akizuki.blend) · [Midship close-up](pd-waist.png) · [Aft close-up](pd-aft.png)
+
+## Rotary point defense
+
+![Port forward point-defense mount](point-defense.png)
+
+Press Numpad 0 for the forward port mount. Play frames 1–120 at 24 fps. Each of the six mounts tracks two crossing targets and spins its three barrels in two bursts. The targets are implied by the motion. Select the PD Waist or PD Aft camera and press Ctrl + Numpad 0 to inspect the other stations.
+
+The paintings leave the mechanism open. This pass uses ceramic side shields, an amber optical sight and a short rotary cluster. Each station has a pedestal fitted to its deck height. The port and starboard mounts share geometry and animate independently. The three muzzle attachments follow the rotor. Five full turns bring the cluster back to its original orientation at frame 121.
+
+| Station | Distance aft of bow | Offset from centerline | Traverse from forward | Parked heading |
+|---|---:|---:|---:|---:|
+| Fore | 35 m | 6 m | 18–90° | 25° |
+| Waist | 97 m | 11 m | 25–150° | 60° |
+| Aft | 150 m | 10 m | 38–170° | 148° |
+
+Select controls by prefix, for example `PD Port Fore` or `PD Starboard Waist`. Traverse uses local Z, positive to port and negative to starboard. Elevation uses local X from level to 75° above the deck. The rotor turns about local Y. The angles and timing are provisional. The animation uses the [combat design](../../design/combat.md) target of 240°/s as a ceiling on traverse. Automatic interception belongs to the later Godot implementation.
+
+**Clearance review.** Independent review of the six paintings and renders confirmed the compact silhouette and seating. Separate motion tests caught Turret A touching the fore barrel clamp when the forward mounts turned aft. Both now stop at broadside. The preview already stayed within that limit.
+
+**Firing visuals.** A level Turret A turned 16° to port can aim through the forward port cluster when it is at 90° traverse and 55° elevation. The meshes remain separate. Coordinate visible shots in Godot as for the A/B case below. Gameplay obstruction and friendly fire remain disabled.
+
+[Port](pd-port.png) · [Starboard](pd-starboard.png) · [Bow](pd-bow.png) · [Stern](pd-stern.png) · [Dorsal](pd-plan.png) · [Ventral](pd-ventral.png) · [Paintings](reference-set.pdf)
+
+**Autocannon review** — [Autocannon animation](autocannons.mp4) · [Blender master](../../../art_source/akizuki.blend) · [Aft close-up](ac-aft.png)
 
 ## Twin flank autocannons
 
 ![Port forward autocannon at rest](autocannons.png)
 
-Press Numpad 0 to view the forward port mount. Select the Aft autocannon camera and press Ctrl + Numpad 0 to inspect the rear mount. Play frames 1–120 at 24 fps. The forward pairs rise 8° and the aft pairs depress 9°. Each pair fires six alternating shots. The upper barrel leads, with six frames between shots. Each barrel retracts 0.245 m and returns to rest in eight frames. The timing and travel are provisional.
+Select the Forward autocannon camera and press Ctrl + Numpad 0. Select the Aft autocannon camera and press Ctrl + Numpad 0 to inspect the rear mount. Play frames 1–120 at 24 fps. The forward pairs rise 8° and the aft pairs depress 9°. Each pair fires six alternating shots. The upper barrel leads, with six frames between shots. Each barrel retracts 0.245 m and returns to rest in eight frames. The timing and travel are provisional.
 
 The four mounts retain the approved vertically stacked layout. The forward and aft muzzles sit 47 m and 127 m aft of the bow at rest. The 1.12 m vertical spacing and 4.74° outward angle keep the aft pair clear of the forward cheeks. Each fixed receiver has a dark pivot, twin guide sleeves and an amber indicator panel. Both barrels aim together. Each has its own recoil slide.
 
@@ -88,7 +112,7 @@ Select the Turret B camera for the mounted close-up. Play frames 1–120 at 24 f
 | B recoil Port / Starboard | Y | Slides each tube independently, negative for recoil |
 | B muzzle Port / Starboard | +Y | Follows the corresponding moving muzzle |
 
-The heavy pair is fixed forward and aims with the ship. Each medium turret tracks independently within its structural limits. C depresses below the hull. The light autocannons have limited traverse. **The heavy guns, three medium turrets and four light twins are detailed and animated**. The six point-defense mounts remain in blockout, with independent high-speed tracking planned.
+The heavy pair is fixed forward and aims with the ship. Each medium turret tracks independently within its structural limits. C depresses below the hull. The light autocannons have limited traverse. **All weapon groups are detailed and animated in Blender**, including six independent point-defense mounts.
 
 ### Earlier B review with placeholder A
 
@@ -133,7 +157,7 @@ These renders supersede the paintings for the lower gun placement. Turret C hang
 Select the named camera in the Outliner and use Ctrl + Numpad 0. Port and Plan carry the approved paintings at 42% opacity. Starboard and Ventral carry supplementary references. Use a 2:1 render frame for these four views and 2:3 for Bow and Stern. The original artwork stays intact for comparison.
 
 - The heavy bow pair sits 9 m apart. The approved overhead omits the exposed barrels. Their spacing follows the ventral view.
-- A and B sit 55 and 86 m aft of the bow. Each medium turret has a traverse parent (local Z) and elevation child (local X). Select them in the Outliner, for example `C traverse` and `C elevation`. The six point-defense positions are placeholders.
+- A and B sit 55 and 86 m aft of the bow. Each medium turret has a traverse parent (local Z) and elevation child (local X). Select them in the Outliner, for example `C traverse` and `C elevation`. The six original point-defense positions now carry rotary mounts.
 - Drive centers sit 15 m apart. The port and starboard masts share a rake and overlap in profile.
 
 ## Original concept
@@ -232,14 +256,23 @@ The reopened master passed the length and beam checks, bow gun profile compariso
 Run from the repository root with Blender 4.3.2. This checks the existing file without saving changes.
 
 ```sh
-blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py -P art_source/scripts/check_turret_b.py -P art_source/scripts/check_bow_cannons.py -P art_source/scripts/check_autocannons.py
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py -P art_source/scripts/check_turret_b.py -P art_source/scripts/check_bow_cannons.py -P art_source/scripts/check_autocannons.py -P art_source/scripts/check_pd.py
 ```
 
 The heavy battery check samples 121 frames including loop closure. It checks recoil peaks, muzzle positions, five rays through each bore and moving barrels against the forward hull and fixed housings.
 
 The autocannon check verifies eight muzzle positions, 24 recoil peaks, loop closure, five sight lines per barrel and mesh contacts over 121 frames. It also checks each pair at four traverse angles and five elevations with barrels extended and fully retracted, for 160 additional combinations. The only intended moving contact with the receiver is the pivot boot.
 
-To refresh the two autocannon close-ups, six ship views and animation, run the following from the repository root.
+The point-defense check covers deck support, five sight lines per muzzle, moving parts against the surrounding ship, tracking speed and loop closure. It samples 121 frames, 252 additional aiming poses and 1,300 combinations of Turret A headings and forward mount elevations at the broadside stops. The axle intentionally seats in the fork. The final check reproduces the known sight-line conflict.
+
+To refresh the point-defense close-ups, six ship views and animation, run these commands from the repository root.
+
+```sh
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/render_pd.py -- stills clip
+ffmpeg -y -framerate 24 -start_number 1 -i /tmp/ak-pd-%03d.png -frames:v 120 -vf 'hqdn3d=4:3:5:4' -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart docs/models/akizuki/point-defense.mp4
+```
+
+To reproduce the earlier autocannon views and clip, use the archived master at b046d03.
 
 ```sh
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/render_autocannons.py -- stills clip
@@ -267,7 +300,7 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/r
 ffmpeg -y -framerate 24 -start_number 1 -i /tmp/ak-pair-%03d.png -frames:v 120 -vf 'hqdn3d=4:3:5:4' -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart docs/models/akizuki/dorsal-pair.mp4
 ```
 
-**Full rebuild only.** The following rebuild overwrites the editable master, blockout renders and comparison PDFs. Install B, A, C, the heavy cannons and the autocannons in that order. Each installation expects its original placeholder. Save manual edits separately first. The overlay step uses Python with Shapely and ReportLab to project the evaluated faces from the intermediate akizuki-mesh.json file.
+**Full rebuild only.** The following rebuild overwrites the editable master, blockout renders and comparison PDFs. Install B, A, C, the heavy cannons, autocannons and point defense in that order. Each installation expects its original placeholder. Save manual edits separately first. The overlay step uses Python with Shapely and ReportLab to project the evaluated faces from the intermediate akizuki-mesh.json file.
 
 ```sh
 blender -b --python-exit-code 1 -P art_source/scripts/build_akizuki.py
@@ -279,6 +312,7 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/t
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/turret_c.py
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/bow_cannons.py
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/autocannons.py
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/point_defense.py
 ```
 
-**Next review** — Inspect the forward and aft tracking arcs and alternating bursts before detailing the six point-defense mounts. Godot export and fleet testing follow later in the [pipeline](../README.md).
+**Next review** — Review the combined weapon motion before detailing the bridge and drives. Godot export and fleet testing follow later in the [pipeline](../README.md).
