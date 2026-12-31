@@ -1,6 +1,42 @@
 # FF-01 · Akizuki
 
-**Current review** — [Six reference and render pairs](orthographic-review.pdf) · [Editable Blender blockout](../../../art_source/akizuki.blend) · [Silhouette overlays](blockout-fit.pdf) · [Painted references](reference-set.pdf)
+**Current review** — [Turret B animation](turret-b.mp4) · [Blender master](../../../art_source/akizuki.blend) · [Close-up](turret-b.png)
+
+## Turret B
+
+| Engineering concept | Blender assembly |
+|---|---|
+| ![Turret concept](turret-b-study.png) | ![Modeled gunhouse](turret-b.png) |
+
+![Turret B directly ahead of the bridge](assembly-overview.png)
+
+Open the master and press Numpad 0 for the mounted close-up. Play frames 1–120 at 24 fps. B turns 28° to port, elevates 15°, fires alternate barrels and returns to idle. Frame 121 matches frame 1. On the timeline the port shot starts at 42 and the starboard shot at 58. Each barrel travels 1.27 m back along its own axis. This is a mechanical preview. The timing, recoil distance and limits are provisional.
+
+| Blender control | Local axis | Function |
+|---|---|---|
+| B traverse | Z | Turns the housing on the stationary segmented base, limited to 100° either side of forward |
+| B elevation | X | Tilts the shared cradle from level to 35° |
+| B recoil Port / Starboard | Y | Slides each tube independently, negative for recoil |
+| B muzzle Port / Starboard | +Y | Follows the corresponding moving muzzle |
+
+The heavy pair is fixed forward and aims with the ship. Each medium turret tracks independently within its structural limits. C depresses below the hull. The light autocannons have limited traverse and point defense tracks independently at high speed. **Only B is detailed and animated**. The other weapons retain their blockout geometry and their final tracking behavior is pending.
+
+### Assembly review
+
+| View | Original painting | Current model | Finding |
+|---|---|---|---|
+| Port | [Side](port-study.png) | [Side](assembly-port.png) | B retains the raised mounting at station 86 m. |
+| Starboard | [Side](starboard-study.png) | [Side](assembly-starboard.png) | The housing clears the sloping bridge front. |
+| Bow | [Forward](bow-study.png) | [Forward](assembly-bow.png) | The paired rims remain 2.29 m above A at rest. |
+| Stern | [Aft](stern-study.png) | [Aft](assembly-stern.png) | The bridge masks B as expected. |
+| Dorsal | [Plan](dorsal-study.png) | [Plan](assembly-plan.png) | The centerline pivot and twin barrels follow the approved blockout. |
+| Ventral | [Underside](ventral-study.png) | [Underside](assembly-ventral.png) | The underside and exposed C mount are unchanged. |
+
+The first independent review found that the pale central drum obscured the boundary between the two guide collars. The revised assembly has a darker recess, darker barrels and a narrow divider. Its first cap touched the turntable and roof seal. Reducing the cap radius and thinning the turntable restored clearance. The second visual review found no significant remaining issues. Surface wear and material finishing remain for a later pass.
+
+## Approved blockout
+
+[Six reference and render pairs](orthographic-review.pdf) · [Silhouette overlays](blockout-fit.pdf) · [Painted references](reference-set.pdf)
 
 ![Akizuki from above the port bow](blockout-overview.png)
 
@@ -122,21 +158,30 @@ The regression script checks light barrel contacts, five rays per light barrel a
 
 ## Verification and reproduction
 
-The reopened master passed the length and beam checks, bow gun profile comparison and camera endpoint tests. The level firing tests cast a ray from each medium barrel forward and on both broadsides. All 18 rays cleared the ship. These discrete tests leave intermediate angles, housing sweep, elevation limits and recoil for the assembly stage.
+The reopened master passed the length and beam checks, bow gun profile comparison and camera endpoint tests. The level firing tests cast a ray from each medium barrel forward and on both broadsides. All 18 rays cleared the ship. The dedicated B check samples all 121 frames including loop closure, then 84 poses at 10° traverse intervals and 0°, 15°, 25° and 35° elevation. It checks moving surfaces against nearby ship geometry, the cradle against the housing, five sight lines per muzzle and each recoil peak. The axle seats are intentional contacts. These checks sample motion and do not certify continuous collision clearance between poses.
 
-Run from the repository root with Blender 4.3.2. The first command checks the existing file without saving changes.
+Run from the repository root with Blender 4.3.2. This checks the existing file without saving changes.
 
 ```sh
-blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py -P art_source/scripts/check_turret_b.py
 ```
 
-The following rebuild overwrites the editable master, renders and comparison PDF. Save manual edits separately first. The overlay step uses Python with Shapely and ReportLab to project the evaluated faces from the intermediate akizuki-mesh.json file.
+To refresh the assembly views and MP4 from the existing master, use separate sessions for the isolated still and the mounted clip. The frame sequence uses /tmp/ak-final-001.png through 120. FFmpeg encodes it at 24 fps.
+
+```sh
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/render_turret_b.py -- pairs isolated still
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/render_turret_b.py -- clip
+ffmpeg -y -framerate 24 -start_number 1 -i /tmp/ak-final-%03d.png -frames:v 120 -vf 'hqdn3d=3:2:4:3' -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart docs/models/akizuki/turret-b.mp4
+```
+
+**Full rebuild only.** The following rebuild overwrites the editable master, blockout renders and comparison PDFs. The last command replaces the original B placeholder and saves the detailed master. It expects the original blockout collection. Save manual edits separately first. The overlay step uses Python with Shapely and ReportLab to project the evaluated faces from the intermediate akizuki-mesh.json file.
 
 ```sh
 blender -b --python-exit-code 1 -P art_source/scripts/build_akizuki.py
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py -- project render
 python art_source/scripts/fit_akizuki.py
 python art_source/scripts/compare_akizuki.py
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/turret_b.py
 ```
 
-**Next review** — Assess the ventral projection, shoulder shape and bridge silhouette. After approval, detail turret B and test its firing arc above A and against the bridge. Animation, Godot exports and fleet testing follow later in the [pipeline](../README.md).
+**Next review** — Approve the armor, bearing, collar contrast and recoil timing on B before adapting the assembly to A and the inverted C. Godot export and fleet testing follow later in the [pipeline](../README.md).

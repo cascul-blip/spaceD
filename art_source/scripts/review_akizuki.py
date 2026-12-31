@@ -72,6 +72,7 @@ rim = min(
     z
     for n, (vs, _) in faces.items()
     if n.startswith("B tube")
+    or (n.startswith("Barrel collar") and "B socket" in sc.objects)
     for x, y, z in vs
     if y > 23
 )
@@ -98,12 +99,17 @@ for name in ("A", "B", "C"):
         yaw.rotation_euler.z = degrees * 3.14159265 / 180
         bpy.context.view_layer.update()
         rays = 0
-        for obj in sc.objects[name + " elevation"].children:
+        for obj in sc.objects[name + " elevation"].children_recursive:
             direction = yaw.matrix_world.to_3x3() @ Vector((0, 1, 0))
-            if not obj.name.startswith(name + " tube") or obj.dimensions.y < 8:
+            if name == "B" and "B socket" in sc.objects:
+                if not obj.name.startswith("B muzzle"):
+                    continue
+                origin = obj.matrix_world.translation + direction * 0.01
+            elif obj.name.startswith(name + " tube") and obj.dimensions.y > 8:
+                origin = obj.matrix_world.translation + direction * 6.1
+            else:
                 continue
             rays += 1
-            origin = obj.matrix_world.translation + direction * 6.1
             assert not sc.ray_cast(deps, origin, direction, distance=180)[0], (
                 name,
                 degrees,
