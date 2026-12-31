@@ -1,6 +1,39 @@
 # FF-01 · Akizuki
 
-**Current review** — [All eight paintings in one PDF](reference-set.pdf) · [Approved profile and plan at 180 m](alignment.pdf). The [roster](../../design/fleet.md) establishes the Hoshi no Tami assault frigate’s length. The five additional views await review before the Blender blockout.
+**Current review** — [Editable Blender blockout](../../../art_source/akizuki.blend) · [Silhouette overlays](blockout-fit.pdf) · [Painted references](reference-set.pdf)
+
+![Akizuki from above the port bow](blockout-overview.png)
+
+The [FF-01 assault frigate](../../design/fleet.md) measures **180 m long, 35.22 m across the raised insignia and 69.72 m from turret C to mast tips**. The armor spans 35 m. The blockout uses flat colors to separate the armor, machinery and weapons.
+
+### Corrected profiles
+
+![Port elevation showing the ventral turret](blockout-port.png)
+![Starboard elevation showing the same turret below the keel](blockout-starboard.png)
+
+These renders supersede the paintings for the lower gun placement. Turret C hangs below the keel at station 79 m. Its level barrels sit at Z = −23.9 m, with 2.75 m between their upper surface and the lowest forward armor. Both side views show one heavy bow barrel because its twin is directly behind it.
+
+| Above | Below |
+|---|---|
+| ![Deck layout](blockout-plan.png) | ![Underside layout](blockout-ventral.png) |
+| [Bow](blockout-bow.png) | [Stern](blockout-stern.png) |
+| ![Paired forward guns](blockout-bow.png) | ![Twin drives](blockout-stern.png) |
+
+![Aft quarter showing 18 m of exposed drives](blockout-drives.png)
+
+![Grayscale fleet thumbnail](blockout-thumbnail.png)
+
+### What to inspect in Blender
+
+Select the named camera in the Outliner and use Ctrl + Numpad 0. Port and Plan carry the approved paintings at 42% opacity. Starboard and Ventral carry supplementary references. Use a 2:1 render frame for these four views and 2:3 for Bow and Stern. The original artwork stays intact for comparison.
+
+- The heavy bow pair sits 9 m apart. The approved overhead omits the exposed barrels. Their spacing follows the ventral view.
+- A and B sit 55 and 86 m aft of the bow. Each medium turret has a traverse parent (local Z) and elevation child (local X). Select them in the Outliner, for example `C traverse` and `C elevation`. The fixed bow pair, four light twin mounts and six point-defense positions are placeholders.
+- Drive centers sit 15 m apart. The port and starboard masts share a rake and overlap in profile.
+
+## Original concept
+
+[Approved profile and plan at 180 m](alignment.pdf)
 
 ![Akizuki with a wedge bow, stepped guns and twin drives](../../art/akizuki.png)
 
@@ -16,7 +49,7 @@ Keep the low chisel bow, exposed lower guns and stepped silhouette from the [fle
 
 ![Ventral view of the paired bow guns, recessed second mount and keel](ventral-study.png)
 
-**Underside.** The second lower twin mount sits roughly 79 m aft of the tip. Check its forward line of fire past the heavy gun housing. The exposed bow barrels extend beyond the tapered armor in plan. Include their outlines in the overhead blockout even where the approved dorsal painting omits them.
+**Underside.** The original ventral painting locates turret C along the ship. Use the corrected side renders above for its height. The exposed bow barrels extend beyond the tapered armor in plan. Include their outlines in the overhead blockout even where the approved dorsal painting omits them.
 
 ![Starboard profile with the bow facing right](starboard-study.png)
 
@@ -38,7 +71,7 @@ Keep the low chisel bow, exposed lower guns and stepped silhouette from the [fle
 
 Measure aft from the armor tip to the nozzle exit plane with guns trained forward and muzzles flush with the bow. Ignore exhaust. Keep the open gap between the heavy barrels and the underside of the beak. In true profile the near bow gun completely hides its twin. Model two identical barrels side by side, mirrored across X = 0 with matching Y and Z. Use the visible centerline at about row 648 (Z ≈ −13 m) for both, with both muzzles at station 0. Check that toggling the far gun leaves the side silhouette unchanged. Confirm lateral spacing in the bow and ventral views. Apply the same overlap rule to side-by-side deck barrels despite the painted offsets.
 
-| Landmark | Port estimate | Plan estimate | Proposed blockout |
+| Landmark | Port estimate | Plan estimate | Blockout |
 |---|---:|---:|---|
 | Forward turret A pivot | 55 m | 51 m | 55 m, centered on the lower deck step |
 | Raised turret B pivot | 86 m | 81 m | 86 m, check rear clearance against the bridge |
@@ -57,11 +90,22 @@ Use one unit per meter. Set the origin halfway along the hull at the drive axis,
 | Port | 1774 × 887 | 25 / 1747 | 0.10453 | 185.44 m | −300, −0.10, 8.41 |
 | Dorsal | 1774 × 887 | 32 / 1740 | 0.10539 | 186.96 m | 0, −0.11, 300 |
 
-## Next review
+## Verification and reproduction
 
-1. Review the proposed gun spacing, recessed lower turret and drive housings. Use the approved port and dorsal pair for registration.
-2. Test the proposed battery of four twin medium mounts (two dorsal and two ventral), four twin light flank mounts and six point-defense mounts with simple placeholders. Confirm the count and firing arcs before detailing.
-3. Compare a gray blockout against both paintings and the three-quarter concept. Reopen the packed Blender file and check both endpoints.
-4. Detail turret B first. Test forward fire over A, elevation and recoil, then sweep the housing past the bridge. Record limits before duplicating the mechanism.
+The reopened master passed the length and beam checks, bow gun profile comparison and camera endpoint tests. The level firing tests cast a ray from each medium barrel forward and on both broadsides. All 18 rays cleared the ship. These discrete tests leave intermediate angles, housing sweep, elevation limits and recoil for the assembly stage.
 
-This [pipeline](../README.md) review contains painted references and a measured comparison only. Blender source, animation, exports and Godot tests are pending.
+Run from the repository root with Blender 4.3.2. The first command checks the existing file without saving changes.
+
+```sh
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py
+```
+
+The following rebuild overwrites the editable master, renders and comparison PDF. Save manual edits separately first. The final step uses Python with Shapely and ReportLab to project the evaluated faces from the intermediate akizuki-mesh.json file.
+
+```sh
+blender -b --python-exit-code 1 -P art_source/scripts/build_akizuki.py
+blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/review_akizuki.py -- project render
+python art_source/scripts/fit_akizuki.py
+```
+
+**Next review** — Assess the ventral projection, shoulder shape and bridge silhouette. After approval, detail turret B and test its firing arc above A and against the bridge. Animation, Godot exports and fleet testing follow later in the [pipeline](../README.md).
