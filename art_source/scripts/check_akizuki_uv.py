@@ -9,6 +9,8 @@ if "--turret-b" in sys.argv:
     file, count = "/tmp/turret_b_uv.npy", 13916
 elif "--battery" in sys.argv:
     file, count = "/tmp/battery_uv.npy", 41108
+elif "--heavy" in sys.argv:
+    file, count = "/tmp/heavy_uv.npy", 10328
 t = np.load(file).astype(float)
 assert len(t) == count and t.min() > 0 and t.max() < 1
 a, b, c = t.transpose(1, 0, 2)

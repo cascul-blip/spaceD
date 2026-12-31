@@ -2,6 +2,40 @@
 
 **New chat** · [Current file, protected decisions and next task](handoff.md) · [Reusable production guide](../ship-production.md)
 
+## Heavy bow cannon finish
+
+[Packed Blender model](../../../art_source/akizuki_heavy_factory.blend) · [Receiver close-up](bow-guns-receivers.png) · [Editable maps](../../../art_source/heavy_factory/)
+
+| Before | Factory finish |
+|---|---|
+| ![Original bow cannon shading](bow-guns-before.png) | ![Finished heavy cannons](bow-guns-factory.png) |
+| [Port recoil at frame 25](bow-guns-port.png) | [Starboard recoil at frame 71](bow-guns-starboard.png) |
+| ![Port barrel retracted](bow-guns-port.png) | ![Starboard barrel retracted](bow-guns-starboard.png) |
+
+Paired vermilion bands echo the hull stripes. The moving tubes have dark sleeves, recessed slots, machined rims and a brighter sliding section. The fixed housings carry amber lights and ivory inspection hatches. The guns retain their original geometry and have no weathering.
+
+The two slides and two sockets share a material. The **Heavy Finish** UV layer uses 1,056 islands with six pixels of padding on a 2K atlas. The [albedo](../../../art_source/heavy_factory/albedo.png), [surface channels](../../../art_source/heavy_factory/height_roughness_metallic.png) and [amber mask](../../../art_source/heavy_factory/amber.png) use the same channel layout as the turrets. The original ship UVs and packed normal remain in use.
+
+<details>
+<summary>Rebuild and check the heavy cannon finish</summary>
+
+Run from the repository root with the [material study dependencies](turret-b-finish.md#rebuild-and-review). The first command replaces the heavy derivative and its maps. The review commands write the five images above and export the UV triangles for the last check. Use the same saved battery source for the before view and the material pass.
+
+```bash
+scripts=art_source/scripts
+source_model=art_source/akizuki_battery_factory.blend
+model=art_source/akizuki_heavy_factory.blend
+blender -b "$source_model" --python-exit-code 1 -P "$scripts/paint_heavy.py"
+blender -b "$source_model" --python-exit-code 1 -P "$scripts/review_heavy.py" -- before
+blender -b "$model" --python-exit-code 1 -P "$scripts/check_akizuki_game.py"
+blender -b "$model" --python-exit-code 1 -P "$scripts/check_bow_cannons.py" -P "$scripts/review_heavy.py"
+python "$scripts/check_akizuki_uv.py" --heavy
+```
+
+The reopened derivative matched the source geometry, original UVs, other material assignments and battery image hashes. Both guns cleared all 121 sampled frames including each 2.45 m recoil peak. All 10,328 gun triangles passed the paint UV checks.
+
+</details>
+
 **Factory finish for A-01, B-02 and C-03** · [Packed Blender model](../../../art_source/akizuki_battery_factory.blend) · [Shared paint maps](../../../art_source/battery_factory)
 
 ![A-01 on the foredeck with B-02 raised behind it](battery-pair.png)
@@ -570,4 +604,4 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/m
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/bow_armor.py
 ```
 
-**Next review** — Compare the heavy bow cannons with the finished twin mounts before extending the material treatment to the secondary batteries.
+**Next review** — Apply the clean finish to the four twin flank autocannon mounts, then review point defense.

@@ -13,6 +13,7 @@ assert Path(bpy.data.filepath).resolve() in (
     root / "akizuki_turret_b.blend",
     root / "akizuki_turret_b_factory.blend",
     root / "akizuki_battery_factory.blend",
+    root / "akizuki_heavy_factory.blend",
 )
 scene.frame_set(1)
 meshes = [o for o in scene.objects if o.type == "MESH"]
