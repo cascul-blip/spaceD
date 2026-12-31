@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naval Terminology Guide — Amagi: The Long Journey</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f8fafc;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --primary: #1d4ed8;
+      --primary-foreground: #ffffff;
+      --accent: #0284c7;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+      --chart-1: #2563eb;
+      --chart-2: #0891b2;
+      --chart-3: #7c3aed;
+      --chart-4: #d97706;
+      --chart-5: #db2777;
+      --chart-6: #4f46e5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --card: #111827;
+        --card-border: #1f2937;
+        --border: #334155;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --primary: #3b82f6;
+        --primary-foreground: #0b1120;
+        --accent: #38bdf8;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+        --chart-1: #60a5fa;
+        --chart-2: #22d3ee;
+        --chart-3: #a78bfa;
+        --chart-4: #fbbf24;
+        --chart-5: #f472b6;
+        --chart-6: #818cf8;
+      }
+    }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+    .svg-part { cursor: pointer; transition: opacity 0.15s ease, stroke-width 0.15s ease, fill 0.15s ease; }
+    .svg-part:hover { opacity: 0.92; }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .armor-face { cursor: pointer; transition: filter 0.15s ease, stroke-width 0.15s ease; }
+    .armor-face:hover { filter: brightness(1.12); }
+    .term-highlight {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    @media print {
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-medium px-2.5 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">
+            <span>Amagi: The Long Journey</span>
+            <span>·</span>
+            <span>spaceD Docs Reference</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Naval Terminology Field Guide</h1>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+            A visual, plain-English guide to every naval term used across your game's design docs — ship anatomy, ship classes, movement, weapons, armor, and fleet operations.
+          </p>
+        </div>
+        <div class="flex flex-col gap-2 min-w-[220px] w-full sm:w-auto no-print">
+          <input
+            id="globalSearch"
+            type="search"
+            placeholder="Search terms (e.g. bow, keel, flak)..."
+            class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+          />
+          <div id="searchCount" class="text-xs text-[var(--muted-foreground)] text-right hidden"></div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex gap-2 overflow-x-auto pb-1 pt-2 border-t border-[var(--card-border)] no-print" role="tablist" aria-label="Guide sections">
+        <button class="tab-btn whitespace-nowrap text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] transition" data-tab="anatomy" aria-selected="true">1. Ship Anatomy</button>
+        <button class="tab-btn whitespace-nowrap text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] transition" data-tab="classes" aria-selected="false">2. Ship Classes</button>
+        <button class="tab-btn whitespace-nowrap text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] transition" data-tab="movement" aria-selected="false">3. Movement &amp; Formations</button>
+        <button class="tab-btn whitespace-nowrap text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] transition" data-tab="combat" aria-selected="false">4. Weapons &amp; Armor</button>
+        <button class="tab-btn whitespace-nowrap text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] transition" data-tab="glossary" aria-selected="false">5. Full Glossary</button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: SHIP ANATOMY -->
+    <section id="tab-anatomy" class="tab-panel space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Interactive Diagrams -->
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-semibold">Interactive Ship Anatomy</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Click any part on the frigate diagrams to inspect its definition and game usage.</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button id="viewTopBtn" class="text-xs font-medium px-2.5 py-1 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">Top-Down (Plan)</button>
+              <button id="viewSideBtn" class="text-xs font-medium px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">Side (Profile)</button>
+            </div>
+          </div>
+
+          <!-- Top-down SVG -->
+          <div id="diagramTop" class="w-full overflow-x-auto rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2">
+            <svg viewBox="0 0 720 340" class="w-full h-auto min-w-[520px]" role="img" aria-label="Top-down view of a warship showing bow, stern, port, starboard, waist, bridge, broadside, and turrets">
+              <!-- Grid lines -->
+              <line x1="60" y1="170" x2="660" y2="170" stroke="var(--border)" stroke-dasharray="6 4" stroke-width="1"/>
+              <line x1="360" y1="25" x2="360" y2="315" stroke="var(--border)" stroke-dasharray="6 4" stroke-width="1"/>
+
+              <!-- Direction badges -->
+              <text x="58" y="160" fill="var(--muted-foreground)" font-size="12" font-weight="600" text-anchor="middle">FWD</text>
+              <text x="662" y="160" fill="var(--muted-foreground)" font-size="12" font-weight="600" text-anchor="middle">AFT</text>
+
+              <!-- Port & Starboard bands -->
+              <rect class="svg-part" data-part="port" x="150" y="34" width="420" height="44" rx="8" fill="var(--error)" fill-opacity="0.14" stroke="var(--error)" stroke-width="1.5"/>
+              <text class="svg-part" data-part="port" x="360" y="61" fill="var(--error)" font-size="13" font-weight="700" text-anchor="middle">PORT (Left side when facing bow)</text>
+
+              <rect class="svg-part" data-part="starboard" x="150" y="262" width="420" height="44" rx="8" fill="var(--success)" fill-opacity="0.14" stroke="var(--success)" stroke-width="1.5"/>
+              <text class="svg-part" data-part="starboard" x="360" y="289" fill="var(--success)" font-size="13" font-weight="700" text-anchor="middle">STARBOARD (Right side when facing bow)</text>
+
+              <!-- Hull outline (facing LEFT like the repo's port/plan convention!) -->
+              <path class="svg-part" data-part="hull" d="M 95,170 L 185,120 L 310,108 L 510,108 L 575,128 L 575,212 L 510,232 L 310,232 L 185,220 Z" fill="var(--card)" stroke="var(--foreground)" stroke-width="2"/>
+
+              <!-- Bow / Prow -->
+              <path class="svg-part" data-part="bow" d="M 95,170 L 185,120 L 210,120 L 210,220 L 185,220 Z" fill="var(--chart-1)" fill-opacity="0.32" stroke="var(--chart-1)" stroke-width="2"/>
+              <text class="svg-part" data-part="bow" x="155" y="174" fill="var(--foreground)" font-size="12" font-weight="700" text-anchor="middle">Bow</text>
+
+              <!-- Waist / Midships -->
+              <rect class="svg-part" data-part="waist" x="300" y="112" width="130" height="116" fill="var(--chart-3)" fill-opacity="0.16" stroke="var(--chart-3)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text class="svg-part" data-part="waist" x="365" y="130" fill="var(--foreground)" font-size="12" font-weight="600" text-anchor="middle">Waist / Midships</text>
+
+              <!-- Broadside flank highlights -->
+              <rect class="svg-part" data-part="broadside" x="235" y="96" width="230" height="12" rx="3" fill="var(--warning)" fill-opacity="0.45" stroke="var(--warning)" stroke-width="1.5"/>
+              <rect class="svg-part" data-part="broadside" x="235" y="232" width="230" height="12" rx="3" fill="var(--warning)" fill-opacity="0.45" stroke="var(--warning)" stroke-width="1.5"/>
+              <text class="svg-part" data-part="broadside" x="350" y="92" fill="var(--muted-foreground)" font-size="12" text-anchor="middle">Flank / Broadside</text>
+
+              <!-- Forward Turrets (A & B) -->
+              <g class="svg-part" data-part="turret">
+                <circle cx="242" cy="170" r="14" fill="var(--chart-2)" fill-opacity="0.4" stroke="var(--chart-2)" stroke-width="2"/>
+                <line x1="230" y1="166" x2="205" y2="166" stroke="var(--foreground)" stroke-width="3"/>
+                <line x1="230" y1="174" x2="205" y2="174" stroke="var(--foreground)" stroke-width="3"/>
+                <circle cx="282" cy="170" r="15" fill="var(--chart-2)" fill-opacity="0.4" stroke="var(--chart-2)" stroke-width="2"/>
+                <line x1="270" y1="165" x2="245" y2="165" stroke="var(--foreground)" stroke-width="3"/>
+                <line x1="270" y1="175" x2="245" y2="175" stroke="var(--foreground)" stroke-width="3"/>
+              </g>
+
+              <!-- VLS / Launch cells -->
+              <g class="svg-part" data-part="vls">
+                <rect x="315" y="140" width="42" height="60" rx="4" fill="var(--chart-5)" fill-opacity="0.3" stroke="var(--chart-5)" stroke-width="1.5"/>
+                <circle cx="326" cy="153" r="3" fill="var(--foreground)"/>
+                <circle cx="346" cy="153" r="3" fill="var(--foreground)"/>
+                <circle cx="326" cy="170" r="3" fill="var(--foreground)"/>
+                <circle cx="346" cy="170" r="3" fill="var(--foreground)"/>
+                <circle cx="326" cy="187" r="3" fill="var(--foreground)"/>
+                <circle cx="346" cy="187" r="3" fill="var(--foreground)"/>
+              </g>
+
+              <!-- Bridge / Superstructure -->
+              <rect class="svg-part" data-part="superstructure" x="392" y="144" width="66" height="52" rx="6" fill="var(--chart-4)" fill-opacity="0.38" stroke="var(--chart-4)" stroke-width="2"/>
+              <text class="svg-part" data-part="superstructure" x="425" y="174" fill="var(--foreground)" font-size="12" font-weight="600" text-anchor="middle">Bridge</text>
+
+              <!-- Stern & Transom -->
+              <path class="svg-part" data-part="stern" d="M 520,111 L 575,128 L 575,212 L 520,229 Z" fill="var(--chart-6)" fill-opacity="0.28" stroke="var(--chart-6)" stroke-width="2"/>
+              <line class="svg-part" data-part="transom" x1="575" y1="128" x2="575" y2="212" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"/>
+              <text class="svg-part" data-part="stern" x="546" y="174" fill="var(--foreground)" font-size="12" font-weight="700" text-anchor="middle">Stern</text>
+
+              <!-- Twin Drives -->
+              <g class="svg-part" data-part="drives">
+                <rect x="577" y="138" width="32" height="22" rx="3" fill="var(--accent)" fill-opacity="0.45" stroke="var(--foreground)" stroke-width="1.5"/>
+                <rect x="577" y="180" width="32" height="22" rx="3" fill="var(--accent)" fill-opacity="0.45" stroke="var(--foreground)" stroke-width="1.5"/>
+              </g>
+
+              <!-- Beam arrow -->
+              <g class="svg-part" data-part="beam">
+                <line x1="482" y1="108" x2="482" y2="232" stroke="var(--foreground)" stroke-width="1.5"/>
+                <polygon points="482,108 477,118 487,118" fill="var(--foreground)"/>
+                <polygon points="482,232 477,222 487,222" fill="var(--foreground)"/>
+                <text x="498" y="174" fill="var(--foreground)" font-size="12" font-weight="600">Beam</text>
+              </g>
+
+              <!-- Labels -->
+              <text class="svg-part" data-part="turret" x="255" y="136" fill="var(--muted-foreground)" font-size="12" text-anchor="middle">Turrets</text>
+              <text class="svg-part" data-part="vls" x="336" y="218" fill="var(--muted-foreground)" font-size="12" text-anchor="middle">VLS</text>
+              <text class="svg-part" data-part="transom" x="625" y="124" fill="var(--primary)" font-size="12" font-weight="600" text-anchor="middle">Transom</text>
+              <text class="svg-part" data-part="drives" x="628" y="174" fill="var(--muted-foreground)" font-size="12" text-anchor="middle">Drives</text>
+              <text x="155" y="248" fill="var(--muted-foreground)" font-size="12" text-anchor="middle">Bow faces left</text>
+            </svg>
+          </div>
+
+          <!-- Side SVG (hidden initially) -->
+          <div id="diagramSide" class="hidden w-full overflow-x-auto rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2">
+            <svg viewBox="0 0 720 340" class="w-full h-auto min-w-[520px]" role="img" aria-label="Side profile view of a warship showing dorsal, ventral, keel, armor belt, bridge, mast, pylon, and ventral turret">
+              <!-- Dorsal / Ventral bands -->
+              <rect class="svg-part" data-part="dorsal" x="150" y="28" width="420" height="36" rx="8" fill="var(--chart-1)" fill-opacity="0.16" stroke="var(--chart-1)" stroke-width="1.5"/>
+              <text class="svg-part" data-part="dorsal" x="360" y="51" fill="var(--chart-1)" font-size="13" font-weight="700" text-anchor="middle">DORSAL (Top / Upper side)</text>
+
+              <rect class="svg-part" data-part="ventral" x="150" y="274" width="420" height="36" rx="8" fill="var(--chart-5)" fill-opacity="0.16" stroke="var(--chart-5)" stroke-width="1.5"/>
+              <text class="svg-part" data-part="ventral" x="360" y="297" fill="var(--chart-5)" font-size="13" font-weight="700" text-anchor="middle">VENTRAL (Bottom / Belly side)</text>
+
+              <!-- Hull side profile -->
+              <path class="svg-part" data-part="hull" d="M 88,185 L 165,152 L 520,152 L 575,168 L 575,216 L 520,232 L 195,232 Z" fill="var(--card)" stroke="var(--foreground)" stroke-width="2"/>
+
+              <!-- Bow -->
+              <path class="svg-part" data-part="bow" d="M 88,185 L 165,152 L 200,152 L 200,232 L 195,232 Z" fill="var(--chart-1)" fill-opacity="0.3" stroke="var(--chart-1)" stroke-width="2"/>
+              <text class="svg-part" data-part="bow" x="148" y="196" fill="var(--foreground)" font-size="12" font-weight="700" text-anchor="middle">Bow</text>
+
+              <!-- Armor belt -->
+              <rect class="svg-part" data-part="belt" x="200" y="176" width="335" height="24" rx="2" fill="var(--warning)" fill-opacity="0.38" stroke="var(--warning)" stroke-width="2"/>
+              <text class="svg-part" data-part="belt" x="368" y="193" fill="var(--foreground)" font-size="12" font-weight="600" text-anchor="middle">Armor Belt</text>
+
+              <!-- Keel -->
+              <line class="svg-part" data-part="keel" x1="195" y1="234" x2="520" y2="234" stroke="var(--error)" stroke-width="6" stroke-linecap="round"/>
+              <text class="svg-part" data-part="keel" x="355" y="256" fill="var(--error)" font-size="12" font-weight="700" text-anchor="middle">Keel (structural spine along the bottom)</text>
+
+              <!-- Superstructure / Command Tower -->
+              <path class="svg-part" data-part="superstructure" d="M 380,152 L 395,108 L 465,108 L 485,152 Z" fill="var(--chart-4)" fill-opacity="0.38" stroke="var(--chart-4)" stroke-width="2"/>
+              <text class="svg-part" data-part="superstructure" x="431" y="135" fill="var(--foreground)" font-size="12" font-weight="600" text-anchor="middle">Bridge</text>
+
+              <!-- Mast / Pylon -->
+              <g class="svg-part" data-part="mast">
+                <line x1="448" y1="108" x2="462" y2="72" stroke="var(--foreground)" stroke-width="3"/>
+                <circle cx="462" cy="70" r="4" fill="var(--warning)"/>
+                <line x1="418" y1="108" x2="418" y2="86" stroke="var(--foreground)" stroke-width="3"/>
+                <text x="498" y="84" fill="var(--foreground)" font-size="12" font-weight="600">Masts / Pylon</text>
+              </g>
+
+              <!-- Superfiring Dorsal Turrets -->
+              <g class="svg-part" data-part="turret">
+                <rect x="220" y="136" width="32" height="16" rx="3" fill="var(--chart-2)" fill-opacity="0.45" stroke="var(--chart-2)" stroke-width="1.5"/>
+                <line x1="220" y1="142" x2="188" y2="142" stroke="var(--foreground)" stroke-width="3"/>
+                <rect x="268" y="122" width="34" height="18" rx="3" fill="var(--chart-2)" fill-opacity="0.45" stroke="var(--chart-2)" stroke-width="1.5"/>
+                <rect x="262" y="140" width="46" height="12" fill="var(--card)" stroke="var(--foreground)" stroke-width="1.5"/>
+                <line x1="268" y1="130" x2="232" y2="130" stroke="var(--foreground)" stroke-width="3"/>
+                <!-- Ventral Turret C -->
+                <rect x="228" y="234" width="34" height="16" rx="3" fill="var(--chart-2)" fill-opacity="0.45" stroke="var(--chart-2)" stroke-width="1.5"/>
+                <line x1="228" y1="242" x2="195" y2="242" stroke="var(--foreground)" stroke-width="3"/>
+              </g>
+
+              <!-- Drives -->
+              <rect class="svg-part" data-part="drives" x="577" y="172" width="38" height="36" rx="3" fill="var(--accent)" fill-opacity="0.45" stroke="var(--foreground)" stroke-width="1.5"/>
+              <text class="svg-part" data-part="drives" x="646" y="194" fill="var(--muted-foreground)" font-size="12" text-anchor="middle">Drives</text>
+              <text class="svg-part" data-part="turret" x="210" y="114" fill="var(--muted-foreground)" font-size="12" text-anchor="middle">Dorsal turrets</text>
+              <text class="svg-part" data-part="turret" x="180" y="262" fill="var(--muted-foreground)" font-size="12" text-anchor="middle">Ventral turret</text>
+            </svg>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            <strong>Quick memory trick:</strong> Face forward (toward the <strong>bow</strong>). <strong>Port</strong> has 4 letters like <strong>left</strong> (red). <strong>Starboard</strong> is right (green). <strong>Dorsal</strong> is like a shark's dorsal fin (top). <strong>Ventral</strong> is the belly (bottom).
+          </p>
+        </div>
+
+        <!-- Inspector Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Selected Part</div>
+            <div id="partBadge" class="inline-flex text-xs font-medium px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">Orientation</div>
+            <h3 id="partTitle" class="text-xl font-bold">Bow (Prow / Forward)</h3>
+            <p id="partDef" class="text-sm text-[var(--foreground)] leading-relaxed">
+              The front end of a ship. In naval terms, "forward" means toward the bow.
+            </p>
+            <div class="pt-3 border-t border-[var(--card-border)] space-y-1">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">In Amagi: The Long Journey</div>
+              <p id="partGame" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Your strongest armor face (4,000 HP on the example cruiser). Ships must also point their bow toward their destination before a hyperspace jump.
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-[var(--card-border)]">
+            <div class="text-xs font-medium text-[var(--muted-foreground)]">Jump to anatomy term:</div>
+            <div id="anatomyQuickButtons" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anatomy Terms Grid -->
+      <div id="anatomyGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- TAB 2: SHIP CLASSES -->
+    <section id="tab-classes" class="tab-panel hidden space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold">Ship Classes: From Scout to Mothership</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Bars show relative length (log scale so a 12 m scout and 5,000 m Amagi both fit). Data from <code>fleet.md</code>.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <span class="px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">Under Cruiser = Free Repairs</span>
+            <span class="px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">Battlecruiser+ = Own Jump Drive &amp; Capturable</span>
+          </div>
+        </div>
+
+        <div id="classChart" class="space-y-2"></div>
+      </div>
+
+      <!-- Hull Classification Codes -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+        <h3 class="text-base font-semibold">Hull Code Prefixes Used in Your Roster</h3>
+        <p class="text-xs text-[var(--muted-foreground)]">These abbreviations come from real-world US Navy hull classification symbols (e.g., <code>BB-01 Nagato</code>, <code>CVA-01 Shōkaku</code>).</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 text-xs" id="hullCodesGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MOVEMENT & FORMATIONS -->
+    <section id="tab-movement" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- 3D Axes Diagram -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <h2 class="text-lg font-semibold">3D Orientation: Roll, Pitch &amp; Yaw</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Space ships move like a mix of submarines and aircraft. These three words describe how a ship turns.</p>
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2 overflow-x-auto">
+            <svg viewBox="0 0 520 260" class="w-full h-auto min-w-[380px]" role="img" aria-label="3D rotation axes: Roll, Pitch, and Yaw">
+              <!-- Ship silhouette -->
+              <polygon points="150,130 220,108 355,112 375,130 355,148 220,152" fill="var(--card)" stroke="var(--foreground)" stroke-width="2"/>
+              <line x1="80" y1="130" x2="430" y2="130" stroke="var(--chart-1)" stroke-width="2" stroke-dasharray="5 4"/>
+              <!-- Roll arrow -->
+              <path d="M 122,102 A 28,28 0 1,1 122,158" fill="none" stroke="var(--chart-1)" stroke-width="2.5"/>
+              <polygon points="122,158 114,148 128,150" fill="var(--chart-1)"/>
+              <text x="68" y="96" fill="var(--chart-1)" font-size="12" font-weight="700">ROLL (Bank)</text>
+              <text x="68" y="176" fill="var(--muted-foreground)" font-size="12">Rotate breached</text>
+              <text x="68" y="191" fill="var(--muted-foreground)" font-size="12">face away</text>
+
+              <!-- Yaw axis -->
+              <line x1="265" y1="30" x2="265" y2="230" stroke="var(--chart-2)" stroke-width="2" stroke-dasharray="5 4"/>
+              <path d="M 235,58 A 32,12 0 1,1 295,58" fill="none" stroke="var(--chart-2)" stroke-width="2.5"/>
+              <polygon points="295,58 286,52 287,64" fill="var(--chart-2)"/>
+              <text x="310" y="54" fill="var(--chart-2)" font-size="12" font-weight="700">YAW (Heading)</text>
+              <text x="310" y="69" fill="var(--muted-foreground)" font-size="12">Turn left/right</text>
+
+              <!-- Pitch axis -->
+              <path d="M 405,100 A 38,38 0 0,1 405,160" fill="none" stroke="var(--chart-3)" stroke-width="2.5"/>
+              <polygon points="405,100 397,108 409,110" fill="var(--chart-3)"/>
+              <text x="415" y="128" fill="var(--chart-3)" font-size="12" font-weight="700">PITCH</text>
+              <text x="415" y="144" fill="var(--muted-foreground)" font-size="12">Nose up/down</text>
+            </svg>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)]">
+              <strong class="text-[var(--foreground)]">Heading / Bearing</strong>
+              <p class="text-[var(--muted-foreground)] mt-0.5">The compass direction a ship's bow points (<em>heading</em>) or the direction to another object (<em>bearing</em>).</p>
+            </div>
+            <div class="p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)]">
+              <strong class="text-[var(--foreground)]">Jump Alignment</strong>
+              <p class="text-[var(--muted-foreground)] mt-0.5">Pointing the bow directly at the destination in 3D before jumping—can expose a weak stern or dorsal face.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formations Diagram -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-semibold">Candidate Fleet Formations</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">How fleets arrange themselves in 3D space (<code>fleet.md</code>).</p>
+            </div>
+            <select id="formationSelect" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option value="line">Line</option>
+              <option value="wall">Wall</option>
+              <option value="wedge">Wedge</option>
+              <option value="sphere">Sphere / Shell</option>
+              <option value="escort">Escort / Screen</option>
+              <option value="carrier">Carrier Group</option>
+            </select>
+          </div>
+
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2">
+            <svg id="formationSvg" viewBox="0 0 420 200" class="w-full h-auto" role="img" aria-label="Fleet formation diagram"></svg>
+          </div>
+          <p id="formationDesc" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Movement Glossary Grid -->
+      <div id="movementGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- TAB 4: WEAPONS & ARMOR -->
+    <section id="tab-combat" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Interactive Directional Armor -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-semibold">Directional Armor (Example Cruiser)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Total 15,000 armor HP from <code>combat.md</code>. Click a face to see why facing matters.</p>
+            </div>
+            <span id="armorReadout" class="text-xs font-mono font-semibold px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">Forward: 4,000 HP</span>
+          </div>
+
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-2 overflow-x-auto">
+            <svg viewBox="0 0 500 260" class="w-full h-auto min-w-[360px]" role="img" aria-label="Six-face directional armor diagram">
+              <!-- Top-down cruiser box -->
+              <text x="170" y="24" fill="var(--muted-foreground)" font-size="12" font-weight="600" text-anchor="middle">Top-Down Facing</text>
+              <!-- Forward -->
+              <polygon class="armor-face" data-face="forward" points="110,60 230,60 205,98 135,98" fill="var(--success)" fill-opacity="0.45" stroke="var(--foreground)" stroke-width="1.5"/>
+              <text x="170" y="84" fill="var(--foreground)" font-size="12" font-weight="700" text-anchor="middle">FWD 4,000</text>
+              <!-- Aft -->
+              <polygon class="armor-face" data-face="aft" points="110,220 230,220 205,182 135,182" fill="var(--error)" fill-opacity="0.45" stroke="var(--foreground)" stroke-width="1.5"/>
+              <text x="170" y="206" fill="var(--foreground)" font-size="12" font-weight="700" text-anchor="middle">AFT 1,500</text>
+              <!-- Port -->
+              <polygon class="armor-face" data-face="port" points="110,60 135,98 135,182 110,220" fill="var(--warning)" fill-opacity="0.4" stroke="var(--foreground)" stroke-width="1.5"/>
+              <text x="82" y="144" fill="var(--foreground)" font-size="12" font-weight="600" text-anchor="middle">Port 3k</text>
+              <!-- Starboard -->
+              <polygon class="armor-face" data-face="starboard" points="230,60 205,98 205,182 230,220" fill="var(--warning)" fill-opacity="0.4" stroke="var(--foreground)" stroke-width="1.5"/>
+              <text x="262" y="144" fill="var(--foreground)" font-size="12" font-weight="600" text-anchor="middle">Stbd 3k</text>
+              <!-- Ship center -->
+              <rect x="135" y="98" width="70" height="84" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>
+              <text x="170" y="144" fill="var(--muted-foreground)" font-size="12" text-anchor="middle">Hull</text>
+
+              <!-- Dorsal & Ventral stack -->
+              <text x="395" y="24" fill="var(--muted-foreground)" font-size="12" font-weight="600" text-anchor="middle">Vertical Faces</text>
+              <rect class="armor-face" data-face="dorsal" x="330" y="64" width="130" height="58" rx="8" fill="var(--chart-1)" fill-opacity="0.4" stroke="var(--foreground)" stroke-width="1.5"/>
+              <text x="395" y="98" fill="var(--foreground)" font-size="12" font-weight="700" text-anchor="middle">Dorsal: 2,000</text>
+
+              <rect class="armor-face" data-face="ventral" x="330" y="156" width="130" height="58" rx="8" fill="var(--error)" fill-opacity="0.4" stroke="var(--foreground)" stroke-width="1.5"/>
+              <text x="395" y="190" fill="var(--foreground)" font-size="12" font-weight="700" text-anchor="middle">Ventral: 1,500</text>
+            </svg>
+          </div>
+          <p id="armorDesc" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            <strong>Forward (4,000 HP):</strong> Turning the bow toward an enemy puts the thickest armor in the line of fire—ideal for advancing or tanking hits.
+          </p>
+        </div>
+
+        <!-- Turret Traverse & Arcs -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <h2 class="text-lg font-semibold">Turret Traverse Speed &amp; Firing Arc</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Illustrative speeds from <code>combat.md</code>. Fast fighters cross a heavy gun's sightline before it catches up.</p>
+          <div id="traverseChart" class="space-y-2.5 pt-1"></div>
+          <div class="p-3 rounded-lg border border-[var(--card-border)] bg-[var(--background)] text-xs text-[var(--muted-foreground)] leading-relaxed">
+            <strong class="text-[var(--foreground)]">Arc of fire:</strong> The wedge-shaped angle a turret can shoot into without hitting its own hull or running past its rotation stop. A <strong>spinal mount</strong> has almost no arc—you aim the whole ship!
+          </div>
+        </div>
+      </div>
+
+      <!-- Damage Multipliers Matrix -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-semibold">Candidate Weapon Damage Multipliers</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">From <code>combat.md</code>. Green = strong (&gt;100%), muted = neutral (100%), red = weak (&lt;100%).</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse min-w-[460px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+                <th class="text-left py-2 px-3 font-semibold">Weapon</th>
+                <th class="text-center py-2 px-3 font-semibold">vs. Shield</th>
+                <th class="text-center py-2 px-3 font-semibold">vs. Armor</th>
+                <th class="text-center py-2 px-3 font-semibold">vs. Hull</th>
+                <th class="text-left py-2 px-3 font-semibold">Best Role</th>
+              </tr>
+            </thead>
+            <tbody id="multiplierTable" class="divide-y divide-[var(--card-border)] text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Combat Glossary Grid -->
+      <div id="combatGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- TAB 5: FULL GLOSSARY -->
+    <section id="tab-glossary" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-semibold">Complete Searchable Glossary</h2>
+        <div class="flex flex-wrap gap-1.5" id="glossaryFilters"></div>
+      </div>
+      <div id="fullGlossaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-xs text-[var(--muted-foreground)] text-center pt-2 pb-4 border-t border-[var(--card-border)]">
+      Built directly from the design docs in <code>cascul-blip/spaceD</code> (<code>README.md</code>, <code>combat.md</code>, <code>fleet.md</code>, <code>industry.md</code>, <code>act-1.md</code>, <code>fleet-gallery.md</code>, <code>akizuki/README.md</code>).
+    </footer>
+  </div>
+
+  <script>
+    const ANATOMY_PARTS = {
+      bow: {
+        label: "Bow / Prow / Forward",
+        cat: "Orientation",
+        def: "The front end of a ship. 'Forward' (fwd) means toward the bow. 'Prow' is a poetic/architectural word for the very front tip.",
+        game: "Strongest armor face (4,000 HP on the example cruiser). Jump-capable ships must point their bow at the destination before jumping."
+      },
+      stern: {
+        label: "Stern / Aft",
+        cat: "Orientation",
+        def: "The back end of a ship. 'Aft' means toward the stern; 'astern' means behind the ship.",
+        game: "Weakest horizontal armor face (1,500 HP on the example cruiser) and where the engines sit. A retreating battleship aligning for a jump often exposes its stern."
+      },
+      port: {
+        label: "Port",
+        cat: "Orientation",
+        def: "The left side of a ship when you are standing inside facing the bow. Memory trick: 'port' and 'left' both have 4 letters.",
+        game: "Shown in red on real ships and on Akizuki's port profile. In the game's cruiser armor example, port has 3,000 HP."
+      },
+      starboard: {
+        label: "Starboard",
+        cat: "Orientation",
+        def: "The right side of a ship when facing the bow. Comes from Old English 'steorbord' (steering oar side).",
+        game: "Matches port armor (3,000 HP on the example cruiser). Weapons and damage are tracked separately per side."
+      },
+      dorsal: {
+        label: "Dorsal",
+        cat: "Orientation",
+        def: "The top / upper surface of a ship (like a shark's dorsal fin). In space, where there is no gravity, dorsal means 'deck-up' in the ship's own frame.",
+        game: "Example cruiser dorsal armor is 2,000 HP. Diving toward a lower jump point can expose a ship's dorsal face to enemies above."
+      },
+      ventral: {
+        label: "Ventral",
+        cat: "Orientation",
+        def: "The bottom / underside / belly of a ship.",
+        game: "Often weaker (1,500 HP on the example cruiser). Bombers can fly underneath to crack ventral armor after beam frigates strip shields."
+      },
+      hull: {
+        label: "Hull",
+        cat: "Structure",
+        def: "The main watertight (in space: airtight) body or frame of a vessel—everything below the superstructure.",
+        game: "The final health pool beneath shields and directional armor. When hull reaches 0%, the ship is destroyed and detonates."
+      },
+      keel: {
+        label: "Keel",
+        cat: "Structure",
+        def: "The heavy central backbone beam running along the very bottom of a ship from bow to stern.",
+        game: "Used in Amagi's lore ('name stamped into the keel plates') and on Akizuki's ventral inspection bays ('keel bays')."
+      },
+      beam: {
+        label: "Beam",
+        cat: "Dimension",
+        def: "The widest width of a ship, measured from port side to starboard side. (Different from 'beam weapon'!)",
+        game: "Used in the ship modeling pipeline docs to compare orthographic width across paintings and 3D renders."
+      },
+      waist: {
+        label: "Waist / Midships",
+        cat: "Section",
+        def: "The middle section of a ship along its length, between the forward hull and the stern.",
+        game: "On Akizuki, the 'waist platforms' hold the midship point-defense mounts and radiator louvers."
+      },
+      broadside: {
+        label: "Broadside / Flank",
+        cat: "Combat",
+        def: "The side of a ship (flank), or the act of firing all weapons along one side at once (a broadside).",
+        game: "Sarvan Mantle frigates use broadside guns. Keeping enemies off your flanks protects weaker side armor and engines."
+      },
+      belt: {
+        label: "Armor Belt",
+        cat: "Protection",
+        def: "A thick horizontal strip of armor wrapped around the sides of a warship to protect vital machinery and reactors.",
+        game: "Amagi features two raised outer armor belts framing its recessed city valley."
+      },
+      transom: {
+        label: "Transom",
+        cat: "Structure",
+        def: "The flat, vertical surface closing off the very back end of a ship's stern.",
+        game: "Referenced in Akizuki's stern review ('direct aft / transom' camera view)."
+      },
+      superstructure: {
+        label: "Bridge / Superstructure",
+        cat: "Structure",
+        def: "The raised structure built on top of the main deck. The 'bridge' is the command room where officers steer and fight the ship.",
+        game: "Often sits high with clear sightlines over forward turrets (Akizuki raised both bridge window rows so Turret B wouldn't block them)."
+      },
+      mast: {
+        label: "Mast / Pylon",
+        cat: "Structure",
+        def: "Tall vertical towers or poles rising above the bridge to carry sensors, radar dishes, antennas, and warning beacons.",
+        game: "Akizuki's twin sensor masts and communications pylon carry amber beacons above the command tower."
+      },
+      turret: {
+        label: "Turret / Battery",
+        cat: "Weapons",
+        def: "A rotating armored gun housing (turret). A 'battery' is a group of guns or missile launchers that work together.",
+        game: "Turrets have traverse speeds (deg/s) and firing arcs. 'Superfiring' turrets step up in height so the back one can shoot over the front one."
+      },
+      vls: {
+        label: "Vertical Launch Cells (VLS)",
+        cat: "Weapons",
+        def: "Flush grid of armored tubes in the hull that pop missiles straight out before they ignite and steer toward a target.",
+        game: "Matches combat.md's missile choreography: 'Eject missiles outward from launch cells in rapid sequence. Ignite once clear of the hull.'"
+      },
+      drives: {
+        label: "Drives / Thrusters",
+        cat: "Propulsion",
+        def: "Main engines ('drives') push the ship forward. Small 'maneuvering thrusters' nudge, rotate, and stabilize the hull in 3D.",
+        game: "Large hulls turn with thrusters and brake before arrival. Disabling engines stops movement; disabling thrusters ruins turning."
+      }
+    };
+
+    const SHIP_CLASSES = [
+      { code: "SC", name: "Scout", example: "Suzume", len: 12, speed: 500, turn: 1, role: "Fast recon, resource detection, breaks contact." },
+      { code: "FTR", name: "Fighter", example: "Tsubame / Shiden", len: 22, speed: 380, turn: 2, role: "Air superiority, hunts bombers & exposed subsystems." },
+      { code: "BMB", name: "Bomber", example: "Raiden / Tenrai", len: 40, speed: 280, turn: 3, role: "Anti-warship torpedo runs, strikes ventral armor." },
+      { code: "CV", name: "Corvette", example: "Kagerō / Inazuma", len: 80, speed: 220, turn: 4, role: "Fast small warship; screens capitals & hunts strike craft." },
+      { code: "FF", name: "Frigate", example: "Akizuki / Fubuki", len: 185, speed: 150, turn: 7, role: "Specialized escort (assault, flak, missile, beam, support)." },
+      { code: "DD", name: "Destroyer", example: "Murakumo / Shimakaze", len: 365, speed: 110, turn: 10, role: "Fast gun/missile screen that punishes frigates. Largest free-repair class." },
+      { code: "CL / CA / CG", name: "Cruiser", example: "Sendai / Takao / Mogami", len: 620, speed: 80, turn: 14, role: "Multi-role backbone ship leading battle groups. Paid repairs only." },
+      { code: "CVL / CVA", name: "Carrier", example: "Ryūjō / Shōkaku", len: 975, speed: 55, turn: 20, role: "Mobile hangar that docks, jumps, and launches strike craft." },
+      { code: "CB", name: "Battlecruiser", example: "Kongō", len: 950, speed: 68, turn: 18, role: "Battleship firepower & cruiser speed, thinner armor. Own jump drive." },
+      { code: "BB", name: "Battleship", example: "Nagato / Musashi", len: 1650, speed: 45, turn: 25, role: "Heavy line ship for long-range bombardment and soaking fire." },
+      { code: "DN", name: "Dreadnought", example: "Susanoo", len: 2200, speed: 35, turn: 30, role: "Super-heavy capital ship with massive batteries & huge blast radius." },
+      { code: "MS", name: "Mothership", example: "Amagi", len: 3750, speed: 20, turn: 45, role: "Mobile city, shipyard, HQ, and late-game superheavy warship (2,500–5,000 m)." }
+    ];
+
+    const HULL_CODES = [
+      { code: "SC", meaning: "Scout / Recon" },
+      { code: "FTR", meaning: "Fighter (Strike Craft)" },
+      { code: "BMB", meaning: "Bomber (Strike Craft)" },
+      { code: "CV", meaning: "Corvette (light escort)" },
+      { code: "FF", meaning: "Frigate (escort)" },
+      { code: "DD", meaning: "Destroyer" },
+      { code: "CL", meaning: "Light Cruiser" },
+      { code: "CA", meaning: "Heavy Cruiser" },
+      { code: "CG", meaning: "Guided Missile Cruiser" },
+      { code: "CB", meaning: "Battlecruiser" },
+      { code: "CVL", meaning: "Light Carrier" },
+      { code: "CVA", meaning: "Attack / Fleet Carrier" },
+      { code: "BB", meaning: "Battleship" },
+      { code: "DN", meaning: "Dreadnought" },
+      { code: "MS", meaning: "Mothership" },
+      { code: "HAR / SAL / SYD", meaning: "Harvester / Salvage / Shipyard" }
+    ];
+
+    const FORMATIONS = {
+      line: {
+        desc: "<strong>Line (Battle Line):</strong> Ships spread side-by-side or nose-to-tail so their broadsides or forward guns share a clean firing lane.",
+        nodes: [[90,100,"C"],[150,100,"C"],[210,100,"B"],[270,100,"C"],[330,100,"C"]]
+      },
+      wall: {
+        desc: "<strong>Wall:</strong> A flat vertical/horizontal curtain of ships facing the same direction so every bow points toward the enemy at once.",
+        nodes: [[150,55,"F"],[210,55,"F"],[270,55,"F"],[150,105,"D"],[210,105,"B"],[270,105,"D"],[150,155,"F"],[210,155,"F"],[270,155,"F"]]
+      },
+      wedge: {
+        desc: "<strong>Wedge (Spearhead):</strong> Pointed V-shape for punching through an enemy line while letting rear wings fire forward around the leader.",
+        nodes: [[210,45,"B"],[165,88,"C"],[255,88,"C"],[120,132,"D"],[300,132,"D"],[210,115,"F"]]
+      },
+      sphere: {
+        desc: "<strong>Sphere / Shell:</strong> Escorts wrap all the way around a fragile target in 3D—protecting top, bottom, flanks, and stern from bombers.",
+        nodes: [[210,100,"M"],[210,36,"F"],[210,164,"F"],[130,68,"F"],[290,68,"F"],[130,132,"F"],[290,132,"F"],[112,100,"D"],[308,100,"D"]]
+      },
+      escort: {
+        desc: "<strong>Escort / Screen:</strong> Smaller anti-fighter/flak ships fly in a protective ring ahead of and beside high-value ships (like harvesters or battleships).",
+        nodes: [[210,100,"M"],[145,55,"F"],[275,55,"F"],[145,145,"F"],[275,145,"F"],[210,42,"D"]]
+      },
+      carrier: {
+        desc: "<strong>Carrier Group:</strong> A fleet carrier stays protected in the rear-center while cruisers, destroyers, and flak frigates shield it and strike craft sortie outward.",
+        nodes: [[210,120,"CV"],[140,85,"C"],[280,85,"C"],[180,45,"F"],[240,45,"F"],[105,135,"D"],[315,135,"D"]]
+      }
+    };
+
+    const ARMOR_FACES = {
+      forward: "<strong>Forward (4,000 HP):</strong> Turning the bow toward an enemy puts the thickest armor in the line of fire—ideal for advancing or tanking hits.",
+      aft: "<strong>Aft (1,500 HP):</strong> Very thin armor protecting the engines. Turning your back to align a hyperspace jump can be deadly without escorts.",
+      port: "<strong>Port (3,000 HP):</strong> Solid side protection. If this face gets breached, rotate the ship to show the intact starboard face instead.",
+      starboard: "<strong>Starboard (3,000 HP):</strong> Mirror of port armor. Managing both flanks keeps breached armor out of incoming fire.",
+      dorsal: "<strong>Dorsal (2,000 HP):</strong> Moderate upper armor. Diving down to reach a lower jump point can expose your dorsal side to enemies above.",
+      ventral: "<strong>Ventral (1,500 HP):</strong> Weak belly armor—a classic target for bombers attacking from underneath after shields drop."
+    };
+
+    const TRAVERSE_DATA = [
+      { name: "Point Defense", deg: 240, note: "Intercepts missiles & fighters" },
+      { name: "Light Autocannon", deg: 180, note: "Tracks fast strike craft" },
+      { name: "Medium Autocannon", deg: 90, note: "Corvette / frigate workhorse" },
+      { name: "Heavy Cannon", deg: 35, note: "Fights slow ships; misses fighters" },
+      { name: "Railgun", deg: 20, note: "Anti-armor long-range slug" },
+      { name: "Heavy Railgun", deg: 10, note: "Slow turret; needs escort screen" },
+      { name: "Mass Driver", deg: 5, note: "Dreadnought spinal/heavy gun" }
+    ];
+
+    const MULTIPLIERS = [
+      { w: "Autocannon", s: 75, a: 90, h: 100, role: "Strike craft & light hulls" },
+      { w: "Heavy cannon", s: 80, a: 125, h: 100, role: "Armor-breaking line fights" },
+      { w: "Railgun", s: 80, a: 150, h: 125, role: "High-penetration anti-armor" },
+      { w: "Laser", s: 125, a: 75, h: 100, role: "Shield stripping" },
+      { w: "Beam cannon", s: 150, a: 90, h: 110, role: "Melts shields before bombers hit" },
+      { w: "Missile", s: 100, a: 100, h: 125, role: "Guided salvo pressure" },
+      { w: "Torpedo", s: 75, a: 150, h: 175, role: "Heavy anti-capital finisher" },
+      { w: "Flak", s: 75, a: 50, h: 100, role: "Area bursts vs. fighter swarms" }
+    ];
+
+    const GLOSSARY = [
+      // Anatomy (linked from tab 1)
+      ...Object.entries(ANATOMY_PARTS).map(([k, v]) => ({ term: v.label, cat: "Anatomy", def: v.def, game: v.game, partKey: k })),
+      // Movement & Tactics
+      { term: "Heading / Bearing", cat: "Movement", def: "Heading is where your bow points. Bearing is the direction from you to another object or target.", game: "An observer can infer a ship's jump bearing by watching it turn, though not exact distance." },
+      { term: "Bank / Roll", cat: "Movement", def: "Tilting a ship around its nose-to-tail axis. Fighters bank into turns like airplanes.", game: "Tsubame's vermilion wing stripes show which way it rolls during a banked turn." },
+      { term: "Pitch & Yaw", cat: "Movement", def: "Pitch tilts the nose up/down. Yaw turns the nose left/right.", game: "Used in 3D movement orders and aligning the bow for hyperspace jumps." },
+      { term: "Flanking", cat: "Movement", def: "Moving around the side or rear of an enemy to hit weaker armor and force them to split fire.", game: "Shimakaze is a fast flanking destroyer; battleships need escorts against flanking." },
+      { term: "Screening / Escort", cat: "Movement", def: "Positioning agile defensive ships between valuable hulls and incoming threats.", game: "Corvettes and flak frigates screen capitals from bombers and missiles." },
+      { term: "Rear Guard", cat: "Movement", def: "A force kept behind a retreating fleet to delay pursuers and buy time.", game: "In Act 1 Mission 5, your rear guard delays the Sarvan while scattered ships recall." },
+      { term: "Holding Pattern", cat: "Movement", def: "Circling safely near a dock or carrier while waiting for an open bay.", game: "Ships waiting to dock for repairs wait in a holding pattern if bays are full." },
+      { term: "Sortie / Attack Run", cat: "Movement", def: "A combat flight where strike craft launch, dive on a target, fire, break off, and regroup.", game: "Tsubame fighters and Raiden bombers fly continuous attack runs rather than hovering." },
+      { term: "Recon / Reconnaissance", cat: "Movement", def: "Scouting ahead to spot enemies, terrain, and resources without necessarily fighting.", game: "Suzume scouts and Sarvan Kites perform recon and relay last known positions." },
+      // Combat & Weapons
+      { term: "Salvo / Volley", cat: "Combat", def: "Firing many guns or missiles together in a coordinated burst.", game: "Missile batteries fire salvos from 2–4 (light) up to 32–64 (saturation)." },
+      { term: "Point Defense (PD)", cat: "Combat", def: "Fast, automated close-range guns designed to shoot down incoming missiles and torpedoes.", game: "Prioritizes heavy torpedoes first, then cluster/heavy/standard missiles, then bombers." },
+      { term: "Flak", cat: "Combat", def: "Shells fused to burst near a target (proximity fuse), spraying fragments across an area.", game: "Best against tightly packed strike craft, corvettes, and swarms." },
+      { term: "Kinetic vs. Energy", cat: "Combat", def: "Kinetic weapons fire solid mass (bullets, shells, rail slugs). Energy weapons fire light/beams/particles.", game: "Energy strips shields best; kinetic railguns and torpedoes crush armor and hull." },
+      { term: "Spinal Mount", cat: "Combat", def: "A giant weapon built straight down the length of the ship's spine—cannot swivel.", game: "Amagi's Ascendant AMATERASU cannon is a spinal weapon; you aim the entire mothership." },
+      { term: "Mass Driver / Railgun", cat: "Combat", def: "Electromagnetic cannons that launch unpowered metal slugs at extreme speed.", game: "High armor penetration (150% for railguns) with very slow turret traverse." },
+      { term: "Particle Lance", cat: "Combat", def: "Focused high-energy beam weapon built to punch through shields and heavy armor.", game: "Late-game Ascendant energy weapon on the tech tree." },
+      { term: "Lead (Aiming)", cat: "Combat", def: "Aiming ahead of a moving target so a projectile and the target arrive at the same spot.", game: "Required for kinetic cannons and railguns; beams hit effectively instantly." },
+      { term: "Combined Arms", cat: "Combat", def: "Using different ship types together so each covers the others' weaknesses.", game: "Beam frigates strip shields → bombers crack ventral armor → flak screens capitals." },
+      { term: "Air Superiority", cat: "Combat", def: "Controlling the airspace around a fleet by defeating enemy fighters and bombers.", game: "The Tsubame fighter's primary battlefield role." },
+      { term: "Electronic Warfare (EW)", cat: "Combat", def: "Jamming sensors, spoofing locks, or disrupting enemy targeting computers.", game: "Kasumi corvette opens four EW panels into an X." },
+      // Fleet Ops & Economy
+      { term: "Commissioning", cat: "Operations", def: "Officially adding a newly built or captured ship into active fleet service.", game: "Captured battlecruisers+ are boarded, repaired, marked, and commissioned." },
+      { term: "Refit", cat: "Operations", def: "Upgrading an existing ship's hull or gear in dock instead of building a brand-new one.", game: "Converting Tsubame → Shiden heavy fighter preserves ship name and veterancy." },
+      { term: "Drydock / Bay / Berth", cat: "Operations", def: "A construction or repair slip where ships are built, repaired, or dismantled.", game: "Amagi has Small, Medium, Heavy, and Capital bays." },
+      { term: "Salvage / Derelict", cat: "Operations", def: "Salvage is recovering useful material from wrecks. A derelict is an abandoned, uncrewed ship.", game: "Kagi salvage ships harvest wrecks and board disabled capitals." },
+      { term: "Boarding / Capture", cat: "Operations", def: "Sending teams onto a disabled enemy ship to take control of it.", game: "Allowed only on battlecruiser-size ships and larger (requires Disable Target first)." },
+      { term: "Embargo / Blockade Run", cat: "Operations", def: "Trying to slip ships past an enemy force blocking an exit route.", game: "A core mission type in the campaign (especially Act 1)." },
+      { term: "Docked / Embarked", cat: "Operations", def: "Carried inside (or clamped onto) a larger ship's hangar for transport or repairs.", game: "Ships cruiser-size and below must dock/embark to survive a long-range fleet jump." },
+      { term: "Rally Point", cat: "Operations", def: "The spot in space where newly built or launched ships automatically fly after exiting a bay.", game: "Configurable per production bay in industry.md." },
+      { term: "Service Record / Veterancy", cat: "Operations", def: "A ship's history of missions, kills, and rank earned in combat.", game: "Legendary rank gives +25% hull, +15% damage, +12% accuracy, +10% reload." }
+    ];
+
+    // Tab switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    function switchTab(name) {
+      tabBtns.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+      tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== `tab-${name}`));
+    }
+    tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    // Anatomy view toggle
+    const viewTopBtn = document.getElementById('viewTopBtn');
+    const viewSideBtn = document.getElementById('viewSideBtn');
+    const diagramTop = document.getElementById('diagramTop');
+    const diagramSide = document.getElementById('diagramSide');
+    function setAnatomyView(side) {
+      diagramTop.classList.toggle('hidden', side);
+      diagramSide.classList.toggle('hidden', !side);
+      viewTopBtn.className = !side
+        ? "text-xs font-medium px-2.5 py-1 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+        : "text-xs font-medium px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]";
+      viewSideBtn.className = side
+        ? "text-xs font-medium px-2.5 py-1 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+        : "text-xs font-medium px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]";
+    }
+    viewTopBtn.addEventListener('click', () => setAnatomyView(false));
+    viewSideBtn.addEventListener('click', () => setAnatomyView(true));
+
+    // Anatomy inspector
+    function selectPart(key) {
+      const p = ANATOMY_PARTS[key];
+      if (!p) return;
+      document.getElementById('partBadge').textContent = p.cat;
+      document.getElementById('partTitle').textContent = p.label;
+      document.getElementById('partDef').textContent = p.def;
+      document.getElementById('partGame').textContent = p.game;
+      if (['dorsal', 'ventral', 'keel', 'belt', 'mast'].includes(key)) setAnatomyView(true);
+      if (['port', 'starboard', 'beam', 'waist', 'broadside', 'transom', 'vls'].includes(key)) setAnatomyView(false);
+    }
+    document.querySelectorAll('.svg-part').forEach(el => {
+      el.addEventListener('click', () => selectPart(el.dataset.part));
+    });
+
+    const quickBtns = document.getElementById('anatomyQuickButtons');
+    ['bow','stern','port','starboard','dorsal','ventral','keel','waist','belt','turret','vls','transom'].forEach(k => {
+      const b = document.createElement('button');
+      b.className = 'text-xs px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition';
+      b.textContent = ANATOMY_PARTS[k].label.split(' ')[0];
+      b.addEventListener('click', () => selectPart(k));
+      quickBtns.appendChild(b);
+    });
+
+    function renderTermCard(item, showPartLink = false) {
+      const el = document.createElement('div');
+      el.className = 'term-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5';
+      el.dataset.search = `${item.term} ${item.cat} ${item.def} ${item.game}`.toLowerCase();
+      el.dataset.cat = item.cat;
+      el.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="text-sm font-bold text-[var(--foreground)]">${item.term}</h4>
+          <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--card-border)] text-[var(--muted-foreground)] shrink-0">${item.cat}</span>
+        </div>
+        <p class="text-xs text-[var(--foreground)] leading-relaxed">${item.def}</p>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed pt-1 border-t border-[var(--card-border)]"><strong>In game:</strong> ${item.game}</p>
+      `;
+      if (showPartLink && item.partKey) {
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', () => {
+          selectPart(item.partKey);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+      return el;
+    }
+
+    // Populate Anatomy Grid
+    const anatomyGrid = document.getElementById('anatomyGrid');
+    GLOSSARY.filter(g => g.cat === 'Anatomy').forEach(g => anatomyGrid.appendChild(renderTermCard(g, true)));
+
+    // Populate Ship Classes chart
+    const classChart = document.getElementById('classChart');
+    const maxLog = Math.log10(5000);
+    SHIP_CLASSES.forEach(c => {
+      const pct = Math.max(12, Math.round((Math.log10(c.len) / maxLog) * 100));
+      const row = document.createElement('div');
+      row.className = 'grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)]';
+      row.innerHTML = `
+        <div class="md:col-span-3 flex items-center gap-2 min-w-0">
+          <span class="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] shrink-0">${c.code}</span>
+          <div class="truncate">
+            <div class="text-sm font-semibold">${c.name}</div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate">${c.example}</div>
+          </div>
+        </div>
+        <div class="md:col-span-4 space-y-1">
+          <div class="h-3 rounded-full bg-[var(--card)] border border-[var(--card-border)] overflow-hidden">
+            <div class="h-full rounded-full" style="width:${pct}%; background: var(--primary);"></div>
+          </div>
+          <div class="flex justify-between text-xs text-[var(--muted-foreground)] font-mono">
+            <span>~${c.len.toLocaleString()} m</span>
+            <span>${c.speed} m/s · ${c.turn}s/180°</span>
+          </div>
+        </div>
+        <div class="md:col-span-5 text-xs text-[var(--muted-foreground)] leading-snug">${c.role}</div>
+      `;
+      classChart.appendChild(row);
+    });
+
+    // Hull codes
+    const hullCodesGrid = document.getElementById('hullCodesGrid');
+    HULL_CODES.forEach(h => {
+      const d = document.createElement('div');
+      d.className = 'p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] flex items-center gap-2';
+      d.innerHTML = `<span class="font-mono font-bold text-[var(--primary)] shrink-0">${h.code}</span><span class="text-[var(--muted-foreground)]">${h.meaning}</span>`;
+      hullCodesGrid.appendChild(d);
+    });
+
+    // Formations SVG
+    const formationSelect = document.getElementById('formationSelect');
+    const formationSvg = document.getElementById('formationSvg');
+    const formationDesc = document.getElementById('formationDesc');
+    function drawFormation(key) {
+      const f = FORMATIONS[key];
+      formationDesc.innerHTML = f.desc;
+      let html = `<line x1="210" y1="12" x2="210" y2="188" stroke="var(--border)" stroke-dasharray="4 4" stroke-width="1"/>`;
+      html += `<text x="210" y="18" fill="var(--muted-foreground)" font-size="12" text-anchor="middle">Enemy direction ↑</text>`;
+      f.nodes.forEach(([x, y, label]) => {
+        const isBig = ['B','M','CV'].includes(label);
+        const color = isBig ? 'var(--primary)' : 'var(--chart-2)';
+        const r = isBig ? 16 : 11;
+        html += `<polygon points="${x},${y-r} ${x+r*0.75},${y+r} ${x-r*0.75},${y+r}" fill="${color}" fill-opacity="0.85" stroke="var(--foreground)" stroke-width="1.2"/>`;
+        html += `<text x="${x}" y="${y+r+14}" fill="var(--muted-foreground)" font-size="12" text-anchor="middle">${label}</text>`;
+      });
+      formationSvg.innerHTML = html;
+    }
+    formationSelect.addEventListener('change', e => drawFormation(e.target.value));
+    drawFormation('line');
+
+    // Movement glossary grid
+    const movementGrid = document.getElementById('movementGrid');
+    GLOSSARY.filter(g => g.cat === 'Movement').forEach(g => movementGrid.appendChild(renderTermCard(g)));
+
+    // Armor faces click
+    document.querySelectorAll('.armor-face').forEach(f => {
+      f.addEventListener('click', () => {
+        const k = f.dataset.face;
+        const labels = { forward: 'Forward: 4,000 HP', aft: 'Aft: 1,500 HP', port: 'Port: 3,000 HP', starboard: 'Starboard: 3,000 HP', dorsal: 'Dorsal: 2,000 HP', ventral: 'Ventral: 1,500 HP' };
+        document.getElementById('armorReadout').textContent = labels[k];
+        document.getElementById('armorDesc').innerHTML = ARMOR_FACES[k];
+      });
+    });
+
+    // Traverse chart
+    const traverseChart = document.getElementById('traverseChart');
+    TRAVERSE_DATA.forEach(t => {
+      const pct = Math.max(4, Math.round((t.deg / 240) * 100));
+      const row = document.createElement('div');
+      row.className = 'space-y-1 text-xs';
+      row.innerHTML = `
+        <div class="flex justify-between gap-2">
+          <span class="font-semibold">${t.name}</span>
+          <span class="font-mono text-[var(--muted-foreground)]">${t.deg}°/s — ${t.note}</span>
+        </div>
+        <div class="h-2.5 rounded-full bg-[var(--background)] border border-[var(--card-border)] overflow-hidden">
+          <div class="h-full rounded-full" style="width:${pct}%; background: ${t.deg >= 90 ? 'var(--success)' : t.deg >= 30 ? 'var(--warning)' : 'var(--error)'};"></div>
+        </div>
+      `;
+      traverseChart.appendChild(row);
+    });
+
+    // Multiplier table
+    const multiplierTable = document.getElementById('multiplierTable');
+    function badge(val) {
+      const cls = val > 100 ? 'text-[var(--success)] font-bold' : val < 100 ? 'text-[var(--error)]' : 'text-[var(--muted-foreground)]';
+      return `<span class="font-mono ${cls}">${val}%</span>`;
+    }
+    MULTIPLIERS.forEach(m => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="py-2 px-3 font-semibold">${m.w}</td>
+        <td class="py-2 px-3 text-center">${badge(m.s)}</td>
+        <td class="py-2 px-3 text-center">${badge(m.a)}</td>
+        <td class="py-2 px-3 text-center">${badge(m.h)}</td>
+        <td class="py-2 px-3 text-[var(--muted-foreground)]">${m.role}</td>
+      `;
+      multiplierTable.appendChild(tr);
+    });
+
+    // Combat grid
+    const combatGrid = document.getElementById('combatGrid');
+    GLOSSARY.filter(g => g.cat === 'Combat').forEach(g => combatGrid.appendChild(renderTermCard(g)));
+
+    // Full Glossary + category filter
+    const cats = ['All', 'Anatomy', 'Movement', 'Combat', 'Operations'];
+    let activeCat = 'All';
+    const glossaryFilters = document.getElementById('glossaryFilters');
+    const fullGlossaryGrid = document.getElementById('fullGlossaryGrid');
+
+    function renderFullGlossary(query = '') {
+      fullGlossaryGrid.innerHTML = '';
+      const q = query.trim().toLowerCase();
+      let matches = 0;
+      GLOSSARY.forEach(g => {
+        if (activeCat !== 'All' && g.cat !== activeCat) return;
+        const hay = `${g.term} ${g.cat} ${g.def} ${g.game}`.toLowerCase();
+        if (q && !hay.includes(q)) return;
+        fullGlossaryGrid.appendChild(renderTermCard(g));
+        matches++;
+      });
+      const countEl = document.getElementById('searchCount');
+      if (q) {
+        countEl.classList.remove('hidden');
+        countEl.textContent = `${matches} matching term${matches === 1 ? '' : 's'}`;
+      } else {
+        countEl.classList.add('hidden');
+      }
+    }
+
+    cats.forEach(cat => {
+      const b = document.createElement('button');
+      b.className = 'g-cat-btn text-xs font-medium px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]';
+      b.textContent = cat;
+      b.addEventListener('click', () => {
+        activeCat = cat;
+        document.querySelectorAll('.g-cat-btn').forEach(btn => {
+          const on = btn.textContent === cat;
+          btn.style.background = on ? 'var(--primary)' : 'var(--background)';
+          btn.style.color = on ? 'var(--primary-foreground)' : 'var(--foreground)';
+          btn.style.borderColor = on ? 'var(--primary)' : 'var(--border)';
+        });
+        renderFullGlossary(document.getElementById('globalSearch').value);
+      });
+      glossaryFilters.appendChild(b);
+    });
+    // Set initial All button active
+    glossaryFilters.firstChild.click();
+
+    // Global search switches to Full Glossary tab smoothly
+    const globalSearch = document.getElementById('globalSearch');
+    globalSearch.addEventListener('input', () => {
+      if (globalSearch.value.trim().length > 0) {
+        activeCat = 'All';
+        document.querySelectorAll('.g-cat-btn').forEach(btn => {
+          const on = btn.textContent === 'All';
+          btn.style.background = on ? 'var(--primary)' : 'var(--background)';
+          btn.style.color = on ? 'var(--primary-foreground)' : 'var(--foreground)';
+          btn.style.borderColor = on ? 'var(--primary)' : 'var(--border)';
+        });
+        switchTab('glossary');
+      }
+      renderFullGlossary(globalSearch.value);
+    });
+  </script>
+</body>
+</html>
