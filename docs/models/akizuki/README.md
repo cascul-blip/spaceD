@@ -1,5 +1,9 @@
 # FF-01 · Akizuki
 
+**UV and normal bake** · [Packed Blender model](../../../art_source/akizuki_uv.blend) · [Comparison and checks](uv-bake.md) · [Krita guide](../../../art_source/akizuki_uv_guide.png) · [Normal map](../../../art_source/akizuki_normal.png)
+
+![Baked normals on the twin drive assemblies](baked-twin-engines.png)
+
 **Geometry optimization** · [Near-camera Blender copy](../../../art_source/akizuki_game.blend) · [Comparison and tests](geometry.md) · [Original master](../../../art_source/akizuki.blend)
 
 ![Optimized Akizuki with its heavy bow battery and paired dorsal turrets](game-overview.png)
@@ -515,4 +519,4 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/m
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/bow_armor.py
 ```
 
-**Next review** — Check UV layout and test a normal bake against the [geometry comparison](geometry.md). Preserve the master and the reviewed geometry copy.
+**Next review** — Test the paint and roughness treatment on Turret B before extending it across the hull.

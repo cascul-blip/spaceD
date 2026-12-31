@@ -7,7 +7,10 @@ import bmesh
 
 root = Path(__file__).resolve().parents[1]
 scene = bpy.context.scene
-assert Path(bpy.data.filepath).resolve() == root / "akizuki_game.blend"
+assert Path(bpy.data.filepath).resolve() in (
+    root / "akizuki_game.blend",
+    root / "akizuki_uv.blend",
+)
 scene.frame_set(1)
 meshes = [o for o in scene.objects if o.type == "MESH"]
 assert len({o.parent for o in meshes}) == len(meshes)
@@ -34,7 +37,7 @@ def poses(s):
 
 actual = list(poses(scene))
 scene.frame_set(1)
-if "preview" in sys.argv:
+if "preview" in sys.argv and Path(bpy.data.filepath).name == "akizuki_game.blend":
     for camera in (
         "Overview",
         "Port",
