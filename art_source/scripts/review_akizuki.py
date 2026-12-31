@@ -67,7 +67,15 @@ for n, tree in trees.items():
 assert light_count == 8
 
 # Compare the bottom of B's muzzle rims with the whole roof of A.
-roof = max(z for x, y, z in faces["Gunhouse"][0])
+if "A socket" in sc.objects:
+    roof = max(
+        z
+        for o in sc.objects["A traverse"].children
+        if o.type == "MESH"
+        for x, y, z in faces[o.name][0]
+    )
+else:
+    roof = max(z for x, y, z in faces["Gunhouse"][0])
 rim = min(
     z
     for n, (vs, _) in faces.items()
@@ -101,8 +109,8 @@ for name in ("A", "B", "C"):
         rays = 0
         for obj in sc.objects[name + " elevation"].children_recursive:
             direction = yaw.matrix_world.to_3x3() @ Vector((0, 1, 0))
-            if name == "B" and "B socket" in sc.objects:
-                if not obj.name.startswith("B muzzle"):
+            if name + " socket" in sc.objects:
+                if not obj.name.startswith(name + " muzzle"):
                     continue
                 origin = obj.matrix_world.translation + direction * 0.01
             elif obj.name.startswith(name + " tube") and obj.dimensions.y > 8:
