@@ -6,7 +6,7 @@ In this single-player 3D space RTS, you command the Hoshi no Tami fleet as it es
 
 ## Fleet models
 
-[Hotaru harvester](docs/models/hotaru/README.md) · [Tsubame fighter](docs/models/tsubame/README.md)
+[Hotaru harvester](docs/models/hotaru/README.md) · [Tsubame fighter](docs/models/tsubame/README.md) · [Kagerō corvette](docs/models/kagero/README.md)
 
 Import [game/project.godot](game/project.godot) in Godot 4 and press F5. The viewer opens on Hotaru. Press T for Tsubame or H for Hotaru. Drag to orbit, scroll to zoom and press 1–4 for detail levels. Press A to pause or resume harvesting independently of camera spin.
 

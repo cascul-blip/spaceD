@@ -1,14 +1,23 @@
 # CV-01 · Kagerō
 
-## Phase 2 · Blockout
+## Phase 3 · Assembly detailing
 
-[Editable Blender master](../../../art_source/kagero.blend) · [Build script](../../../art_source/scripts/build_kagero.py)
+[Editable Blender master](../../../art_source/kagero.blend) · [Build script](../../../art_source/scripts/build_kagero.py) · [Full ship](assembly-overview.png) · [Bow detail](assembly-bow.png)
 
-![Kagerō blockout three-quarter overview](blockout-overview.png)
+![Close-up of Kagerō forward assault cannons, recessed bays and layered flank armor](assembly-bow.png)
+
+Three iterative detailing passes aligned the model against all five Phase 1 orthographic studies:
+1. **Bow & flanks**: Segmented the flank carapace into beveled `Fwd`/`Mid`/`Aft` armor plates with seam gaps and fastener latches, added recessed aft flank sensor pockets, and detailed the four recessed cannons with breech ribs, barrel collars, hydraulic recoil pistons, and framed amber bay lamps.
+2. **Bridge, dorsal & ventral**: Framed the bridge window band with dark vertical mullions, sill, and overhanging visor; added rear bridge door/vent detail and antenna collars; segmented the dorsal armor spine and ventral skirts with conduit clamps, louvered forward sensors, hatch rim frames, and forward ventral X-braces.
+3. **Quad drives & aft machinery**: Segmented each nacelle cowling into `Fwd`/`Aft` plates with side vents, latches, and top/bottom clamp frames; added collared stern coolant conduits, ribbed octagonal nozzles with recessed exhaust throats, and exposed the aft lower-flank machinery gallery with framed amber window grilles.
+
+Evaluated dimensions after bevels: **75.03 m** length (`Y = −37.62` to `+37.40`), **30.76 m** beam (`X = ±15.38`), and **26.14 m** height including the twin raked whip antennas (`Z = 0.93` to `27.07`).
+
+## Phase 2 · Orthographic & quarter views
+
+![Kagerō three-quarter overview](blockout-overview.png)
 
 [Port](blockout-port.png) · [Overhead](blockout-plan.png) · [Underside](blockout-ventral.png) · [Bow](blockout-bow.png) · [Stern](blockout-stern.png) · [Aft quarter](blockout-drives.png)
-
-The Phase 2 blockout establishes the primary hull volumes, four forward assault cannons, tiered dorsal bridge, sculpted ventral keel trench, and 2×2 quad-drive stern at roster scale (75 m). After bevels, the model measures **75.00 m** overall length (`Y = −37.60` to `+37.40`), **30.66 m** beam (`X = ±15.33`), and **26.12 m** height including the twin raked whip antennas (`Z = 0.94` to `27.07`).
 
 ### Coordinate system and collections
 
