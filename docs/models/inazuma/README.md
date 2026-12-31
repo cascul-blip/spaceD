@@ -32,6 +32,23 @@ To rebuild `art_source/inazuma.blend` and regenerate all eight review renders fr
 blender -b --python-exit-code 1 -P art_source/scripts/build_inazuma.py
 ```
 
+### Godot LOD exports
+
+Exported to `game/assets/inazuma/corvette_{0..3}.glb` via [export_inazuma.py](../../../art_source/scripts/export_inazuma.py) with five attachment empties (`Missile_Port`, `Missile_Starboard`, `Engine_Central`, `Engine_Port`, `Engine_Starboard`) and all eight Hoshi no Tami palette materials:
+
+| LOD | File | Triangles | Size |
+|---|---|---:|---:|
+| LOD 0 | `game/assets/inazuma/corvette_0.glb` | 22,892 | 1,209 KB |
+| LOD 1 | `game/assets/inazuma/corvette_1.glb` | 11,446 | 750 KB |
+| LOD 2 | `game/assets/inazuma/corvette_2.glb` | 5,036 | 389 KB |
+| LOD 3 | `game/assets/inazuma/corvette_3.glb` | 2,288 | 182 KB |
+
+To re-export all four Godot LODs from `art_source/inazuma.blend`:
+
+```sh
+blender -b art_source/inazuma.blend --python-exit-code 1 -P art_source/scripts/export_inazuma.py
+```
+
 ## Phase 1 · Painted orthographic studies
 
 [Original concept](../../art/corvettes.png)

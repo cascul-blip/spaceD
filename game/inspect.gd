@@ -18,7 +18,13 @@ const CORVETTES = [
     preload("res://assets/kagero/corvette_2.glb"),
     preload("res://assets/kagero/corvette_3.glb")
 ]
-enum ShipKind { HOTARU, TSUBAME, KAGERO }
+const INAZUMA_CORVETTES = [
+    preload("res://assets/inazuma/corvette_0.glb"),
+    preload("res://assets/inazuma/corvette_1.glb"),
+    preload("res://assets/inazuma/corvette_2.glb"),
+    preload("res://assets/inazuma/corvette_3.glb")
+]
+enum ShipKind { HOTARU, TSUBAME, KAGERO, INAZUMA }
 var current_ship := ShipKind.HOTARU
 var player: AnimationPlayer
 var paused := false
@@ -36,6 +42,8 @@ func _default_camera_size() -> float:
             return 57.0
         ShipKind.KAGERO:
             return 68.0
+        ShipKind.INAZUMA:
+            return 78.0
         _:
             return 19.0
 
@@ -61,7 +69,7 @@ func _ready() -> void:
     add_child(controls)
     controls.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
     controls.position = Vector2(32, 750)
-    controls.text = "H  Hotaru     T  Tsubame     K  Kagerō     /     Drag  Orbit     Wheel  Zoom     /     Space  Spin     A  Harvest     1–4  Detail     R  Reset"
+    controls.text = "H  Hotaru     T  Tsubame     K  Kagerō     I  Inazuma     /     Drag  Orbit     Wheel  Zoom     /     Space  Spin     A  Harvest     1–4  Detail     R  Reset"
     controls.modulate = Color("96cddd")
     show_model(0)
     if "--verify" in OS.get_cmdline_user_args():
@@ -94,6 +102,9 @@ func show_model(level: int, restart := false) -> void:
         ShipKind.KAGERO:
             roster = CORVETTES
             title = "CV-01    /    KAGERŌ"
+        ShipKind.INAZUMA:
+            roster = INAZUMA_CORVETTES
+            title = "CV-02    /    INAZUMA"
         _:
             roster = MODELS
             title = "FTR-01    /    TSUBAME"
@@ -139,13 +150,15 @@ func _unhandled_input(event: InputEvent) -> void:
                 spin = not spin
             KEY_1, KEY_2, KEY_3, KEY_4:
                 show_model(event.keycode - KEY_1)
-            KEY_H, KEY_T, KEY_K, KEY_R:
+            KEY_H, KEY_T, KEY_K, KEY_I, KEY_R:
                 if event.keycode == KEY_H:
                     current_ship = ShipKind.HOTARU
                 elif event.keycode == KEY_T:
                     current_ship = ShipKind.TSUBAME
                 elif event.keycode == KEY_K:
                     current_ship = ShipKind.KAGERO
+                elif event.keycode == KEY_I:
+                    current_ship = ShipKind.INAZUMA
                 yaw = -0.86
                 pitch = 0.56
                 camera.size = _default_camera_size()
@@ -194,6 +207,12 @@ func verify_models() -> void:
         get_tree().quit(1)
         return
     print("Verified four Kagero models and all attachment points")
+    current_ship = ShipKind.INAZUMA
+    if not verify_inazuma():
+        push_error("Inazuma geometry or detail check failed")
+        get_tree().quit(1)
+        return
+    print("Verified four Inazuma models and all attachment points")
     get_tree().quit()
 
 
@@ -217,6 +236,27 @@ func verify_corvettes() -> bool:
                 for tier in ["Upper", "Lower"]:
                     if not ship.find_child(prefix + "_" + side + "_" + tier):
                         return false
+    return true
+
+
+func verify_inazuma() -> bool:
+    var previous := 40001
+    for level in INAZUMA_CORVETTES.size():
+        show_model(level)
+        var body := ship.find_child("Inazuma") as MeshInstance3D
+        if not body or not body.mesh:
+            return false
+        var count := body.mesh.get_faces().size() / 3
+        var bounds := body.get_aabb()
+        print("Inazuma LOD ", level, " triangles ", count, " size ", bounds.size)
+        if count < 1 or count >= previous:
+            return false
+        if absf(bounds.size.z - 85.2) > 0.6 or absf(bounds.size.x - 40.0) > 0.6:
+            return false
+        previous = count
+        for empty_name in ["Missile_Port", "Missile_Starboard", "Engine_Central", "Engine_Port", "Engine_Starboard"]:
+            if not ship.find_child(empty_name):
+                return false
     return true
 
 
