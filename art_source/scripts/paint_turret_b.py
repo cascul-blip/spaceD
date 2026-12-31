@@ -19,7 +19,9 @@ scene.frame_set(1)
 meshes = [o.data for o in scene.objects if o.name.startswith("Geometry | B ")]
 assert len(meshes) == 5
 size = 2048
-folder = root / "turret_b"
+weathered = "weathered" in sys.argv
+variant = "turret_b" if weathered else "turret_b_factory"
+folder = root / variant
 folder.mkdir(exist_ok=True)
 # Repack the existing charts without introducing new seams or changing UV0.
 charts = []
@@ -152,9 +154,11 @@ for m in meshes:
         rgb[armor & (y > 4.5)] *= 1.035
         # A restrained heat tint on the carbon steel sleeve and muzzle soot.
         if "recoil" in m.name:
-            heat = np.exp(-(((y - 13.1) / 1.35) ** 2))
-            rgb += heat[:, None] * [15, 5, -6]
-            rgb *= 1 - 0.37 * np.clip((y - 14) / 1.6, 0, 1)[:, None]
+            heat = 0
+            if weathered:
+                heat = np.exp(-(((y - 13.1) / 1.35) ** 2))
+                rgb += heat[:, None] * [15, 5, -6]
+                rgb *= 1 - 0.37 * np.clip((y - 14) / 1.6, 0, 1)[:, None]
             rings = (
                 (abs(y - 13.08) < 0.034)
                 | (abs(y - 5.68) < 0.046)
@@ -227,10 +231,13 @@ rgb = paint[:, :, :3]
 rough, metal, height, emit = paint[:, :, 3:].transpose(2, 0, 1)
 ceramic = filled & (metal < 0.2) & (emit == 0)
 dist = distance_transform_edt(filled)
-patina = 0.025 * cloud + 0.029 * wash + 0.022 * fleck + 0.019 * grain
-rgb *= 1 + patina[:, :, None]
-rough += 0.035 * wash + 0.02 * grain + 0.021 * cloud
-# Dark contact line, polished lip and intermittent chips.
+if weathered:
+    patina = 0.025 * cloud + 0.029 * wash + 0.022 * fleck + 0.019 * grain
+    rgb *= 1 + patina[:, :, None]
+    rough += 0.035 * wash + 0.02 * grain + 0.021 * cloud
+else:
+    rough += 0.008 * grain
+# Manufactured joint and lip.
 rim = ceramic & (dist <= 1.45)
 rgb[rim] *= 0.60
 rough[rim] = 0.69
@@ -238,15 +245,16 @@ height[rim] = 0.18
 lip = ceramic & (dist > 1.45) & (dist <= 2.35)
 rgb[lip] *= 1.12
 height[lip] = 0.63
-dirt = np.exp(-dist / 6) * np.clip(0.18 + 0.08 * fleck + 0.08 * wash, 0, 0.48)
-rgb[ceramic] *= 1 - dirt[ceramic, None]
-chips = ceramic & (dist < 6) & (fleck + 0.48 * grain + 0.4 * wash > 2.32)
-rgb[chips] = [103, 91, 77]
-height[chips] = 0.34
-metal[chips] = 0.62
-rough[chips] = 0.56
-steel = filled & (metal > 0.4)
-rgb[steel & (dist < 2) & (fleck > 0.4)] *= 1.05
+if weathered:
+    dirt = np.exp(-dist / 6) * np.clip(0.18 + 0.08 * fleck + 0.08 * wash, 0, 0.48)
+    rgb[ceramic] *= 1 - dirt[ceramic, None]
+    chips = ceramic & (dist < 6) & (fleck + 0.48 * grain + 0.4 * wash > 2.32)
+    rgb[chips] = [103, 91, 77]
+    height[chips] = 0.34
+    metal[chips] = 0.62
+    rough[chips] = 0.56
+    steel = filled & (metal > 0.4)
+    rgb[steel & (dist < 2) & (fleck > 0.4)] *= 1.05
 bolts = np.asarray(bolts)
 for i, c, h in [
     (1, [73, 60, 46], 0.18),
@@ -328,5 +336,5 @@ for m in meshes:
 scene.camera = scene.objects["Turret B"]
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(
-    filepath=str(root / "akizuki_turret_b.blend"), compress=True
+    filepath=str(root / f"akizuki_{variant}.blend"), compress=True
 )

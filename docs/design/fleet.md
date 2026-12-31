@@ -85,6 +85,27 @@ Build scouts, fighters and bombers in groups of three. Research unlocks heavy fi
 | Bomber | 360 | 120 | 26 |
 | Heavy bomber | 540 | 210 | 36 |
 
+## Ship names and identification
+
+Each Hoshi no Tami frigate and larger ship carries an individual virtue name. Choose an English word for a quality or ideal, with a Japanese equivalent that conveys the same meaning. Both nouns and adjectives work. Keep the name with the vessel’s service record across missions.
+
+Class designations stay in the roster. For example, two FF-01 Akizuki frigates could be *Dauntless* and *Resolve*. Omit individual hull numbers. Equipment stencils identify the mounts on each ship. Akizuki uses **A-01**, **B-02** and **C-03**.
+
+### Possible names
+
+| English | Japanese |
+|---|---|
+| Courageous | 勇敢 |
+| Dauntless | 不屈 |
+| Victorious | 常勝 |
+| Resolve | 決意 |
+| Integrity | 高潔 |
+| Steadfast | 堅忍 |
+| Compassion | 慈愛 |
+| Hope | 希望 |
+
+See the [hull lettering standard](ship-art.md#hull-lettering) and [Akizuki placement study](../models/akizuki/name-port.png).
+
 ## Working roster
 
 34 base classes and two heavy strike craft variants. The mothership is one vessel across four stages. Names, lengths and assignments are provisional.

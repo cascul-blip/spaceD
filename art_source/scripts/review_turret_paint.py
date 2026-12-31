@@ -7,7 +7,9 @@ import numpy as np
 from mathutils import Vector
 
 root = Path(__file__).resolve().parents[1]
-assert Path(bpy.data.filepath).resolve() == root / "akizuki_turret_b.blend"
+factory = Path(bpy.data.filepath).name == "akizuki_turret_b_factory.blend"
+assert factory or Path(bpy.data.filepath).resolve() == root / "akizuki_turret_b.blend"
+prefix = "factory-" if factory else "paint-"
 s = bpy.context.scene
 targets = [o for o in s.objects if o.name.startswith("Geometry | B ")]
 assert len(targets) == 5
@@ -60,7 +62,7 @@ def render(label, w, h, samples):
     s.render.resolution_y = h
     s.cycles.samples = samples
     s.render.filepath = str(
-        root.parent / "docs/models/akizuki" / ("paint-" + label + ".png")
+        root.parent / "docs/models/akizuki" / (prefix + label + ".png")
     )
     bpy.ops.render.render(write_still=True)
 

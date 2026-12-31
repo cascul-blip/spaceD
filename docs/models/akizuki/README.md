@@ -1,5 +1,21 @@
 # FF-01 · Akizuki
 
+**Factory finish** · [Pristine Blender model](../../../art_source/akizuki_turret_b_factory.blend) · [Turrets A and B](factory-pair.png) · [Recoil](factory-recoil.png) · [Factory textures](../../../art_source/turret_b_factory)
+
+![Clean ivory armor with the B-02 stencil](factory-turret-b.png)
+
+**Name placement study** · [Port](name-port.png) · [Starboard](name-starboard.png) · [Fleet naming rules](../../design/fleet.md#ship-names-and-identification)
+
+![Dauntless and 不屈 in black and recognition red](name-port.png)
+
+The preview places a sample name beneath the gold stars on each side. The [preview script](../../../art_source/scripts/preview_akizuki_name.py) adds temporary lettering for the renders only. The Blender model stays reusable across the class. FF-01 identifies the class. A-01, B-02 and C-03 identify the mounts.
+
+To rebuild the clean version, follow the [material study instructions](turret-b-finish.md#rebuild-and-review), omit `-- weathered` and run the checks on `akizuki_turret_b_factory.blend`. To render the lettering, install DejaVu Sans Condensed Bold and Noto Sans CJK Bold and run the following from the project root.
+
+```sh
+blender -b art_source/akizuki_turret_b_factory.blend --python-exit-code 1 -P art_source/scripts/preview_akizuki_name.py
+```
+
 **Turret B material study** · [Packed Blender model](../../../art_source/akizuki_turret_b.blend) · [Before and after](turret-b-finish.md) · [Turrets A and B](paint-pair.png) · [Starboard during recoil](paint-recoil.png)
 
 ![Ivory and burnished steel on the raised dorsal mount](paint-turret-b.png)
@@ -523,4 +539,4 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/m
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/bow_armor.py
 ```
 
-**Next review** — Review the proposed B-02 stencil on a pristine Turret B before extending the marking style to A and C. Keep the existing weathered study for later reference.
+**Next review** — Compare the factory finish and bilingual name placement before carrying the clean materials to A-01 and C-03.

@@ -12,7 +12,7 @@ Open the model in Material Preview or Rendered mode. The saved camera frames the
 
 The warm ivory shell and red recognition stripes follow the study. The lower armor has a darker tint and the hatch carries amber lift markings. A shallow groove and a polished lip follow the plate boundaries. Small chips expose the metal underneath. The barrels have a cooler burnished finish with darker muzzle sleeves and a warm band behind the collars.
 
-**B-02** is a proposed maintenance stencil for the second dorsal mount. Its lettering faces outward on both sides. The three amber lights in each bearing recess use an emission mask.
+**B-02** is the approved maintenance stencil for the second dorsal mount. Its lettering faces outward on both sides. The three amber lights in each bearing recess use an emission mask.
 
 ![Both forward turrets, with the original finish on A](paint-pair.png)
 
@@ -38,7 +38,7 @@ Run from the repository root with Blender 4.3.2, NumPy, Pillow, SciPy and DejaVu
 
 ```bash
 scripts=art_source/scripts
-OPENBLAS_NUM_THREADS=1 blender -b art_source/akizuki_uv.blend --python-exit-code 1 -P "$scripts/paint_turret_b.py"
+OPENBLAS_NUM_THREADS=1 blender -b art_source/akizuki_uv.blend --python-exit-code 1 -P "$scripts/paint_turret_b.py" -- weathered
 blender -b art_source/akizuki_turret_b.blend --python-exit-code 1 -P "$scripts/check_akizuki_game.py"
 blender -b art_source/akizuki_turret_b.blend --python-exit-code 1 -P "$scripts/review_turret_paint.py"
 python "$scripts/check_akizuki_uv.py" --turret-b

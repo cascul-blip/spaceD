@@ -10,6 +10,14 @@ Newly built ships begin with a pristine finish. Keep material variation, panel s
 
 **Deferred work** — Add operational weathering and battle damage decals separately from the factory finish. Decide timing and implementation when that work begins.
 
+## Hull lettering
+
+For frigates and larger vessels, set the [individual virtue name](fleet.md#ship-names-and-identification) in black, uppercase military block lettering. Center a slightly smaller Japanese translation directly beneath it in the same red as the hull recognition slashes. Both lines read left to right on each flank. Keep the lettering separate from shared class artwork so sister ships can carry different names. Omit individual hull numbers.
+
+The Akizuki study places the two lines beneath the three gold stars. The Japanese characters are about 82% of the English capital height. Placement and sizing are examples for review.
+
+![Dauntless and 不屈 beneath the port crest](../models/akizuki/name-port.png)
+
 ## MS-01 · Amagi · Pioneer stage · 2,500 m
 
 ![Amagi rises between the broken faces of the mining asteroid. Tiny workboats flank the illuminated shipyards.](../art/amagi-first-launch.png)
