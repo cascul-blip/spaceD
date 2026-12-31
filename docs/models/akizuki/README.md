@@ -1,6 +1,10 @@
 # FF-01 · Akizuki
 
-**Current review** — [Bow armor](bow-armor.png) · [Profile](prow-profile.png) · [Gun surrounds](gun-surrounds.png) · [Foredeck](foredeck.png) · [Full ship](prow-overview.png) · [Blender master](../../../art_source/akizuki.blend)
+**Whole-ship review** · [Findings](whole-ship-review.md) · [Seven paired views (PDF)](exterior-review.pdf) · [Fleet distance](fleet-readability.png) · [Full ship](prow-overview.png)
+
+![Akizuki from the aft quarter](review-aft.png)
+
+**Bow review** — [Bow armor](bow-armor.png) · [Profile](prow-profile.png) · [Gun surrounds](gun-surrounds.png) · [Foredeck](foredeck.png) · [Full ship](prow-overview.png) · [Blender master](../../../art_source/akizuki.blend)
 
 ## Bow armor
 
@@ -507,4 +511,4 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/m
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/bow_armor.py
 ```
 
-**Next review** — Review the complete exterior at close range and at fleet camera distance before preparing game assets. Godot export and fleet testing follow later in the [pipeline](../README.md).
+**Next review** — Compare a simplified game mesh against the [whole-ship review](whole-ship-review.md) before baking and testing in Godot. Keep the editable Blender master intact.
