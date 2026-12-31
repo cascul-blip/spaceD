@@ -1,5 +1,9 @@
 # FF-01 · Akizuki
 
+**Geometry optimization** · [Near-camera Blender copy](../../../art_source/akizuki_game.blend) · [Comparison and tests](geometry.md) · [Original master](../../../art_source/akizuki.blend)
+
+![Optimized Akizuki with its heavy bow battery and paired dorsal turrets](game-overview.png)
+
 **Whole-ship review** · [Findings](whole-ship-review.md) · [Seven paired views (PDF)](exterior-review.pdf) · [Fleet distance](fleet-readability.png) · [Full ship](prow-overview.png)
 
 ![Akizuki from the aft quarter](review-aft.png)
@@ -511,4 +515,4 @@ blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/m
 blender -b art_source/akizuki.blend --python-exit-code 1 -P art_source/scripts/bow_armor.py
 ```
 
-**Next review** — Compare a simplified game mesh against the [whole-ship review](whole-ship-review.md) before baking and testing in Godot. Keep the editable Blender master intact.
+**Next review** — Check UV layout and test a normal bake against the [geometry comparison](geometry.md). Preserve the master and the reviewed geometry copy.
