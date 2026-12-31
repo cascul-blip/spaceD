@@ -5,6 +5,7 @@ import sys
 import json
 import bpy
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 from bpy_extras.object_utils import world_to_camera_view
 
 sc = bpy.context.scene
@@ -37,6 +38,45 @@ def profile(v):
 
 
 assert profile(faces["Bow barrel"][0]) == profile(faces["Bow barrel.001"][0])
+# Check the evaluated light tubes against all structures except their sockets.
+
+trees = {n: BVHTree.FromPolygons(v, f) for n, (v, f) in faces.items()}
+light_count = 0
+for n, tree in trees.items():
+    if not n.startswith("Light barrel"):
+        continue
+    light_count += 1
+    contacts = [
+        other for other, shape in trees.items() if other != n and tree.overlap(shape)
+    ]
+    assert len(contacts) == 1 and contacts[0].startswith("Light mantlet"), (n, contacts)
+    tube = sc.objects[n]
+    # shaft() stores two rings of vertices, ordered from breech to muzzle.
+    verts = tube.data.vertices
+    start, origin = [
+        tube.matrix_world @ (sum((v.co for v in ring), Vector()) / len(ring))
+        for ring in (verts[:32], verts[32:])
+    ]
+    direction = (origin - start).normalized()
+    lateral = direction.cross(Vector((0, 0, 1)))
+    for offset in (Vector(), lateral, -lateral, Vector((0, 0, 1)), Vector((0, 0, -1))):
+        hit = sc.ray_cast(
+            deps, origin + direction * 0.01 + offset * 0.47, direction, distance=180
+        )
+        assert not hit[0], (n, hit[4])
+assert light_count == 8
+
+# Compare the bottom of B's muzzle rims with the whole roof of A.
+roof = max(z for x, y, z in faces["Gunhouse"][0])
+rim = min(
+    z
+    for n, (vs, _) in faces.items()
+    if n.startswith("B tube")
+    for x, y, z in vs
+    if y > 23
+)
+print("B forward vertical clearance", rim - roof)
+assert rim - roof > 0.5
 # Conservative bound across the complete width ahead of the turret.
 ahead = [z for x, y, z in points if y > 32]
 barrel = [z for n, (vs, _) in faces.items() if n.startswith("C tube") for x, y, z in vs]

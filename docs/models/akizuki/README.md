@@ -90,6 +90,17 @@ Use one unit per meter. Set the origin halfway along the hull at the drive axis,
 | Port | 1774 × 887 | 25 / 1747 | 0.10453 | 185.44 m | −300, −0.10, 8.41 |
 | Dorsal | 1774 × 887 | 32 / 1740 | 0.10539 | 186.96 m | 0, −0.11, 300 |
 
+## Adversarial review
+
+The first review of [the original blockout](https://github.com/cascul-blip/spaceD/tree/74b4d45/docs/models/akizuki) found two clearance problems. The second review independently verified both fixes and closed the blockout review.
+
+| Finding | Change | Verification |
+|---|---|---|
+| The inner light barrels cut into the hull and the aft guns aimed into the forward armor. | Stack the two barrels on each flank mount vertically and angle them outward by 4.7°. | Each of the eight barrels touches only its own mantlet. All 288 rays sampled around the muzzle rims cleared the ship in the second review. |
+| Turret A obscured the bottom 0.16 m of B’s projected muzzle rims even though the centerlines cleared. | Raise B’s deck and mount together by 0.70 m, keeping its station at 86 m. | The lowest muzzle edge now clears A’s roof by 0.54 m when firing straight ahead. |
+
+The regression script checks light barrel contacts, five rays per light barrel and B’s vertical clearance. The denser rim sampling was a separate review check. Bridge and engine surface detailing remain part of the assembly stage.
+
 ## Verification and reproduction
 
 The reopened master passed the length and beam checks, bow gun profile comparison and camera endpoint tests. The level firing tests cast a ray from each medium barrel forward and on both broadsides. All 18 rays cleared the ship. These discrete tests leave intermediate angles, housing sweep, elevation limits and recoil for the assembly stage.

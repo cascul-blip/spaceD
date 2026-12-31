@@ -183,7 +183,8 @@ hull(
     ivory,
 )
 tier("Forward deck", 40, 95, 10.8, 4.4, 6.44, dark, 1)
-tier("Raised deck", 69, 106, 8, 6, 9.9, dark, 3)
+raised_seat = 10.6
+tier("Raised deck", 69, 106, 8, 6, raised_seat, dark, 3)
 tier("Ventral socket", 65, 93, 8, -20, -16, steel, 1)
 hull(
     "Keel",
@@ -354,10 +355,17 @@ for x in (-4.5, 4.5):
     for obj in list(col.objects)[-5:-3]:
         obj.location.y -= 0.04 if obj.name.startswith("Muzzle") else 0.08
 for side in (-1, 1):
-    for s, x, z in [(57, 15.3, -10.7), (137, 15.3, -9)]:
-        tube("Light mantlet", side * x, s - 2, s + 5, z, 1.55, dark)
-        for dx in (-0.62, 0.62):
-            tube("Light barrel", side * x + dx, s - 10, s, z, 0.47, steel)
+    # Stacked light pairs toe out together to clear the wider forward cheeks.
+    for s, z in [(57, -11.1), (137, -8.55)]:
+        tube("Light mantlet", side * 15.88, s - 2, s + 5, z, 1.55, dark)
+        for dz in (-0.56, 0.56):
+            shaft(
+                "Light barrel",
+                point(side * 16.22, s, z + dz),
+                point(side * 17.05, s - 10, z + dz),
+                0.47,
+                steel,
+            )
     for s, x, z in [(35, 6, 4), (97, 11, 9), (148, 11, 8)]:
         tier("PD placeholder", s - 2, s + 2, 1.65, z - 0.6, z + 1, steel, 0.7, side * x)
 
@@ -367,7 +375,11 @@ def attach(obj, parent):
     obj.matrix_parent_inverse = Matrix.Translation(-parent.location)
 
 
-for label, s, seat, up in [("A", 55, 7, 1), ("B", 86, 9.9, 1), ("C", 79, -20, -1)]:
+for label, s, seat, up in [
+    ("A", 55, 7, 1),
+    ("B", 86, raised_seat, 1),
+    ("C", 79, -20, -1),
+]:
     group("06   Turret " + label)
     axis = seat + up * 3.9
     yaw = put(label + " traverse", None, point(0, s, seat))
